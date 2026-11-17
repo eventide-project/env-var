@@ -266,11 +266,13 @@ PRIVATE
                                    with no prompt, the agent asks whether
                                    to continue it or end it
   /private <file path>             Copy the file to the private directory
+  /private <instruction>           Carry out the instruction in a private
+                                   session, then end the session
   /private item <words>            Write a private item
   /private log <words>             Write a private log entry
   /private journal <words>         Write a private journal entry
   /private session <instruction>   Carry out the instruction in a private
-                                   session
+                                   session, then end the session
   /private session end             End the private session, as /private end
                                    does
   /private read <name>             Read a private record
@@ -285,8 +287,8 @@ UNRECORDED
   private directory. Files that are not records still change.
 
   /unrecorded                      Start an unrecorded session
-  /unrecorded <instruction>        Carry out the instruction in an
-                                   unrecorded session
+  /unrecorded <instruction>        Carry out the instruction unrecorded,
+                                   then end the unrecorded session
   /unrecorded end                  End the unrecorded session. After 4
                                    minutes with no prompt, the agent asks
                                    whether to continue it or end it
@@ -356,8 +358,9 @@ PACKAGE
 
   /package activate <package>      Activate an installed package
   /package deactivate <package>    Deactivate an installed package
-  /package update [<package>...]   Update installed packages, and run
-                                   the migrations they bring
+  /package update <package>        Update one installed package, and run
+                                   the migrations it brings. To update
+                                   many, /packages update
   /package install                 Install Slasher
   /install [<set or packages>]     Install Slasher where it is not installed
 
@@ -372,7 +375,9 @@ PACKAGES
 
   /packages                        List the installed packages, whether
                                    each is active, and what each is
-  /packages update [<package>...]  An alias of /package update
+  /packages update [<package>...]  Update every installed package, or
+                                   the packages named, and run the
+                                   migrations they bring
   /packages <package> [<act>]      Act on one package. <act>: update,
                                    activate, or deactivate. With no act,
                                    asks which
