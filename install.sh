@@ -20,12 +20,18 @@
 #     install-all.sh uses this, so the bootstrap logic lives in one place rather than two.
 #
 #   slasher/system/foundation/install.sh [agents-md] --append-agents-md
-#     As above, and where the project already has an AGENTS.md without the bootstrap,
-#     append the bootstrap to it without asking.
+#     As above, and where the project already has an AGENTS.md without the import line,
+#     append the line to it without asking.
+#
+#   slasher/system/foundation/install.sh migrate
+#     Run the migrations only: the record migrations, and the replacement of an AGENTS.md
+#     section that is Slasher's alone with the import line. Asks nothing, places nothing a
+#     project has not got, and prints only what it changed. refresh-packages.sh runs it after
+#     a pull, with the installer it just pulled.
 #
 #   slasher/system/foundation/install.sh bootstrap
-#     Print the AGENTS.md bootstrap section and exit, placing nothing. refresh-packages.sh
-#     compares it against the project's AGENTS.md, so the text has one source here.
+#     Print the bootstrap and exit, placing nothing. refresh-packages.sh writes it to
+#     slasher/SLASHER.md, so the text has one source here.
 set -e
 
 # The origin foundation is fetched from. Override it to install over HTTPS where no SSH
@@ -41,7 +47,7 @@ repo="$origin/foundation.git"
 # The directory this script runs from. migrate_layout updates it when it moves the directory.
 here=$(dirname "$0")
 
-# The bootstrap section written into the project-root AGENTS.md.
+# The bootstrap, written whole to slasher/SLASHER.md, which the project-root AGENTS.md imports.
 #
 # It does not name the planning directory, and that is deliberate. It named none while the
 # planning directories depended on a project's mode, and the mode mechanism was decommissioned
@@ -92,67 +98,113 @@ session start.
 EOF
 }
 
-# Ensure the project-root AGENTS.md activates the system. Creates it when
-# absent; when one already exists, asks before appending (never silently); does
-# nothing when it's already there. Idempotent.
+# The line in the project-root AGENTS.md that imports Slasher's own file. The bootstrap lives in
+# slasher/SLASHER.md, which only Slasher writes, so the project's AGENTS.md holds nothing of
+# Slasher's but this line, and nothing in it is compared or rewritten after install.
+import_line='@slasher/SLASHER.md'
+
+# Write the bootstrap to slasher/SLASHER.md, whole, on every run. The file is Slasher's alone.
+place_slasher_md() {
+  mkdir -p slasher
+  written=$(mktemp)
+  bootstrap > "$written"
+  if [ -f slasher/SLASHER.md ] && cmp -s "$written" slasher/SLASHER.md; then
+    rm -f "$written"
+    echo "slasher/SLASHER.md matches the bootstrap — left unchanged."
+  else
+    mv "$written" slasher/SLASHER.md
+    echo "Wrote the Slasher bootstrap to slasher/SLASHER.md."
+  fi
+}
+
+# Ensure the project-root AGENTS.md holds the line that imports slasher/SLASHER.md. Creates it
+# when absent. Where it holds a Slasher section from before the bootstrap moved, replaces the
+# section with the line only where the section is exactly the bootstrap, since otherwise the
+# project's own text may follow it and cannot be told apart. Where it holds no Slasher section,
+# asks before appending the line, never silently. Does nothing when the line is there.
 place_agents_md() {
   # An AGENTS.md written before Waytide was renamed Slasher carries a section naming
-  # waytide/system/. The section runs from its heading to the end of the file, the span
-  # refresh-packages.sh compares, so that span is replaced and the text above it is kept.
+  # waytide/system/, which runs from its heading to the end of the file. That span is replaced
+  # with the line, and the text above it is kept.
   if [ -f AGENTS.md ] && grep -q 'waytide/system/' AGENTS.md &&
      grep -q '^## Waytide$' AGENTS.md; then
     replaced=$(mktemp)
     sed '/^## Waytide$/,$d' AGENTS.md > "$replaced"
-    bootstrap >> "$replaced"
+    printf '%s\n' "$import_line" >> "$replaced"
     mv "$replaced" AGENTS.md
-    echo "Replaced AGENTS.md's Waytide section, which named waytide/system/."
+    echo "Replaced AGENTS.md's Waytide section with $import_line."
   fi
 
-  if [ -f AGENTS.md ] && grep -q 'slasher/system/' AGENTS.md; then
-    echo "AGENTS.md already points at slasher/system/ — left unchanged."
+  if [ -f AGENTS.md ] && grep -qx "$import_line" AGENTS.md; then
+    [ "$migrate_only" = yes ] || echo "AGENTS.md already imports slasher/SLASHER.md — left unchanged."
+  elif [ ! -f AGENTS.md ] && [ "$migrate_only" = yes ]; then
+    # A migration changes what is there. Creating AGENTS.md is the install's to do.
+    :
   elif [ ! -f AGENTS.md ]; then
     # No root AGENTS.md yet — creating one takes nothing away, so do it directly.
-    bootstrap > AGENTS.md
-    echo "Created AGENTS.md with the Slasher bootstrap."
+    printf '%s\n' "$import_line" > AGENTS.md
+    echo "Created AGENTS.md with $import_line."
+  elif grep -q '^## Slasher$' AGENTS.md; then
+    # The Slasher section of an AGENTS.md written before the bootstrap moved runs from its
+    # heading to the end of the file. Where that span is exactly the bootstrap, it is Slasher's
+    # alone, and becomes the line. Where it differs, the project's own text may follow the
+    # bootstrap, so nothing is changed.
+    current=$(mktemp)
+    carried=$(mktemp)
+    bootstrap > "$current"
+    sed -n '/^## Slasher$/,$p' AGENTS.md > "$carried"
+    if cmp -s "$current" "$carried"; then
+      replaced=$(mktemp)
+      sed '/^## Slasher$/,$d' AGENTS.md > "$replaced"
+      printf '%s\n' "$import_line" >> "$replaced"
+      mv "$replaced" AGENTS.md
+      echo "Replaced AGENTS.md's Slasher section with $import_line. The bootstrap is in slasher/SLASHER.md."
+    else
+      echo "AGENTS.md holds a Slasher section that differs from the bootstrap, so it was NOT modified."
+      echo "Slasher's text cannot be told apart from text of your own that may follow it."
+      echo "The bootstrap is now in slasher/SLASHER.md. Delete AGENTS.md's Slasher section, from"
+      echo "its '## Slasher' heading to the end of Slasher's text, and put this line in its place:"
+      echo
+      echo "    $import_line"
+    fi
+    rm -f "$current" "$carried"
+  elif [ "$migrate_only" = yes ]; then
+    # An AGENTS.md you maintain, with no Slasher section. Adding the line needs your consent,
+    # which a migration does not ask for. refresh-packages.sh says the line is missing.
+    :
   elif [ "$append_agents_md" = yes ]; then
     # An AGENTS.md you maintain already exists, and the answer to append was given in
     # advance, with --append-agents-md, so nothing is asked.
-    printf '\n' >> AGENTS.md
-    bootstrap >> AGENTS.md
-    echo "Appended the Slasher bootstrap to AGENTS.md, as --append-agents-md asked."
+    printf '\n%s\n' "$import_line" >> AGENTS.md
+    echo "Appended $import_line to AGENTS.md, as --append-agents-md asked."
   else
     # An AGENTS.md you maintain already exists. Explain the effect, show the exact
-    # text, and ask before touching it — never append silently.
+    # line, and ask before touching it — never append silently.
     echo "You already have an AGENTS.md at the project root."
     echo
-    echo "Appending the Slasher bootstrap will add a section that tells the agent,"
-    echo "at the start of every session, to read every rule file under slasher/system/ and slasher/local/rules/"
-    echo "(except each package's source/ directory and README.md),"
+    echo "Appending one line, $import_line, imports Slasher's bootstrap, which tells"
+    echo "the agent, at the start of every session, to read every rule file under slasher/system/"
+    echo "and slasher/local/rules/ (except each package's source/ directory and README.md),"
     echo "and slasher/local/vocabulary.md, and follow"
     echo "it. Those rules then OVERRIDE the agent's default behavior where they conflict"
     echo "(your explicit instructions still win). Your existing AGENTS.md content is left"
-    echo "exactly as it is; the section is added at the end, after a blank line."
-    echo
-    echo "Exact text to be appended:"
-    echo "----------------------------------------------------------------------"
-    bootstrap
-    echo "----------------------------------------------------------------------"
+    echo "exactly as it is; the line is added at the end, after a blank line, and Slasher"
+    echo "never changes AGENTS.md again. The bootstrap itself is in slasher/SLASHER.md."
     echo
     if [ ! -t 0 ]; then
       echo "Not running interactively, so AGENTS.md was NOT modified."
       agents_md_unanswered=yes
       return 0
     fi
-    printf 'Append this to your AGENTS.md now? [y/N] '
+    printf 'Append the line to your AGENTS.md now? [y/N] '
     read -r answer
     case "$answer" in
       [Yy] | [Yy][Ee][Ss])
-        printf '\n' >> AGENTS.md
-        bootstrap >> AGENTS.md
-        echo "Appended the Slasher bootstrap to AGENTS.md."
+        printf '\n%s\n' "$import_line" >> AGENTS.md
+        echo "Appended $import_line to AGENTS.md."
         ;;
       *)
-        echo "Left AGENTS.md unchanged. Paste the section above into it to activate the system."
+        echo "Left AGENTS.md unchanged. Add the line $import_line to it to activate the system."
         ;;
     esac
   fi
@@ -454,21 +506,21 @@ migrate_machine() {
 # move is a plain mv rather than git mv, which would fail on records that were never
 # committed; git detects the rename when the engineer commits it.
 migrate_work_sessions() {
-  old_dir="slasher/local/sessions"
-  new_dir="slasher/local/work-sessions"
+  old_dir="$own/sessions"
+  new_dir="$own/work-sessions"
 
   if [ ! -d "$old_dir" ]; then
     return 0
   fi
 
   if [ -d "$new_dir" ]; then
-    echo "Both slasher/local/sessions/ and slasher/local/work-sessions/ are present — neither is touched."
-    echo "slasher/local/sessions/ is the old name. Move its records into work-sessions/ and remove it."
+    echo "Both $own/sessions/ and $own/work-sessions/ are present — neither is touched."
+    echo "$own/sessions/ is the old name. Move its records into work-sessions/ and remove it."
     return 0
   fi
 
   mv "$old_dir" "$new_dir"
-  echo "Renamed slasher/local/sessions/ to slasher/local/work-sessions/."
+  echo "Renamed $own/sessions/ to $own/work-sessions/."
   echo "Commit the rename."
 }
 
@@ -486,8 +538,8 @@ migrate_work_sessions() {
 # rather than git mv, for records that were never committed.
 migrate_logs() {
   for name in log loops work-sessions; do
-    old_dir="slasher/local/$name"
-    new_dir="slasher/local/logs/$name"
+    old_dir="$own/$name"
+    new_dir="$own/logs/$name"
 
     [ -d "$old_dir" ] || continue
 
@@ -497,7 +549,7 @@ migrate_logs() {
       continue
     fi
 
-    mkdir -p slasher/local/logs
+    mkdir -p "$own/logs"
     mv "$old_dir" "$new_dir"
     echo "Moved $old_dir/ to $new_dir/ — the contemporaneous, historical records are grouped under logs/."
     echo "Commit the move."
@@ -513,8 +565,8 @@ migrate_logs() {
 # rather than git mv, for records that were never committed. Each moved record that carries
 # no tag is then tagged [idea].
 migrate_items() {
-  old_dir="slasher/local/ideas"
-  new_dir="slasher/local/items"
+  old_dir="$own/ideas"
+  new_dir="$own/items"
 
   [ -d "$old_dir" ] || return 0
 
@@ -556,7 +608,7 @@ migrate_items() {
 # records that were never committed. This runs after migrate_items, so an observation still in
 # slasher/local/ideas/ is moved into items/ first.
 migrate_observation_state() {
-  items_dir="slasher/local/items"
+  items_dir="$own/items"
 
   [ -d "$items_dir" ] || return 0
 
@@ -586,7 +638,7 @@ migrate_observation_state() {
 # note on 2026-11-11, and a rule change cannot retag a project's own files, so the
 # installer does it. Only the Tags line changes, and the filename keeps -RECORDED.
 migrate_note_tag() {
-  items_dir="slasher/local/items"
+  items_dir="$own/items"
 
   [ -d "$items_dir" ] || return 0
 
@@ -610,7 +662,7 @@ migrate_note_tag() {
 # 2026-10-29, and the engineer settled then that the installer converts a project's items. Only the
 # Tags line changes. The same narrow semantics as migrate_note_tag.
 migrate_work_tag() {
-  items_dir="slasher/local/items"
+  items_dir="$own/items"
   [ -d "$items_dir" ] || return 0
 
   migrated=0
@@ -633,7 +685,7 @@ migrate_work_tag() {
 # touching its state. So an item tagged [note] whose file ends -OPEN is renamed -RECORDED, and its
 # State line changes with it. The same narrow semantics as migrate_observation_state.
 migrate_note_state() {
-  items_dir="slasher/local/items"
+  items_dir="$own/items"
   [ -d "$items_dir" ] || return 0
 
   migrated=0
@@ -661,7 +713,7 @@ migrate_note_state() {
 # So an item whose file ends -DONE is renamed -COMPLETED, and its State line changes with it. The
 # same narrow semantics as migrate_note_state.
 migrate_work_state() {
-  items_dir="slasher/local/items"
+  items_dir="$own/items"
   [ -d "$items_dir" ] || return 0
 
   migrated=0
@@ -694,7 +746,7 @@ migrate_work_state() {
 # them, since each of them finds a record by its suffix.
 migrate_record_names() {
   migrated=0
-  for directory in slasher/local/items slasher/local/implementations; do
+  for directory in "$own/items" "$own/implementations"; do
     [ -d "$directory" ] || continue
     for suffixed in "$directory"/*-*.md; do
       [ -f "$suffixed" ] || continue
@@ -739,6 +791,13 @@ if [ "$1" = "bootstrap" ]; then
   exit 0
 fi
 
+# migrate runs only the migrations: the record migrations, and the replacement of an AGENTS.md
+# section that is Slasher's alone. refresh-packages.sh runs it after a pull, with the installer it
+# just pulled, so one update brings both the new packages and their migrations. It asks nothing,
+# places nothing a project has not got, and prints only what it changed.
+migrate_only=no
+[ "$1" = "migrate" ] && migrate_only=yes
+
 # --append-agents-md answers in advance the question asked where the project already has an
 # AGENTS.md: append the bootstrap to it.
 append_agents_md=no
@@ -753,8 +812,8 @@ done
 migrate_layout
 migrate_machine
 
-# 1. Install (or refresh) the foundation rules — skipped in agents-md-only mode.
-if [ "$1" != "agents-md" ]; then
+# 1. Install (or refresh) the foundation rules — skipped in agents-md-only and migrate modes.
+if [ "$1" != "agents-md" ] && [ "$migrate_only" = no ]; then
   migrate_packages
   if [ ! -d "$prefix" ]; then
     git subtree add --prefix "$prefix" "$repo" master --squash
@@ -766,23 +825,43 @@ fi
 #    imports it so the bootstrap also reaches Claude Code sessions, that the plugin
 #    prints the startup display and the session-start notice, and that
 #    .claude/settings.json keeps the status line.
-place_agents_md
-place_claude_md
-place_settings_json
-place_plugin
-warn_ignored_claude_files
+#    In migrate mode only the AGENTS.md migration runs, and it asks nothing.
+if [ "$migrate_only" = yes ]; then
+  place_agents_md
+else
+  place_slasher_md
+  place_agents_md
+  place_claude_md
+  place_settings_json
+  place_plugin
+  warn_ignored_claude_files
+fi
 
 # 3. Carry a project's own working state across the directory renames a rule change
 #    cannot reach.
-migrate_work_sessions
-migrate_logs
-migrate_items
-migrate_observation_state
-migrate_note_tag
-migrate_note_state
-migrate_work_tag
-migrate_work_state
-migrate_record_names
+#    They act on the project's local directory, where local-directory.sh says. Where it fails, as
+#    for a relocated directory that does not exist, its message is printed and no migration runs.
+#    An installer run where the installed foundation predates local-directory.sh acts on
+#    slasher/local, the only place the directory could then be.
+if [ ! -x slasher/system/foundation/local-directory.sh ]; then
+  own=slasher/local
+  migrations=yes
+elif own=$(slasher/system/foundation/local-directory.sh); then
+  migrations=yes
+else
+  migrations=no
+fi
+if [ "$migrations" = yes ]; then
+  migrate_work_sessions
+  migrate_logs
+  migrate_items
+  migrate_observation_state
+  migrate_note_tag
+  migrate_note_state
+  migrate_work_tag
+  migrate_work_state
+  migrate_record_names
+fi
 
 # 4. An existing AGENTS.md left unchanged because no one was there to answer leaves the rules
 #    unloaded, so the run says so last, where it is seen, and fails.

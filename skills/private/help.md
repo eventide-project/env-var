@@ -17,4 +17,7 @@ PRIVATE
                                    does
   /private read <name>             Read a private record
   /private list [<kind>]           List the private records
+
+  Starting a private session ends an unrecorded one, and the reverse.
+
   /private help                    Print this command's help

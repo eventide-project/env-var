@@ -739,6 +739,61 @@ Trigger: When writing or revising an item in slasher/local/items/ that sequences
 10. At implementation time, generate code only on the user's explicit instruction.
 11. Generate it in the increments the user chooses.
 
+# An unrecorded session writes no record
+
+Source: system/foundation/source/an-unrecorded-session-writes-no-record.md
+
+Trigger: When the engineer types `/unrecorded`, or starts or ends an unrecorded session
+
+**Trigger:** When the engineer types `/unrecorded`, or starts or ends an unrecorded session
+
+1. A bare `/unrecorded`, or `/unrecorded <instruction>`, starts an unrecorded session. It lasts until the session ends, or until `/unrecorded end`.
+2. In an unrecorded session, the agent writes no record anywhere: not in the project, and not in the private directory.
+3. That holds for a record the engineer asks for, and for a record a rule asks for.
+4. Carry out the instruction after `/unrecorded` in the session. Where there is none, start the session and wait for the engineer's request.
+5. `/unrecorded help` prints the help of the UNRECORDED command domain, whose help command `/unrecorded` is.
+
+**As the engineer stated it:** An "/unrecorded" command that mirrors "/private", but instead of routing records to the private directory, the records are not written at all.
+
+## What is not written
+
+1. An item, of any kind
+2. A log entry, including the one the hook writes for a process question. The hook writes none while the session lasts.
+3. A journal entry, in the project journal or the private journal
+4. A work session record
+5. An implementation record
+6. A loop record
+7. A migration record
+8. A brainstorm collection file
+
+## What still changes
+
+1. A file that is not a record changes as the work asks: code, a test, a rule, a local rule, a vocabulary, a README, and a skill.
+2. A package set declaration is written, since it decides which rules load.
+3. Fetched email is written, since it is data the project receives.
+4. A file that is not a record may be committed, on the engineer's selection, as usual.
+
+## The session
+
+1. When the session starts, say once that nothing in it will be recorded. Say it again when it ends.
+2. A reply in the session prints no *Record:* line, since it wrote no record.
+3. Where the work would change an existing record's content or state, say so, and ask, through the selection interface, whether to end the session first. Do not change the record in the session.
+4. Before starting a feature or an experiment, ask, through the selection interface, whether to end the session first. An implementation without its record would be left silently open.
+5. Starting a private session ends an unrecorded one, and starting an unrecorded session ends a private one. Records only go one way at a time.
+
+## An unrecorded session times out
+
+1. An unrecorded session times out when 4 minutes pass with no prompt from the engineer.
+2. The plugin's hook on each prompt keeps the time, in a state file named for the session in `~/.local/state/slasher/unrecorded-sessions/`. `/unrecorded` writes it, each prompt in the session writes its time there, and `/unrecorded end` removes it.
+3. Where a prompt comes more than 4 minutes after the last one, the hook tells the agent so. Before anything else, ask the engineer, through the selection interface, whether to continue the unrecorded session or end it.
+4. The options are **Continue** and **End**. Continue keeps the session, and its 4 minutes count from the prompt that brought the question.
+5. End ends the session: delete the state file the hook names, and say that records are written again.
+6. The question carries no decision marker.
+
+**Why:** some work is not worth a record, and some should leave none: an exploration the engineer will discard, or a question asked only to think aloud. A private session keeps records out of the repository but still writes them. An unrecorded session writes none, so there is nothing to find, move, or delete afterwards.
+
+**How to apply:** on `/unrecorded`, say that nothing will be recorded, and then write no record until the session ends. Change files that are not records as the work asks. Ask before a change to an existing record, and before starting a feature or an experiment.
+
 # Anything given to `/private` is recorded only in the private directory
 
 Source: system/foundation/source/anything-given-to-private-is-recorded-only-in-the-private-directory.md
@@ -1077,11 +1132,12 @@ Source: system/foundation/source/package-refresh-and-install-run-foundations-scr
 
 Trigger: When the engineer asks to refresh or install Slasher's packages, as with `/package update` or `/package install`
 
-1. `/package update [<package>...]` refreshes the installed packages from their repositories. Run foundation's `refresh-packages.sh` with the packages named, or none for every one. Report each package that moved and its changed rule files, as the script prints them.
+1. `/package update [<package>...]` refreshes the installed packages from their repositories. Run foundation's `refresh-packages.sh` with the packages named, or none for every one. Report each package that moved and its changed rule files, as the script prints them. It rewrites `slasher/SLASHER.md` from the installed foundation, and says where `AGENTS.md` lacks the line `@slasher/SLASHER.md`. It runs the pulled installer's migrations, which ask nothing, reports what they changed, and leaves their changes uncommitted, for the engineer to commit with the update.
 2. `/package install` installs Slasher into the project the session is in. Run foundation's `install.sh` from that project's root. The installer asks before changing a file the project already has.
 3. Act only on the project the session is in. Refreshing or installing in another project is the engineer's to ask for there.
-4. Never run `/package install` in the Slasher authoring source, whose root `AGENTS.md` it would overwrite with a Slasher project's bootstrap.
+4. Never run `/package install` in the Slasher authoring source, whose root `AGENTS.md` it would change, and where it would write a Slasher project's bootstrap.
 5. Say that a refreshed or installed rule is read at the next load of the rules: a session restart, or `load rules`.
+6. Pass on what each script reports. Do not guess at the work it does.
 
 # Packages lists the installed packages
 
@@ -1381,7 +1437,7 @@ slasher · master · uncommitted changes · untracked files · unpushed commits 
 ## What this costs
 
 1. The mechanism works only where a harness loads a plugin from `.claude/skills/` and reads `.claude/settings.json`.
-2. Elsewhere the system loads through the `AGENTS.md` bootstrap, silently.
+2. Elsewhere the system loads through the bootstrap in `slasher/SLASHER.md`, which the project's `AGENTS.md` imports, silently.
 3. A setting that disables hooks silences it too.
 4. A newly placed plugin or `.claude/settings.json` may not take effect until the harness reloads.
 
