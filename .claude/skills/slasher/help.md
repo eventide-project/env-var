@@ -275,7 +275,25 @@ PRIVATE
                                    does
   /private read <name>             Read a private record
   /private list [<kind>]           List the private records
+
+  Starting a private session ends an unrecorded one, and the reverse.
+
   /private help                    Print this command's help
+
+UNRECORDED
+  An unrecorded session writes no record anywhere, in the project or in the
+  private directory. Files that are not records still change.
+
+  /unrecorded                      Start an unrecorded session
+  /unrecorded <instruction>        Carry out the instruction in an
+                                   unrecorded session
+  /unrecorded end                  End the unrecorded session. After 4
+                                   minutes with no prompt, the agent asks
+                                   whether to continue it or end it
+
+  Starting an unrecorded session ends a private one, and the reverse.
+
+  /unrecorded help                 Print this command's help
 
 BRAINSTORMING
   Brainstorming records points as they are said, freeform in no order, and
@@ -338,7 +356,8 @@ PACKAGE
 
   /package activate <package>      Activate an installed package
   /package deactivate <package>    Deactivate an installed package
-  /package update [<package>...]   Update installed packages
+  /package update [<package>...]   Update installed packages, and run
+                                   the migrations they bring
   /package install                 Install Slasher
   /install [<set or packages>]     Install Slasher where it is not installed
 
