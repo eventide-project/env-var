@@ -747,13 +747,16 @@ Trigger: When the engineer types `/unrecorded`, or starts or ends an unrecorded 
 
 **Trigger:** When the engineer types `/unrecorded`, or starts or ends an unrecorded session
 
-1. A bare `/unrecorded`, or `/unrecorded <instruction>`, starts an unrecorded session. It lasts until the session ends, or until `/unrecorded end`.
-2. In an unrecorded session, the agent writes no record anywhere: not in the project, and not in the private directory.
-3. That holds for a record the engineer asks for, and for a record a rule asks for.
-4. Carry out the instruction after `/unrecorded` in the session. Where there is none, start the session and wait for the engineer's request.
-5. `/unrecorded help` prints the help of the UNRECORDED command domain, whose help command `/unrecorded` is.
+1. A bare `/unrecorded` starts an unrecorded session. It lasts until the session ends, or until `/unrecorded end`.
+2. `/unrecorded <instruction>` starts an unrecorded session, carries out the instruction in it, and then ends it. The session ends when the reply that carries out the instruction is done, as `/unrecorded end` ends it.
+3. In an unrecorded session, the agent writes no record anywhere: not in the project, and not in the private directory.
+4. That holds for a record the engineer asks for, and for a record a rule asks for.
+5. Carry out the instruction after `/unrecorded` in the session, then end it. Where there is none, start the session and wait for the engineer's request.
+6. `/unrecorded help` prints the help of the UNRECORDED command domain, whose help command `/unrecorded` is.
 
 **As the engineer stated it:** An "/unrecorded" command that mirrors "/private", but instead of routing records to the private directory, the records are not written at all.
+
+**As the engineer later stated it:** When the "/unrecorded <instruction>" form is used, then unrecorded session ends upon comletion of the instruction
 
 ## What is not written
 
@@ -775,7 +778,7 @@ Trigger: When the engineer types `/unrecorded`, or starts or ends an unrecorded 
 
 ## The session
 
-1. When the session starts, say once that nothing in it will be recorded. Say it again when it ends.
+1. When the session starts, say once that nothing in it will be recorded. Say it again when it ends. A session started with an instruction says both in the one reply.
 2. A reply in the session prints no *Record:* line, since it wrote no record.
 3. Where the work would change an existing record's content or state, say so, and ask, through the selection interface, whether to end the session first. Do not change the record in the session.
 4. Before starting a feature or an experiment, ask, through the selection interface, whether to end the session first. An implementation without its record would be left silently open.
@@ -792,7 +795,7 @@ Trigger: When the engineer types `/unrecorded`, or starts or ends an unrecorded 
 
 **Why:** some work is not worth a record, and some should leave none: an exploration the engineer will discard, or a question asked only to think aloud. A private session keeps records out of the repository but still writes them. An unrecorded session writes none, so there is nothing to find, move, or delete afterwards.
 
-**How to apply:** on `/unrecorded`, say that nothing will be recorded, and then write no record until the session ends. Change files that are not records as the work asks. Ask before a change to an existing record, and before starting a feature or an experiment.
+**How to apply:** on `/unrecorded`, say that nothing will be recorded, and then write no record until the session ends. On `/unrecorded <instruction>`, carry out the instruction, then end the session in the same reply: delete its state file, and say that records are written again. Change files that are not records as the work asks. Ask before a change to an existing record, and before starting a feature or an experiment.
 
 # Anything given to `/private` is recorded only in the private directory
 
@@ -806,6 +809,8 @@ Trigger: When the engineer types `/private`, or asks to write, read, or list a p
 2. Anything given to `/private` is recorded only in the private directory. Nothing of it is written into the project.
 3. A private record is a document, an item, a log entry, or a journal entry. In a private session, it is also a work session record, an implementation record, or a loop record.
 4. Its contents are what the engineer directs. Write the engineer's words, or what the engineer asks the agent to write. Add nothing on your own initiative.
+
+**As the engineer stated it:** When the "/private <instruction>" form is used, then private session ends upon comletion of the instruction
 
 ## The private directory
 
@@ -834,22 +839,23 @@ Trigger: When the engineer types `/private`, or asks to write, read, or list a p
 3. **`log <words>`**: write a private log entry.
 4. **`journal <words>`**: write a private journal entry, by the journal package's private-journal-convention, as `/journal private` does.
 5. **Nothing**, a bare `/private`: start a private session, and wait for the engineer's request.
-6. **`session <instruction>`**: start a private session, and carry out the instruction in it.
+6. **`session <instruction>`**: start a private session, carry out the instruction in it, and then end it.
 7. **`end`**, or **`session end`**: end the private session.
-8. Words that are not a subcommand and not a path to an existing file are not guessed at. Say so, and ask which subcommand is meant, through the selection interface.
+8. **`<instruction>`**, words that are not a subcommand and not a path to an existing file: start a private session, carry out the words as the engineer's instruction in it, and then end it, as `session <instruction>` does.
 
 ## A private session
 
-1. A bare `/private`, or `/private session <instruction>`, starts a private session. It lasts until the session ends, or until `/private end` or `/private session end`.
-2. In a private session, every record the agent writes goes to the private directory, in the directory for its kind, and never into the project. That holds for a record the engineer asks for and for a record a rule asks for.
-3. A record is a file under `slasher/local/` that a rule tells the agent to write: an item, a log entry, a journal entry, a work session record, an implementation record, or a loop record.
-4. Carry out the instruction after `session` in the private session. Where no instruction was typed, or the `/private` was bare, start the private session and wait for the engineer's request.
-5. When the private session starts, say once that the session's records go to the private directory. Say it again when it ends.
-6. A file that is not a record still changes in the project, as the work asks. Code, a test, a rule, a vocabulary, a README, and a skill are not records.
-7. The log-entry hook still writes into the project's log. In a private session, move each entry it writes to the private log directory, before anything is committed.
-8. Commit no record written in a private session, and log nothing in the project about the private session.
-9. A record that already exists in the project stays there. Do not change its state or its content in a private session. Where the work asks for that change, say so, and ask, through the selection interface, whether to end the private session first.
-10. A private session does not reach another session. A record written in another session at the same time goes into the project as usual.
+1. A bare `/private` starts a private session. It lasts until the session ends, or until `/private end` or `/private session end`.
+2. `/private <instruction>`, or `/private session <instruction>`, starts a private session, carries out the instruction in it, and then ends it. The session ends when the reply that carries out the instruction is done: delete its state file, where there is one, and say that records go into the project again. Starting it ends an unrecorded session, as a bare `/private` does, so delete the unrecorded session's state file, where there is one.
+3. In a private session, every record the agent writes goes to the private directory, in the directory for its kind, and never into the project. That holds for a record the engineer asks for and for a record a rule asks for.
+4. A record is a file under `slasher/local/` that a rule tells the agent to write: an item, a log entry, a journal entry, a work session record, an implementation record, or a loop record.
+5. Carry out the instruction in the private session, then end it. Where no instruction was typed, or the `/private` was bare, start the private session and wait for the engineer's request.
+6. When the private session starts, say once that the session's records go to the private directory. Say it again when it ends. A session started with an instruction says both in the one reply.
+7. A file that is not a record still changes in the project, as the work asks. Code, a test, a rule, a vocabulary, a README, and a skill are not records.
+8. The log-entry hook still writes into the project's log. In a private session, move each entry it writes to the private log directory, before anything is committed.
+9. Commit no record written in a private session, and log nothing in the project about the private session.
+10. A record that already exists in the project stays there. Do not change its state or its content in a private session. Where the work asks for that change, say so, and ask, through the selection interface, whether to end the private session first.
+11. A private session does not reach another session. A record written in another session at the same time goes into the project as usual.
 
 ## A private session times out
 
@@ -899,7 +905,7 @@ Trigger: When the engineer types `/private`, or asks to write, read, or list a p
 
 **Why:** an engineer has material about a project that is not for the project's repository: a draft not ready to share, a note about a person, an idea not ready to be seen, or a document from someone else. Kept in the repository, it is committed and read by every reader. Kept anywhere else, the agent cannot find it. One command that records only in a fixed directory per project, read only on command, keeps it at hand without publishing it.
 
-**How to apply:** when the engineer types `/private`, record what was given in the project's directory for its kind under `~/.local/share/slasher/`. Do only the act asked for, write nothing into the project, log nothing, and commit nothing. In a private session, write every record there until the session or the private session ends.
+**How to apply:** when the engineer types `/private`, record what was given in the project's directory for its kind under `~/.local/share/slasher/`. Do only the act asked for, write nothing into the project, log nothing, and commit nothing. In a private session, write every record there until the session or the private session ends. On `/private <instruction>` or `/private session <instruction>`, carry out the instruction, then end the private session in the same reply.
 
 # Ask-again puts the last question again
 
@@ -1130,14 +1136,16 @@ Trigger: When the engineer types `/next`, `/next`, or `/next?`, or asks what is 
 
 Source: system/foundation/source/package-refresh-and-install-run-foundations-scripts.md
 
-Trigger: When the engineer asks to refresh or install Slasher's packages, as with `/package update` or `/package install`
+Trigger: When the engineer asks to refresh or install Slasher's packages, as with `/packages update`, `/package update`, or `/package install`
 
-1. `/package update [<package>...]` refreshes the installed packages from their repositories. Run foundation's `refresh-packages.sh` with the packages named, or none for every one. Report each package that moved and its changed rule files, as the script prints them. It rewrites `slasher/SLASHER.md` from the installed foundation, and says where `AGENTS.md` lacks the line `@slasher/SLASHER.md`. It runs the pulled installer's migrations, which ask nothing, reports what they changed, and leaves their changes uncommitted, for the engineer to commit with the update.
+1. `/packages update [<package>...]` refreshes the installed packages from their repositories. Run foundation's `update-packages.sh` with the packages named, or none for every one. Report each package that moved and its changed rule files, as the script prints them. It rewrites `slasher/SLASHER.md` from the installed foundation, and says where `AGENTS.md` lacks the line `@slasher/SLASHER.md`. It runs the pulled installer's migrations, which ask nothing, reports what they changed, and leaves their changes uncommitted, for the engineer to commit with the update.
 2. `/package install` installs Slasher into the project the session is in. Run foundation's `install.sh` from that project's root. The installer asks before changing a file the project already has.
 3. Act only on the project the session is in. Refreshing or installing in another project is the engineer's to ask for there.
 4. Never run `/package install` in the Slasher authoring source, whose root `AGENTS.md` it would change, and where it would write a Slasher project's bootstrap.
 5. Say that a refreshed or installed rule is read at the next load of the rules: a session restart, or `load rules`.
 6. Pass on what each script reports. Do not guess at the work it does.
+7. `/package update <package>` refreshes one package the same way. With no package named, ask which, through the selection interface, from the packages installed. With more than one named, it is `/packages update` with those names.
+8. Write `/packages update` wherever more than one package is updated, as in instructions to users. Write `/package update` only for one.
 
 # Packages lists the installed packages
 
@@ -1155,7 +1163,7 @@ Trigger: When the engineer types `/packages`, or asks which packages are install
 
 **Below the table, name the package set, as `package set: default`.** Where no set is declared, print nothing below the table.
 
-**`/packages update [<package>...]` does what `/package update` does.** It refreshes the packages named, or every installed package, under the package-refresh-and-install-run-foundations-scripts rule. The words after `update` pass to it unchanged.
+**`/packages update [<package>...]` updates many packages.** It refreshes the packages named, or every installed package, under the package-refresh-and-install-run-foundations-scripts rule. `/package update <package>` updates one.
 
 **`/packages` is a command domain of its own, and `/packages help` prints its help.** The help lists `/packages`, `/packages update`, and `/packages <package>`. `/package help` does not list them.
 
@@ -1766,7 +1774,7 @@ Trigger: When writing a Slasher skill, or installing, refreshing, or activating 
 
 1. The skills reach a project as one skills-directory plugin, called Slasher, at `.claude/skills/slasher/`, whose `.claude-plugin/plugin.json` gives `name` as `slasher`, the namespace, and `displayName` as `Slasher`, the name shown. A skill is typed `/slasher:<command>`, as in `/slasher:log`, or `/<command>` where no other command claims the name.
 2. Each package carries its own skills, as `skills/<command>/SKILL.md`, one directory per root command or alias. A skill belongs to the package whose rule it hands its act to. A command whose name cannot be a directory's, as `/.`, or whose directory would show as the same name as another's, as `/'` beside `/?`, takes a directory named for it in words, such as `dot` or `apostrophe`, and gives the command in the skill's `name` field.
-3. `assemble-plugin.sh` builds `.claude/skills/slasher/` from foundation's `plugin/` directory, which holds the manifest and the hooks, and the active packages' skills, leaving out a deactivated package's. `install.sh` and `refresh-packages.sh` run it, and `compile.sh` in the Slasher authoring source.
+3. `assemble-plugin.sh` builds `.claude/skills/slasher/` from foundation's `plugin/` directory, which holds the manifest and the hooks, and the active packages' skills, leaving out a deactivated package's. `install.sh` and `update-packages.sh` run it, and `compile.sh` in the Slasher authoring source.
 4. Commit the assembled directory, as `.claude/settings.json` is committed. Change a skill in its package, never in the assembled directory.
 5. A skill's body stays thin: it only reads the words typed, loads the rule governing the act with `load-rules.sh`, and follows it. Where a script already prints the instruction the act follows, the skill runs it and follows its output instead, as `/load` runs `session-start.sh instruction`.
 6. Each command domain's help command carries the domain's help, as `help.md` beside its `SKILL.md`: that domain's section of the help text. `/<command> help` prints it. A skill that is not its domain's help command carries no `help.md`.
