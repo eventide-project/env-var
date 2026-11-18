@@ -312,6 +312,9 @@ BRAINSTORMING
                                    <kind>: idea, work, plan, design,
                                    aspiration, goal, note, mistake,
                                    or problem
+  /brainstorm <text>               Brainstorm the text as one point, and end
+  /brainstorm <kind> <text>        Brainstorm the text as one point into an
+                                   item of that kind, and end
   /brainstorm help                 Print this command's help
 
 TESTS
@@ -341,7 +344,9 @@ PROJECTS
 
   /projects                        The machine's registry of Slasher projects
   /projects -base <instruction>    Carry out the instruction in this project's base project
+  /base <instruction>              An alias of /projects -base
   /projects -system <instruction>  Carry out the instruction in the machine's system project
+  /system <instruction>            An alias of /projects -system
   /projects <name> <instruction>   Carry out the instruction in the registered project of that name
   /projects help                   Print this command's help
 
