@@ -168,7 +168,6 @@ PROCESS
   /current [<n>]                   The current items, or the n most recent,
                                    then the current features and experiments
   /' [<n>]                         An alias of /current
-  /c [<n>]                         An alias of /current
   /recent                          Brief summary of recent work, and what's
                                    next
   /?                               An alias of /recent
@@ -221,7 +220,8 @@ LOG
 
 RECORD
   These commands print or copy the path of, print, or open the most recent
-  principal record, and open any record by name.
+  principal record, open or print any record by name, and open or print the
+  last record or text worked on.
 
   /record                          Print the record's path
   /record copy                     Copy the record's path to the clipboard
@@ -231,6 +231,12 @@ RECORD
                                    application. <record>: an ordinal from
                                    the last list, a handle, a path, or
                                    words from its title
+  /open                            Open the last record or the last text
+                                   worked on, whichever is more recent
+  /print <record>                  Print the record named. <record>: as
+                                   for /open
+  /print                           Print the last record or the last text
+                                   worked on, whichever is more recent
   /record help                     Print this command's help
 
 RECORDS
@@ -333,6 +339,9 @@ PUSH
 
   /push                            Push the current branch to its upstream
   /p                               An alias of /push
+  /commit                          Run the suite, then commit the work on
+                                   the current branch, and push nothing
+  /c                               An alias of /commit
   /commit-and-push                 Run the suite, commit the work, then push
                                    the current branch
   /cp                              An alias of /commit-and-push
@@ -343,8 +352,8 @@ PROJECTS
   helps move ideas, new patterns, and corrections into other projects.
 
   /projects                        The machine's registry of Slasher projects
-  /projects -base <instruction>    Carry out the instruction in this project's base project
-  /base <instruction>              An alias of /projects -base
+  /projects -workspace <instruction>    Carry out the instruction in this project's workspace project
+  /workspace <instruction>              An alias of /projects -workspace
   /projects -system <instruction>  Carry out the instruction in the machine's system project
   /system <instruction>            An alias of /projects -system
   /projects <name> <instruction>   Carry out the instruction in the registered project of that name
