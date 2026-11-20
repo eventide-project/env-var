@@ -101,9 +101,9 @@ FEATURES
   /features [current] [<n>]        The current features, or the n most recent
   /feature help                    Print this command's help
 
-  Either kind opens with a question or an intent. A forecast is
-  stated when it is created, where you give one, and the verdict is asked
-  when the work completes.
+  Any kind opens with a question or an intent. No forecast question is
+  asked. A forecast is stated where you give one, and the verdict is asked
+  when work with a forecast completes.
 
 EXPERIMENTS
   An experiment tests a question on its own branch or worktree, to a declared
@@ -136,6 +136,64 @@ EXPERIMENTS
   /experiments [current] [<n>]     The current experiments, or the n most recent
   /experiment help                 Print this command's help
 
+CONTENT
+  Content is a piece of writing, built on its own branch or worktree to a
+  declared end. It is a kind of progression, without the steps that serve
+  only code.
+
+  /content new                     Create its branch and an Open record
+  /content status [<content>]      Phases, state, what exists, and
+                                   what is left. <content>: a number
+                                   from the last list, a datetime, or
+                                   words from the title
+  /content start, /start           Open -> Active, or, where none is
+                                   Open, create one Active
+  /content complete, /complete     Offer a review, then -> Completed
+  /content defer, /defer           -> Deferred (kept to do later)
+  /content suspend, /suspend       -> Suspended
+  /content discontinue, /discontinue
+                                   -> Discontinued (no plan to do it)
+  /content obsolete, /obsolete     -> Obsolete
+  /content supersede, /supersede   -> Superseded, naming the replacement
+  /content abandon, /abandon       -> Abandoned
+  /content resume, /resume         Any state but Open or Active -> Active
+  /content list                    The current content, as /contents
+  /contents [current] [<n>]        The current content, or the n most recent
+  /content help                    Print this command's help
+
+  Content states no forecast and reaches no verdict. Where the prose package
+  is active, /content complete offers a critique, numbered suggestions, or
+  a line edit before the merge.
+
+PROGRESSIONS
+  A progression is a bounded piece of work on its own branch or worktree, to a
+  declared end. These commands create one with no kind, and list the current
+  progressions of every kind: features, experiments, and those with no kind.
+
+  /progression new                 Create its branch and an Open record,
+                                   titled Progression — <name>
+  /progression new with phases     Create it, asking for its phases
+  /progression status [<progression>]
+                                   Phases, state, what exists, and
+                                   what is left
+  /progression start               Open -> Active, or, where none is
+                                   Open, create one Active
+  /progression complete            -> Completed, or asks which state
+                                   where there is a forecast
+  /progression affirm, refute, inconclusive
+                                   -> the verdict (affirm is the
+                                   engineer's declaration only)
+  /progression defer, suspend, discontinue, obsolete, supersede, abandon
+                                   -> that state
+  /progression resume              Any state but Open or Active -> Active
+  /implementation                  An alias of /progression. A progression
+                                   it creates is titled Implementation —
+                                   <name>, on an implementation/ branch
+  /progressions [current] [<n>]    The current progressions of every kind,
+                                   or the n most recent
+  /implementations                 An alias of /progressions
+  /progression help                Print this command's help
+
 PHASE
   Phases split a feature or an experiment into steps, run one at a time, each on
   its own sub branch.
@@ -151,7 +209,8 @@ PHASE
                                    not realized)
   /phase inconclusive              -> Inconclusive
 
-  Whether a phase states a forecast is asked when it is created.
+  A phase is not asked whether it states a forecast. It states one
+  where you give one.
   A phase with one is asked the verdict question when it completes.
 
   /phases                          List the phases, the current one emphasized
