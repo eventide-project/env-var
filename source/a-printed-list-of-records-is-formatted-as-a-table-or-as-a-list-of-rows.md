@@ -1,6 +1,6 @@
 # A printed list of records is formatted as a table or as a list of rows
 
-**Trigger:** When the engineer asks for a list of records, as with `/item list`, `/list`, `/items`, `/current`, `/features`, `/experiments`, or `/notes`
+**Trigger:** When the engineer asks for a list of records, as with `/item list`, `/list`, `/items`, `/current`, `/features`, `/experiments`, `/contents`, or `/notes`
 
 **When the engineer asks for a list of records, render it as a table where every field is short, and as rows where a field runs to a sentence.** A table presents the fields in headed columns. Rows present one record to a line, its fields in sequence, with no columns. **A list is called a table only where it is formatted as columns.** That reaches any record — items, progression records, log entries, loop records, work session records, migration records, journal entries, and commits.
 
@@ -8,7 +8,7 @@
 
 **A list of items opens with an ordinal**, a number from 1 in the order the rows are printed, ahead of the handle. The engineer refers to a row by that number.
 
-**Two SHA columns follow the handle: the commit that created the record, and the last to touch it.** They are standing columns rather than chosen ones, in every list but a list of items, a list of commits, and the lists `/features` and `/experiments` print.
+**Two SHA columns follow the handle: the commit that created the record, and the last to touch it.** They are standing columns rather than chosen ones, in every list but a list of items, a list of commits, and the lists `/features`, `/experiments`, and `/contents` print.
 
 ```
 |                        | created   | changed   | progression                      | state     |
@@ -54,7 +54,7 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 ## The current command
 
-**`/current` lists the current items, then the current progressions.** The items are the Open and Active ones. A Progression item is left out, since the progressions below show the work it is under. The progressions are the features and experiments whose `**State:**` line reads Open, Active, or Suspended: the ones that have not concluded, whether they are not yet started, under way, or paused.
+**`/current` lists the current items, then the current progressions.** The items are the Open and Active ones. A Progression item is left out, since the progressions below show the work it is under. The progressions are the progressions of every kind whose `**State:**` line reads Open, Active, or Suspended: the ones that have not concluded, whether they are not yet started, under way, or paused.
 
 **As the engineer stated it:** When current items and implementations are printed together, as is the case with some commands, items in the Implementation state should not be printed. When current items are printed on their own, items in the Implementation state should be printed.
 
@@ -78,9 +78,15 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 **Each current progression is one row: its handle, its title, and its state.** Its title is the record's own, as in `Feature — The current command`. It takes no ordinal and no SHA columns, since the list is a summary below the items, not a list of its own.
 
-**Where no progression is current, the summary is one line: *No current feature or experiment.*** It is printed under the summary's heading, in place of the rows.
+**The progressions sit under the heading *Progressions (feature, experiment, content)*.** **Where no progression is current, the summary is one line: *No current progression.*** It is printed under that heading, in place of the rows.
 
 **As the engineer stated it:** No current feature or experiment.
+
+**As the engineer later stated it:** Change it to: No current progression (feature, experiment, article)
+
+**As the engineer then stated it:** Put "(feature, experiment, article)" in the "Progressions" heading, remove it from the "No current progression" line
+
+**As the engineer then stated it:** (feature, experiment, content)
 
 **As the engineer stated it:** Change current-items to current, and include a summary of current implementations at the bottom.
 
@@ -95,6 +101,10 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 **Each command takes `current` too, as `/items` does, and it changes nothing.** `/features current` lists what `/features` lists, and `/features current 3` what `/features 3` lists.
 
 **Where none of its kind is current, the list is one line:** *No current feature.* for `/features`, and *No current experiment.* for `/experiments`.
+
+**`/progressions` lists the current progressions of every kind, and `/implementations` is its alias.** It is what `/features` is, for every kind at once: an ordinal, the handle, the title, and the state in each row, the number and `current` as `/features` takes them, the one line *No current progression.* where none is current, and the counts under the heading *Other progressions*.
+
+**`/contents` lists the current content, and `/content list` does the same.** It is what `/features` is, for the content kind: an ordinal, the handle, the title, and the state in each row, the number and `current` as `/features` takes them, the one line *No current content.* where none is current, and the counts under the heading *Other content*. The content-is-a-progression-without-the-steps-that-serve-only-code rule governs the content kind.
 
 **Below the list, each command counts the records of its kind it leaves out, by state.** The counts sit under the heading *Other features* or *Other experiments*, as one comma-separated sentence, as in `34 Completed, 1 Abandoned`. Each state other than Open, Active, and Suspended that some record of the kind holds is named once, with its count. The states run from the largest count to the smallest. A number given to the command does not change the counts.
 
@@ -142,7 +152,7 @@ Keep every column short. Where a field runs to a sentence, use rows instead.
 4. The handle is the ISO-8601-UTC filename prefix for a working-state artifact, or the short SHA for a commit.
 5. Every column after the handle has a heading.
 6. Two SHA columns come right after the handle: the commit that created the record, then the last commit to touch it. A list of items takes no SHA columns, and opens with an ordinal ahead of the handle, which the engineer refers to a row by. The ordinal counts from 1, in the order the rows are printed.
-7. These two SHA columns are always present, in every list but a list of items, a list of commits, or the lists `/features` and `/experiments` print. They are not chosen per request.
+7. These two SHA columns are always present, in every list but a list of items, a list of commits, or the lists `/features`, `/experiments`, and `/contents` print. They are not chosen per request.
 8. After the SHA columns comes the title. Then comes one column for the fact asked about.
 
 ```
@@ -183,10 +193,10 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 ## The current command
 
-1. `/current` lists the Open and Active items, then, under a heading of their own, the current progressions. It leaves out Progression items, whose work the progressions show. `/items current` still lists them.
-2. The current progressions are the features and experiments whose `**State:**` line reads Open, Active, or Suspended.
+1. `/current` lists the Open and Active items, then, under the heading *Progressions (feature, experiment, content)*, the current progressions. It leaves out Progression items, whose work the progressions show. `/items current` still lists them.
+2. The current progressions are the progressions of every kind whose `**State:**` line reads Open, Active, or Suspended.
 3. Present each current progression as one row: its handle, its title, and its state. The title is the record's own, as in `Feature — The current command`. Give it no ordinal and no SHA columns.
-4. Where no progression is current, print the one line *No current feature or experiment.* under the summary's heading, in place of the rows.
+4. Where no progression is current, print the one line *No current progression.* under that heading, in place of the rows.
 5. The items table `/current` prints takes the kind column every list of items takes.
 6. `/current` takes an optional number *n*, as in `/current 5`. It then lists only the *n* most recently created Open and Active items, by handle, oldest first, with ordinals from 1. It lists the current progressions in full.
 7. Below the items table, under the heading *Other items*, print the count of each state other than Open and Active that some item holds, as one comma-separated sentence: `47 Realized, 18 Recorded, 12 Abandoned`. Order the states from the largest count to the smallest. Count Progression and Suspended items here too.
@@ -196,12 +206,14 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 1. `/features` lists the current features, and `/experiments` lists the current experiments: those whose `**State:**` line reads Open, Active, or Suspended.
 2. A record's kind is the word its title opens with, as in `Feature — The current command`.
-3. Present each record as one row: an ordinal, its handle, its title, and its state. Give it no SHA columns.
+3. Present each record as one row: an ordinal, its handle, its title, and its state. The title is the record's own. Give it no SHA columns.
 4. Each command takes an optional number *n*, as in `/features 3`. It then lists only the *n* most recently created current records of its kind, by handle, oldest first, with ordinals from 1.
 5. Each command takes `current` too, as `/items` does. `/features current` does what `/features` does, and `/features current 3` what `/features 3` does.
 6. Where none of its kind is current, print the one line *No current feature.* or *No current experiment.* in place of the rows.
 7. Below the list, under the heading *Other features* or *Other experiments*, print the count of each state other than Open, Active, and Suspended that some record of the kind holds, as one comma-separated sentence: `34 Completed, 1 Abandoned`. Order the states from the largest count to the smallest.
 8. A number given to the command does not change these counts.
+9. `/progressions`, and its alias `/implementations`, lists the current progressions of every kind, as `/features` lists the features, and takes the number *n* and `current` as `/features` takes them. Where none is current, print *No current progression.* Its counts sit under the heading *Other progressions*.
+10. `/contents`, and `/content list`, lists the current content, as `/features` lists the features, and takes the number *n* and `current` as `/features` takes them. Where none is current, print *No current content.* Its counts sit under the heading *Other content*.
 
 ## The notes command
 
@@ -249,8 +261,23 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 - 2026-11-13, revised: current is Open, Active, and Implementation; not re-checked
 - 2026-11-18, revised: every list of items takes a kind column, between the title and the state, and a list of notes takes none, which the engineer asked for; checked: 83 directives, 81 kept, 2 less precise, 0 lost. Left less precise: the features and experiments title being the record's own, and no note counting as current or left out, both in sections this revision did not change
 - 2026-11-20, revised: progression replaces implementation in the record sense, a term swap the engineer settled; not re-checked
+- 2026-11-20, revised: `/progressions`, and its alias `/implementations`, lists the current progressions of every kind; checked: 108 directives, 105 kept, 3 less precise, 0 lost, 2 repairs; the third, the reason an untouched record shows one SHA twice, is a reason and is left as it is; re-checked: 108 directives, 106 kept, 2 less precise, 0 lost, 1 repair, `/progressions` taking the number and `current`; the other is that reason; re-checked: 108 directives, 107 kept, 1 less precise, 0 lost, the one being that reason
+- 2026-11-20, revised: where no progression is current, `/current` prints *No current progression (feature, experiment, article)*, in the engineer's words; checked: 108 directives, 107 kept, 1 less precise, 0 lost, the one being the reason left before
+- 2026-11-20, revised: the heading *Progressions (feature, experiment, article)*, and the line *No current progression.*, in the engineer's words; checked: 109 directives, 108 kept, 1 less precise, 0 lost, the one being the reason left before
+- 2026-11-20, revised: the heading names *content*, not *article*, in the engineer's words, a swap of one term for another the engineer settled; not re-checked
+- 2026-11-20, revised: `/contents` and `/content list` list the current content, as the content kind settles; checked: 77 directives, 76 kept, 0 less precise, 1 lost, 1 repair: the content rule is named in Related; re-checked: 77 directives, 77 kept, 0 less precise, 0 lost
 
 ## History
+
+Until Fri Nov 20 2026 there was no `/contents` command, and no list of content.
+
+Until Fri Nov 20 2026 the heading read *Progressions (feature, experiment, article)*.
+
+Until Fri Nov 20 2026 the progressions `/current` lists sat under a heading the rule did not name, and where none was current the line read *No current progression (feature, experiment, article)*.
+
+Until Fri Nov 20 2026, where no progression was current, `/current` printed *No current feature or experiment.*
+
+Until Fri Nov 20 2026 no command listed the current progressions of every kind but `/current`, and `/progressions` and `/implementations` did not exist.
 
 Until Fri Nov 20 2026 this rule said implementation where it now says progression, in the sense of a feature or an experiment and its record. The progression-replaces-implementation work item settled the change.
 
@@ -306,6 +333,7 @@ Related:
 - the file-names rule — the prefix the handle column carries
 - the `git` package's a-commits-sha-refers-to-the-work-the-commit-carries rule — what a SHA in those columns refers to when the engineer names one back
 - the `language` package's an-answer-is-a-list-and-prose-must-justify-itself rule — the answer's form, which this does not displace
+- the content-is-a-progression-without-the-steps-that-serve-only-code rule — the content kind, which `/contents` and `/content list` list
 
 ---
 
@@ -350,3 +378,8 @@ Changed by Scott Bellware on Fri Nov 13 2026 at 4:23:43 PM PT
 Changed by Scott Bellware on Fri Nov 13 2026 at 4:59:30 PM PT
 Changed by Scott Bellware on Wed Nov 18 2026 at 10:33:31 PM PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 12:22:43 AM PT
+Changed by Scott Bellware on Fri Nov 20 2026 at 10:25:21 AM PT
+Changed by Scott Bellware on Fri Nov 20 2026 at 10:37:55 AM PT
+Changed by Scott Bellware on Fri Nov 20 2026 at 10:51:26 AM PT
+Changed by Scott Bellware on Fri Nov 20 2026 at 10:55:05 AM PT
+Changed by Scott Bellware on Fri Nov 20 2026 at 12:20:19 PM PT
