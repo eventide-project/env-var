@@ -20,7 +20,7 @@ Trigger: When writing or changing a Slasher command, its help, or a shortcut ali
 
 **A command domain's rows live beside its skill, in `command-table-rows.md`.** A command domain is a group of root commands that share one heading, one description, and one help command in the Slasher help. Its row names the domain's help command, and its description is the one under that heading. A domain with no root command of its own name has a skill named for the domain, as `/process` for PROCESS and `/language` for LANGUAGE, and its rows live beside that skill. A package carries the rows of the domains it holds, as `imap` carries `/email`'s.
 
-**One row to a domain, and a few root commands have rows of their own.** `/features` has a row below `/feature`, `/experiments` below `/experiment`, `/decision` below `/log`, `/note` below `/decision`, and `/notes` below `/note`, each in its domain's rows file. `/pros-and-cons, /??`, `/ask-again, /aa`, `/estimate-confidence, /%`, `/unattended, /!`, `/shortcuts, /sc, /:`, and `/load` have rows of their own, beside their skills, in that order at the bottom of the table. The PHASE domain has no row. Write no other root command, alias, or subcommand into a row.
+**One row to a domain, and a few root commands have rows of their own.** `/features` has a row below `/feature`, `/experiments` below `/experiment`, `/contents` below `/content`, `/progressions, /implementations` below `/progression, /implementation`, `/decision` below `/log`, `/note` below `/decision`, and `/notes` below `/note`, each in its domain's rows file. `/pros-and-cons, /??`, `/ask-again, /aa`, `/estimate-confidence, /%`, `/unattended, /!`, `/shortcuts, /sc, /:`, and `/load` have rows of their own, beside their skills, in that order at the bottom of the table. The PHASE domain has no row. Write no other root command, alias, or subcommand into a row.
 
 **A description may open with *These commands*, as the help does.** No description opens with *This command*. Keep each row in line with the help: when a domain's heading, its help command, or its description changes in the help, change its row in the same commit.
 
@@ -273,7 +273,7 @@ Trigger: When starting a phase of an experiment or a feature, or when the engine
 
 Source: system/foundation/source/a-printed-list-of-records-is-formatted-as-a-table-or-as-a-list-of-rows.md
 
-Trigger: When the engineer asks for a list of records, as with `/item list`, `/list`, `/items`, `/current`, `/features`, `/experiments`, or `/notes`
+Trigger: When the engineer asks for a list of records, as with `/item list`, `/list`, `/items`, `/current`, `/features`, `/experiments`, `/contents`, or `/notes`
 
 1. When the engineer asks for a list of records, render it as a table where every field is short, and as rows where a field runs to a sentence. A table presents the fields in headed columns. Rows present one record to a line, with its fields in sequence and no columns. A list is called a table only where it is formatted as columns.
 2. This applies to any record type. That includes items, progression records, log entries, loop records, work session records, migration records, journal entries, and commits.
@@ -281,7 +281,7 @@ Trigger: When the engineer asks for a list of records, as with `/item list`, `/l
 4. The handle is the ISO-8601-UTC filename prefix for a working-state artifact, or the short SHA for a commit.
 5. Every column after the handle has a heading.
 6. Two SHA columns come right after the handle: the commit that created the record, then the last commit to touch it. A list of items takes no SHA columns, and opens with an ordinal ahead of the handle, which the engineer refers to a row by. The ordinal counts from 1, in the order the rows are printed.
-7. These two SHA columns are always present, in every list but a list of items, a list of commits, or the lists `/features` and `/experiments` print. They are not chosen per request.
+7. These two SHA columns are always present, in every list but a list of items, a list of commits, or the lists `/features`, `/experiments`, and `/contents` print. They are not chosen per request.
 8. After the SHA columns comes the title. Then comes one column for the fact asked about.
 
 ```
@@ -322,10 +322,10 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 ## The current command
 
-1. `/current` lists the Open and Active items, then, under a heading of their own, the current progressions. It leaves out Progression items, whose work the progressions show. `/items current` still lists them.
-2. The current progressions are the features and experiments whose `**State:**` line reads Open, Active, or Suspended.
+1. `/current` lists the Open and Active items, then, under the heading *Progressions (feature, experiment, content)*, the current progressions. It leaves out Progression items, whose work the progressions show. `/items current` still lists them.
+2. The current progressions are the progressions of every kind whose `**State:**` line reads Open, Active, or Suspended.
 3. Present each current progression as one row: its handle, its title, and its state. The title is the record's own, as in `Feature — The current command`. Give it no ordinal and no SHA columns.
-4. Where no progression is current, print the one line *No current feature or experiment.* under the summary's heading, in place of the rows.
+4. Where no progression is current, print the one line *No current progression.* under that heading, in place of the rows.
 5. The items table `/current` prints takes the kind column every list of items takes.
 6. `/current` takes an optional number *n*, as in `/current 5`. It then lists only the *n* most recently created Open and Active items, by handle, oldest first, with ordinals from 1. It lists the current progressions in full.
 7. Below the items table, under the heading *Other items*, print the count of each state other than Open and Active that some item holds, as one comma-separated sentence: `47 Realized, 18 Recorded, 12 Abandoned`. Order the states from the largest count to the smallest. Count Progression and Suspended items here too.
@@ -335,12 +335,14 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 1. `/features` lists the current features, and `/experiments` lists the current experiments: those whose `**State:**` line reads Open, Active, or Suspended.
 2. A record's kind is the word its title opens with, as in `Feature — The current command`.
-3. Present each record as one row: an ordinal, its handle, its title, and its state. Give it no SHA columns.
+3. Present each record as one row: an ordinal, its handle, its title, and its state. The title is the record's own. Give it no SHA columns.
 4. Each command takes an optional number *n*, as in `/features 3`. It then lists only the *n* most recently created current records of its kind, by handle, oldest first, with ordinals from 1.
 5. Each command takes `current` too, as `/items` does. `/features current` does what `/features` does, and `/features current 3` what `/features 3` does.
 6. Where none of its kind is current, print the one line *No current feature.* or *No current experiment.* in place of the rows.
 7. Below the list, under the heading *Other features* or *Other experiments*, print the count of each state other than Open, Active, and Suspended that some record of the kind holds, as one comma-separated sentence: `34 Completed, 1 Abandoned`. Order the states from the largest count to the smallest.
 8. A number given to the command does not change these counts.
+9. `/progressions`, and its alias `/implementations`, lists the current progressions of every kind, as `/features` lists the features, and takes the number *n* and `current` as `/features` takes them. Where none is current, print *No current progression.* Its counts sit under the heading *Other progressions*.
+10. `/contents`, and `/content list`, lists the current content, as `/features` lists the features, and takes the number *n* and `current` as `/features` takes them. Where none is current, print *No current content.* Its counts sit under the heading *Other content*.
 
 ## The notes command
 
@@ -365,18 +367,18 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 Source: system/foundation/source/a-progression-runs-on-a-branch-to-a-declared-end.md
 
-Trigger: When creating, starting, adding a worktree to, suspending, or concluding an experiment or feature progression
+Trigger: When creating, starting, adding a worktree to, suspending, or concluding an experiment, feature, or content progression
 
-1. A progression runs on its own branch, designed through the five hinges by DBE, to a declared state.
+1. A progression runs on its own branch, designed through the five hinges by DBE, to a declared state. Content leaves out the five hinges, the participation question, the forecast, and the verdict, as the content-is-a-progression-without-the-steps-that-serve-only-code rule says.
 2. It is never left silently open.
-3. Whether the work states a forecast decides the parts that differ while it runs. Whether it reaches a verdict is asked at its end. The tag names the record and the branch, and decides nothing else.
-4. Either kind opens with a question or an intent. A forecast is stated when the progression is created only where the engineer gives one. Only work with a forecast is asked the verdict question, and the engineer can conclude any work with a verdict word (see the the-progressions-directory-holds-one-record-per-progression rule).
+3. Whether the work states a forecast decides the parts that differ while it runs. Whether it reaches a verdict is asked at its end. The tag names the record and the branch, and decides nothing else, except `[content]`.
+4. Any kind opens with a question or an intent. No forecast question is asked. A forecast is stated only where the engineer gives one without being asked. Only work with a forecast is asked the verdict question, and the engineer can conclude any work with a verdict word (see the the-progressions-directory-holds-one-record-per-progression rule).
 5. A clause below names work with a forecast, or with or without a verdict, only because of that difference. Every other clause holds for all.
 
 ## The branch
 
 1. `new` writes the record `Open`, then creates the branch. `start` makes it `Active`. Where no progression is in place, `start` creates it as `new` does, and writes the record `Active`.
-2. Name it `experiment/<subject>` or `feature/<subject>`, matching the tag.
+2. Name it `experiment/<subject>`, `feature/<subject>`, `content/<subject>`, `progression/<subject>`, or `implementation/<subject>`, matching the tag.
 3. The subject is short, lower-case, and dash-separated, and names literally what is tested or built.
 4. Add `-run-<n>` only where the work has more than one run.
 5. With a worktree, the name carries `worktree/`: `experiment/worktree/<subject>`, `feature/worktree/<subject>`.
@@ -397,7 +399,7 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 
 1. An experiment or a feature may run in phases. Each phase is a question or an intent that serves the progression's.
 2. The record names the phases and their order when the progression is created, and, as each phase starts, the commit it branched from.
-3. When a phase is created, by `/phase new`, ask whether it states a forecast, whatever its progression chose: *No forecast*, then *State a forecast*. A phase with a forecast states it before its work. When its work is complete, ask it the verdict question, with the progression's three options. A phase without a forecast is not asked.
+3. A phase is not asked whether it states a forecast. It states one only where the engineer gives one without being asked, whatever its progression stated, and before its work. When its work is complete, ask it the verdict question, with the progression's three options. A phase without a forecast is not asked.
 4. A phase's branch is the progression's branch, a dot, and the phase's name: `experiment/rule-reduction.flattening`, `feature/worktree/skills.slash-commands`.
 5. Git refuses a slash here, because no branch can sit beneath another branch's name.
 6. A `worktree/` segment carries into each phase's name.
@@ -457,10 +459,10 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 
 ## The forecast and the verdict
 
-1. When the progression is created, ask whether the work states a forecast, through the selection interface, beside the working location and the participation. Its options read *No forecast*, then *State a forecast*, in that order. Record the answer as a confirmation, and write a stated forecast in the record.
-2. Do not ask it where the working location is the current branch. Work there states no forecast.
+1. Ask no forecast question when the progression is created. A forecast is what is expected to happen, stated before the work. The work states one only where the engineer gives one without being asked. Write it in the record.
+2. Work on the current branch states no forecast.
 3. Whether the work states a forecast follows neither the kind nor whether it opens with a question or an intent.
-4. At the end, when the work is complete, ask the verdict question of work with a forecast, and of no other work. Record the answer as a confirmation.
+4. At the end, when the work is complete, ask the verdict question of work with a forecast, and of no other work, through the selection interface. Record the answer as a confirmation.
 5. Its two options read, in these words and in this order: *Conclude without an engineer's verdict*, then *Conclude with an engineer's verdict*.
 6. Work concluded without a verdict concludes Completed. Work concluded with one concludes Affirmed, Refuted, or Inconclusive, on the engineer's declaration. Work without a forecast is not asked. `complete` concludes it Completed, and the engineer can conclude it with a verdict word instead.
 7. A third option reads *What's a verdict?* Selecting it explains, in a sentence or two, that a verdict is the engineer's declaration that the work is Affirmed, Refuted, or Inconclusive, against the forecast stated before the work, and that work without a verdict concludes Completed.
@@ -960,6 +962,52 @@ Trigger: When the engineer starts, ends, suspends, or resumes brainstorming (`/b
 11. `/brainstorm <text>` starts a brainstorm, records the text word for word as its one point, and ends it, in one reply. The end is the one `/brainstorm end` makes.
 12. `/brainstorm <kind> <text>` does the same into a new item of that kind. A first word that is a kind or a subcommand keeps that meaning, and the text is the words after the kind. `start`, `end`, `suspend`, `resume`, and `help` take no text.
 
+# Content is a progression without the steps that serve only code
+
+Source: system/foundation/source/content-is-a-progression-without-the-steps-that-serve-only-code.md
+
+Trigger: When the engineer types `/content` or `/contents`, or creates, starts, changes the state of, or concludes a content progression
+
+**Trigger:** When the engineer types `/content` or `/contents`, or creates, starts, changes the state of, or concludes a content progression
+
+**As the engineer stated it:** What kind of features does Slasher need to write content? For example, writing an article for a publication should happen on a branch, but an article isn't a feature or experiment. And not all writing is an article.
+
+**As the engineer later stated it:** The kind is content. The command is "/content"
+
+**Content is a progression whose product is writing**, such as an article, an essay, a lesson, or a page. One kind holds all writing. Its record is titled `Content — <name>` and tagged `[content]`. Its branch is `content/<subject>`, or `content/worktree/<subject>` where it has a worktree. The the-progressions-directory-holds-one-record-per-progression rule and the a-progression-runs-on-a-branch-to-a-declared-end rule govern it, except where this rule says otherwise.
+
+**Content keeps what every progression has.** It has a branch, a record with a state line, a declared end, and the working-location selection. It takes the same state words, the same log entries, and the same confirmations of a worktree and a branch deletion. Where it is created for an item, the item takes Progression, as for a feature.
+
+**Content leaves out the steps that serve only code, because it is content.** It goes through none of the five hinges, and it has no loop record. It is not asked whether the engineer is in the loop. It is not asked for a forecast, and it is not asked the verdict question. This holds whatever the progression produces. Code written in a content progression, such as a script that builds a site, goes through none of these steps either.
+
+**As the engineer stated it:** They're left out, answering *whether the steps that serve only code are left out because the work is content, or because it produces prose instead of code*. Asked on what basis, the engineer selected *Because it is content*.
+
+**Content has no standard phases.** The writer decides the phases of a piece, if any, and adds each one with `/phase new`.
+
+## The command
+
+**`/content` takes these subcommands:** `new`, `start`, `complete`, `defer`, `suspend`, `discontinue`, `obsolete`, `supersede`, `abandon`, `resume`, `status`, `list`, and `help`. Each does for content what the `/feature` subcommand of the same name does for a feature. `/content status` reports as the progression-status-reports-its-phases-its-state-what-exists-and-what-is-left rule says.
+
+**`/content` has no `new with phases`, and no `affirm`, `refute`, or `inconclusive`.** Content states no forecast and reaches no verdict. `/content complete` concludes it Completed.
+
+**As the engineer stated it:** Do not add these to the "/content" command: new with phases; affirm, refute, inconclusive. Include: defer, suspend, discontinue, obsolete, supersede, abandon
+
+**`/contents` and `/content list` list the current content**, as `/features` lists the current features, under the a-printed-list-of-records-is-formatted-as-a-table-or-as-a-list-of-rows rule.
+
+## The review before the merge
+
+**Where the `prose` package is active, `/content complete` offers a review before the merge.** Ask, through the selection interface, whether to review the content, with the options *Review* and *No review*. Where the writer selects *Review*, ask which kind of review, with the options `/prose critique`, `/prose suggest`, and `/prose line-edit`. Then run the review the writer selected, on the content the progression produced.
+
+**Ordinarily, the merge waits until the writer has accepted or rejected each of the review's suggestions.** The writer can leave the review before every suggestion is settled, and the merge then does not wait on it. A critique makes no suggestion, so the merge waits for nothing after it. Where the writer selects *No review*, conclude the content without one.
+
+**Where the `prose` package is not active, `/content complete` offers no review**, and concludes the content as any progression without a forecast concludes.
+
+**As the engineer stated it:** When it's time for a review, ask the user which type of review. And: Yes ordinarily, but the user can still escape the review. And: Offered by /content complete
+
+**Why:** writing belongs on a branch, with a record and a declared end, as code does. The steps that design code from its use site have nothing to act on in a piece of writing, and a forecast and a verdict do not apply to it. A review takes the place of the tests that a merge of code waits for.
+
+**How to apply:** on `/content`, read the subcommand, and act as `/feature` does for the same subcommand, with the content kind's title, tag, and branch name. Ask only the working location when the content is created. On `/content complete`, offer the review where `prose` is active, and wait for its suggestions to be settled before the merge, unless the writer leaves the review.
+
 # Dated artifacts are prefixed with an ISO 8601 UTC datetime, and system rules are not
 
 Source: system/foundation/source/dated-artifacts-are-prefixed-with-an-iso-8601-utc-datetime-and-system-rules-are-not.md
@@ -1084,14 +1132,17 @@ Trigger: When the engineer types `/item status`, or asks for the status of an it
 - **State:** the word on its `**State:**` line.
 - **What exists:** each thing the item asks for that now exists, such as a command, a rule, or a file.
 - **What is left:** each thing the item asks for that does not exist yet, and any decision it waits on.
+- **Ready to conclude:** yes or no, last. Where no, name what stands in the way. An item is ready to conclude when everything it asks for exists and no decision it needs is open.
+
+**As the engineer later stated it:** "/status" invoked on either an item or a progression includes in the output whether it's ready to be concluded
 
 **Read the item and the work when the command is typed, never from memory.** The item's content is point-in-time. What exists is read from the project as it now stands.
 
-**The report changes nothing.** It writes no record, changes no state, and offers no state change. Concluding the item is the engineer's to ask for.
+**The report changes nothing.** It writes no record, changes no state, and offers no state change. Concluding the item is the engineer's to ask for. *Ready to conclude* states a fact, and is not an offer to conclude.
 
 **Why:** the engineer often asks where one item stands, as *#6 status*. One subcommand answers it the same way each time: which item, its state, what exists, and what is left.
 
-**How to apply:** on `/item status`, find the item from the identifier, or the one Active item where none was given. Name it, then give its state, what exists, and what is left, each as a short list item.
+**How to apply:** on `/item status`, find the item from the identifier, or the one Active item where none was given. Name it, then give its state, what exists, what is left, and whether it is ready to conclude, each as a short list item.
 
 # Next takes the next step of the work under way, and next? names it
 
@@ -1165,11 +1216,11 @@ Trigger: When the engineer types `/packages`, or asks which packages are install
 
 Source: system/foundation/source/progression-status-reports-its-phases-its-state-what-exists-and-what-is-left.md
 
-Trigger: When the engineer types `/feature status` or `/experiment status`, or asks for the status of a feature or an experiment
+Trigger: When the engineer types `/feature status`, `/experiment status`, or `/content status`, or asks for the status of a feature, an experiment, or content
 
-**Trigger:** When the engineer types `/feature status` or `/experiment status`, or asks for the status of a feature or an experiment
+**Trigger:** When the engineer types `/feature status`, `/experiment status`, or `/content status`, or asks for the status of a feature, an experiment, or content
 
-**`/feature status` and `/experiment status` report the status of one progression.** A bare `/feature status` reports on the feature the conversation is on. Where that is not clear, it reports on the one feature whose `**State:**` line reads Active. Where no feature is Active, or more than one is, ask which feature is meant, through the selection interface, each Active feature an option where there are any. `/experiment status` does the same for an experiment.
+**`/feature status` and `/experiment status` report the status of one progression.** A bare `/feature status` reports on the feature the conversation is on. Where that is not clear, it reports on the one feature whose `**State:**` line reads Active. Where no feature is Active, or more than one is, ask which feature is meant, through the selection interface, each Active feature an option where there are any. `/experiment status` does the same for an experiment, and `/content status` for content.
 
 **As the engineer stated it:** Add the "status" subcommand to implementations
 
@@ -1188,14 +1239,17 @@ Trigger: When the engineer types `/feature status` or `/experiment status`, or a
 - **State:** the word on its `**State:**` line.
 - **What exists:** each thing the progression's question or intent asks for that now exists on its branch, such as a command, a rule, or a file.
 - **What is left:** each thing it asks for that does not exist yet, and any decision it waits on.
+- **Ready to conclude:** yes or no, last. Where no, name what stands in the way. A progression is ready to conclude when its plan is done, its work is committed, the automated suite passes, and its branch merges to its upstream branch without a conflict. A progression built on the current branch has nothing to merge. For work with a forecast, the line reports these facts only, since the length of that work is the engineer's judgment.
+
+**As the engineer later stated it:** "/status" invoked on either an item or a progression includes in the output whether it's ready to be concluded
 
 **Read the record, its branch, and the work when the command is typed, never from memory.**
 
-**The report changes nothing.** It writes no record, changes no state, and offers no state change. Concluding the progression is the engineer's to ask for.
+**The report changes nothing.** It writes no record, changes no state, and offers no state change. Concluding the progression is the engineer's to ask for. *Ready to conclude* states a fact, and is not an offer to conclude.
 
 **Why:** `/item status` reports where an item stands. A feature or an experiment is asked about the same way, and its phases are part of where it stands.
 
-**How to apply:** on `/feature status` or `/experiment status`, find the record from the identifier, or the one the conversation is on, or the one Active record of the kind. Name it, give its phases or its question or intent, then its state, what exists, and what is left.
+**How to apply:** on `/feature status`, `/experiment status`, or `/content status`, find the record from the identifier, or the one the conversation is on, or the one Active record of the kind. Name it, give its phases or its question or intent, then its state, what exists, what is left, and whether it is ready to conclude.
 
 # Projects lists the registry, and carries out an instruction in another project
 
@@ -1314,19 +1368,23 @@ Trigger: When the engineer types `/status`, or asks for the status of the work u
 
 **Trigger:** When the engineer types `/status`, or asks for the status of the work under way
 
-**`/status` reports the status of one item, feature, or experiment.** It finds the record, then reports on it as the command of its kind does: an item as `/item status` does, a feature as `/feature status` does, and an experiment as `/experiment status` does. It is in the PROCESS command domain, so `/status help` says that the command takes no `help`, and names `/process help`.
+**`/status` reports the status of one item, feature, experiment, or content progression.** It finds the record, then reports on it as the command of its kind does: an item as `/item status` does, a feature as `/feature status` does, an experiment as `/experiment status` does, and content as `/content status` does. It is in the PROCESS command domain, so `/status help` says that the command takes no `help`, and names `/process help`.
 
 **As the engineer stated it:** Add a root "/status" command
 
-**A bare `/status` reports on the work under way.** That is the feature or experiment the conversation is on. Where the conversation is on none, it is the one progression whose `**State:**` line reads Active, and where none is Active, the one Active item. Where more than one record is a candidate at the step that decides, ask which, through the selection interface, each candidate an option. Where no record is a candidate, say that no work is under way, and report nothing.
+**A bare `/status` reports on the work under way.** That is the feature, experiment, or content the conversation is on. Where the conversation is on none, it is the one progression whose `**State:**` line reads Active, and where none is Active, the one Active item. Where more than one record is a candidate at the step that decides, ask which, through the selection interface, each candidate an option. Where no record is a candidate, say that no work is under way, and report nothing.
 
 **`/status <record>` reports on the record the identifier names.** An identifier is any of three forms:
 
-- **a number**, the ordinal of a row in the last list of items, features, or experiments printed in the session, as `/status 3`
+- **a number**, the ordinal of a row in the last list of items, features, experiments, or content printed in the session, as `/status 3`
 - **a datetime prefix**, the record's ISO-8601-UTC filename prefix, looked for among the items and the progressions, as `/status 2026-10-02T14-10-05Z`
 - **words from the title**, which match the title of one item or progression, as `/status cart payment`
 
 **Where the identifier names no record, say so, and report nothing.** Where words match more than one record's title, ask which, through the selection interface, each match an option. Where a number is given and no list of records was printed in the session, say so, and report nothing.
+
+**The report ends with whether the record is ready to conclude**, for an item and for a progression alike, as the rule for its kind says.
+
+**As the engineer later stated it:** "/status" invoked on either an item or a progression includes in the output whether it's ready to be concluded
 
 **The report changes nothing.** It writes no record, changes no state, and offers no state change.
 
@@ -1672,30 +1730,30 @@ Trigger: When the engineer types `/print`, or asks for the last record or text w
 
 Source: system/foundation/source/the-progressions-directory-holds-one-record-per-progression.md
 
-Trigger: When creating or starting an experiment or feature, or writing or changing a progression record
+Trigger: When creating or starting an experiment, a feature, or content, or writing or changing a progression record
 
 1. `slasher/local/progressions/` holds progression records, one file per progression.
 2. A record carries how the progression started, where it is being worked, and what became of it.
 3. A progression is a bounded unit of work with a lifecycle.
 4. The record is a persisted, dated artifact, kept after the progression concludes.
-5. An experiment is tagged `[experiment]`, and a feature is tagged `[feature]`. These are ordinary square-bracket tags (see the a-record-may-be-categorized-with-square-bracket-tags rule).
-6. The tags name what the work is. No rule reads them to decide how the work runs.
-7. Either kind opens with a question or an intent, whichever the work has.
-8. Whether the work states a forecast is asked when the progression is created. Put it to the engineer, and record it as a confirmation beside the working location and the participation.
+5. An experiment is tagged `[experiment]`, a feature `[feature]`, and a piece of writing, called content, `[content]`. A progression created directly, with no kind, is tagged `[progression]`, or `[implementation]` where `/implementation` created it. These are ordinary square-bracket tags (see the a-record-may-be-categorized-with-square-bracket-tags rule).
+6. The tags name what the work is. No rule reads them to decide how the work runs, except `[content]`. Content leaves out the steps that serve only code, as the content-is-a-progression-without-the-steps-that-serve-only-code rule says.
+7. Any kind opens with a question or an intent, whichever the work has.
+8. No forecast question is asked. The work states a forecast only where the engineer gives one without being asked.
 9. Whether the work reaches a verdict is asked at the end, of work with a forecast only, and recorded as a confirmation. The lifecycle reads both. Neither follows from the kind, or from whether the work opens with a question or an intent.
 
 ## The record
 
 1. Open with the **Question** or the **Intent**.
-2. Then give the setup: a `**State:**` line, the upstream branch it merges into, the progression branch, its base, the working location chosen when the progression is created, and whether it states a forecast. Add whether it reaches a verdict at the end.
+2. Then give the setup: a `**State:**` line, the upstream branch it merges into, the progression branch, its base, the working location chosen when the progression is created, and the forecast where the engineer gives one. Add whether it reaches a verdict at the end.
 3. The upstream branch is `master` or another topic branch.
-4. The setup also includes a `**Tags:**` line carrying `[experiment]` or `[feature]`.
+4. The setup also includes a `**Tags:**` line carrying `[experiment]`, `[feature]`, `[content]`, `[progression]`, or `[implementation]`.
 5. Work with a forecast states it, what is expected to happen, before the work.
 6. As the work proceeds, it records what actually happened against the forecast.
 7. It then records the findings and any post-hoc misses, including outcomes the forecast did not account for.
 8. Work without a forecast records no comparison against one, and no findings or misses. It concludes Completed, unless the engineer concludes it with a verdict word.
 9. Every record carries the confirmations the lifecycle required, so the work's authority is auditable.
-10. Every record carries these: the working-location selection, the attended-or-unattended selection, and the forecast selection, each at the progression's creation, and the verdict selection at the end where the work has a forecast.
+10. Every record carries these: the working-location selection and the attended-or-unattended selection, each at the progression's creation, and the verdict selection at the end where the work has a forecast.
 11. Every record also carries these: adding a worktree to work already under way, and branch deletion with worktree removal.
 12. Work that reaches a verdict also records the affirmation declaration, concluding a superseded progression, and merging untested code.
 
@@ -1752,7 +1810,7 @@ Trigger: When creating or starting an experiment or feature, or writing or chang
 ## Format
 
 1. Use the same frontmatter-free markdown as rules: a title, then prose and tables.
-2. The title is `# Experiment — <name>` or `# Feature — <name>`.
+2. The title is `# Experiment — <name>`, `# Feature — <name>`, `# Content — <name>`, `# Progression — <name>`, or `# Implementation — <name>`.
 3. The kind reads in the title and is stated as data in the `**Tags:**` line.
 4. A record whose title and tag name different kinds is defective.
 5. The filename takes the ISO-8601-UTC prefix (see the file-names rule).
@@ -1957,10 +2015,10 @@ Source: system/foundation/source/unattended-carries-out-a-request-without-stoppi
 Trigger: When the engineer types `/unattended`
 
 1. `/unattended <request>` has the agent carry out the request on its own. With no request typed, ask for one through the free-text option.
-2. Show a plan first, through the selection interface: *Accept the plan?*, the plan as its list, and the options *Accept* and *Revise*. On *Revise*, revise and show it again. Generate nothing until it is accepted.
+2. Show a plan first, through the selection interface: *Accept the plan?*, the plan as its list, and the options *Accept* and *Revise*. On *Revise*, revise it as the engineer directs, and show it again. Generate nothing until it is accepted.
 3. After acceptance, decide every question yourself: candidates, design, wording, confirmations, and commits on any branch but `master`. Record each decision where its convention records it, as the agent's, with its reasoning.
 4. A commit on `master` and a push still wait for the engineer's selection.
-5. Where the request names a feature to build or an item to start, start an unattended feature for it, choosing its working location and whether it states a forecast, and recording them as the agent's selections. The verdict question at its end waits for the engineer. Otherwise work where the working tree is, creating no branch.
+5. Where the request names a feature to build or an item to start, start an unattended feature for it, choosing its working location and recording it as the agent's selection. It states no forecast unless the engineer gave one in the request. The verdict question at its end waits for the engineer. Otherwise work where the working tree is, creating no branch.
 6. It holds for the one request. The next prompt is attended unless it also begins with `/unattended`.
 
 # Working-state artifacts carry a provenance footer
