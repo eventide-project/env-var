@@ -31,6 +31,6 @@ the working directory, branch, and any uncommitted, untracked, or unpushed work.
 is this project's own. `slasher/system/` is installed and never edited in place.
 `slasher/local/` is everything this project writes: `rules/` and `vocabulary.md`
 alongside the working state — `logs/` (holding `log/`, `loops/`, and
-`work-sessions/`), `items/`, `implementations/`, and `migration/` — each worked with as
+`work-sessions/`), `items/`, `progressions/`, and `migration/` — each worked with as
 its convention describes, and only `rules/` and `vocabulary.md` read as binding at
 session start.
