@@ -24,15 +24,15 @@ Trigger: When writing or changing a Slasher command, its help, or a shortcut ali
 
 **A description may open with *These commands*, as the help does.** No description opens with *This command*. Keep each row in line with the help: when a domain's heading, its help command, or its description changes in the help, change its row in the same commit.
 
-**The table's top rows are foundation's.** `plugin/command-table-header.md` holds the heading and the rows that open the table: `/slasher help`, then each command with a shortcut alias, and `/next?`. Their order is `/commands, /;`, `/recent, /?`, `/current, /', /c`, `/next, /proceed, /.`, and `/next?`. A command of another package with a shortcut alias has its row beside its skill, as `/push, /p` in the `git` package, and `/print-and-review, /pr` in the `prose` package.
+**The table's top rows are foundation's.** `plugin/command-table-header.md` holds the heading and the rows that open the table: `/slasher help`, then each command with a shortcut alias, and `/next?`. Their order is `/commands, /;`, `/recent, /?`, `/current, /'`, `/next, /proceed, /.`, and `/next?`. A command of another package with a shortcut alias has its row beside its skill, as `/push, /p` and `/commit, /c` in the `git` package.
 
-**A row with a shortcut alias names the command first and the alias after it, as `/recent, /?`.** A command with an alias and a shortcut names the alias, then the shortcut last, as `/next, /proceed, /.`. A command with two shortcuts names both, in the order they were given, as `/current, /', /c`. This holds in the full table and in the startup table alike.
+**A row with a shortcut alias names the command first and the alias after it, as `/recent, /?`.** A command with an alias and a shortcut names the alias, then the shortcut last, as `/next, /proceed, /.`. A command with two shortcuts names both, in the order they were given, as `/shortcuts, /sc, /:`. This holds in the full table and in the startup table alike.
 
 **The help's order is the table's order.** `plugin/help-order` lists the domains in the order the help and the table both follow. A domain it does not list follows, in name order. Add a new domain to it where its row belongs.
 
 **A shortcut alias changes three files together.** Change its row in `command-table-header.md` or beside its skill, its row in `plugin/shortcuts.md`, and `plugin/command-table-startup.md` where it names the alias, in the same commit. `plugin/shortcuts.md` is foundation's, and lists another package's shortcut too, as `/p`.
 
-**The startup table's four rows stand in `plugin/command-table-startup.md`.** The `/slasher help` row also names `/help`. The `/commands, /;` row reads *Print the list of Slasher commands*. The `/recent, /?` row takes `/recent`'s description from the help. The `/current, /', /c` row reads *Lists the current items, features, and experiments.* The plugin build writes the sentence below them, naming every other command, so the sentence is never written by hand.
+**The startup table's four rows stand in `plugin/command-table-startup.md`.** The `/slasher help` row also names `/help`. The `/commands, /;` row reads *Print the list of Slasher commands*. The `/recent, /?` row takes `/recent`'s description from the help. The `/current, /'` row reads *Lists the current items, features, and experiments.* The plugin build writes the sentence below them, naming every other command, so the sentence is never written by hand.
 
 **Each table is followed by the help line:** *Type /help for all of Slasher's help, or /<command> help for one command's.* The plugin build adds it.
 
@@ -291,21 +291,22 @@ Trigger: When the engineer asks for a list of records, as with `/item list`, `/l
 | `2026-10-21T05-44-56Z` | `d27a638` | `66d2ea2` | Feature — "Item" replaces "idea" | Completed |
 ```
 
-A list of items takes the ordinal and no SHA columns:
+A list of items takes the ordinal, a kind column, and no SHA columns:
 
 ```
-| # |                        | item                        | state  |
-|---|------------------------|-----------------------------|--------|
-| 1 | `2026-08-10T20-54-51Z` | A Generalized Description   | Active |
-| 2 | `2026-08-23T06-58-41Z` | Slasher for content and web | Open   |
+| # |                        | item                        | kind   | state  |
+|---|------------------------|-----------------------------|--------|--------|
+| 1 | `2026-08-10T20-54-51Z` | A Generalized Description   | Design | Active |
+| 2 | `2026-08-23T06-58-41Z` | Slasher for content and web | Idea   | Open   |
 ```
 
 9. A record that was never amended shows the same SHA in both columns. This is intended, since it shows the record has not been touched since it was written.
 10. Choose the last column to fit the question.
 11. A list of items or implementations takes the state as its last column.
-12. A list of commits asked about for their subject widths takes the width.
-13. Do not add a column nobody asked for.
-14. A list of commits takes no SHA columns.
+12. Every list of items takes a kind column between the title and the state: `/items`, `/items current`, `/item list`, and `/current`. Name the kind each tag gives as a word, not a tag: *Idea* for `[idea]`, *Legal matter* for `[legal-matter]`. Name several tags each, separated by commas. A list of notes takes none.
+13. A list of commits asked about for their subject widths takes the width.
+14. Do not add a column nobody asked for.
+15. A list of commits takes no SHA columns.
 
 ## Listing items by state
 
@@ -315,7 +316,7 @@ A list of items takes the ordinal and no SHA columns:
 ## The items command
 
 1. `/items` lists every item, whatever its state, oldest first.
-2. Present each item as one row: an ordinal, its handle, its title, and its state. Give it no SHA columns and no kind column.
+2. Present each item as one row: an ordinal, its handle, its title, its kind, and its state. Give it no SHA columns.
 3. A Suspended item is a hidden record, counted rather than listed, under the a-status-report-prints-a-fixed-whole-project-report rule. Leave it out of the rows. Below the table, print a line giving their count and kind, as `1 suspended item`.
 4. `/items current` lists the Open, Active, and Implementation items, as `/item list current` does.
 
@@ -325,7 +326,7 @@ A list of items takes the ordinal and no SHA columns:
 2. The current implementations are the features and experiments whose `**State:**` line reads Open, Active, or Suspended.
 3. Present each current implementation as one row: its handle, its title, and its state. The title is the record's own, as in `Feature — The current command`. Give it no ordinal and no SHA columns.
 4. Where no implementation is current, print the one line *No current feature or experiment.* under the summary's heading, in place of the rows.
-5. In the items table `/current` prints, put a kind column between the title and the state. It names the kind each tag gives as a word, not a tag: *Idea* for `[idea]`, *Legal matter* for `[legal-matter]`. Several tags are named each, separated by commas. Other lists of items take no kind column unless it is asked for.
+5. The items table `/current` prints takes the kind column every list of items takes.
 6. `/current` takes an optional number *n*, as in `/current 5`. It then lists only the *n* most recently created Open and Active items, by handle, oldest first, with ordinals from 1. It lists the current implementations in full.
 7. Below the items table, under the heading *Other items*, print the count of each state other than Open and Active that some item holds, as one comma-separated sentence: `47 Realized, 18 Recorded, 12 Abandoned`. Order the states from the largest count to the smallest. Count Implementation and Suspended items here too.
 8. A number given to `/current` does not change these counts.
@@ -1193,11 +1194,11 @@ Trigger: When the engineer types `/packages`, or asks which packages are install
 
 Source: system/foundation/source/projects-lists-the-registry-and-carries-out-an-instruction-in-another-project.md
 
-Trigger: When the engineer asks for the Slasher projects on this machine, or asks for an instruction to be carried out in another project, as with `/projects`, `/projects -base`, `/base`, `/system`, `/projects -system`, or `/projects <name>`
+Trigger: When the engineer asks for the Slasher projects on this machine, or asks for an instruction to be carried out in another project, as with `/projects`, `/projects -workspace`, `/workspace`, `/system`, `/projects -system`, or `/projects <name>`
 
 1. `/projects` lists the Slasher projects registered on this machine, from within any project. Run foundation's `list-projects.sh`, which reads `~/.config/slasher/projects.toml`, and print its report. Where there is no registry, say so.
-2. `/projects -base <instruction>`, `/projects -system <instruction>`, and `/projects <name> <instruction>` carry out the instruction in the base project, the machine's system project, or the registered project with that name. `/base <instruction>` is an alias of `/projects -base <instruction>`, and `/system <instruction>` of `/projects -system <instruction>`.
-3. Resolve the target from the current project's root with `slasher/system/foundation/resolve-project.sh -base`, `-system`, or `<name>`, or `system/foundation/resolve-project.sh` where there is no `slasher/` directory. It prints the target's root.
+2. `/projects -workspace <instruction>`, `/projects -system <instruction>`, and `/projects <name> <instruction>` carry out the instruction in the workspace project, the machine's system project, or the registered project with that name. `/workspace <instruction>` is an alias of `/projects -workspace <instruction>`, and `/system <instruction>` of `/projects -system <instruction>`.
+3. Resolve the target from the current project's root with `slasher/system/foundation/resolve-project.sh -workspace`, `-system`, or `<name>`, or `system/foundation/resolve-project.sh` where there is no `slasher/` directory. It prints the target's root.
 4. Where the script fails, report its message and do nothing more.
 5. Before acting, run the target's loader from the target's root, and follow the rules it prints for the act.
 6. Carry out the instruction under the target's root, by the target's conventions. Report what was done and where.
@@ -1701,13 +1702,53 @@ Trigger: When the engineer types `/open`, or asks for a record they name to be o
 
 **Where the words match no record, say so, and open nothing.** Where an ordinal is given and no list of records was printed in the session, say so, and open nothing.
 
-**Where no words were typed, ask which record**, through the selection interface. Offer the current items and the current implementations, most recently created first.
+**As the engineer later stated it:** For #2 and #3, they should act on either the last record or the last text that was generated and being worked on.
+
+**Where no words were typed, open the last thing worked on: the more recent of the most recent principal record and the last text the agent generated that the engineer is working on.** The principal record is the one the a-reply-that-writes-a-record-ends-with-the-records-path rule names, and `/record open` opens the same one. The text is a piece the agent wrote in the chat and the engineer is working on, such as a draft under review. It is not every reply.
+
+1. Where the more recent is the record, open it as `/record open` does.
+2. Where the more recent is text already in a file, open that file.
+3. Where the more recent is text in the chat only, write it, as it now stands, to a markdown file in the system's temporary directory, named for the text, as `$TMPDIR/cart-receipt-draft.md`. Then open that file.
+4. Where there is neither, say so, and open nothing.
+
+After the open, say what was opened, in one line, with its path: from the project root for a record, and in full for a file outside the project.
 
 **`/open` is in the RECORD command domain.** `/record help` prints its help. `/open help` says that this command takes no `help`, names `/record help`, and does nothing more.
 
-**Why:** the engineer often wants to read or edit a record that is not the one just written, such as one a list just showed. `/record open` opens only the most recent principal record, and finding any other record takes a search.
+**Why:** the engineer often wants to read or edit a record that is not the one just written, such as one a list just showed. `/record open` opens only the most recent principal record, and finding any other record takes a search. A bare `/open` most often means the thing just worked on, which can be a draft that is not a record.
 
-**How to apply:** on `/open`, find the record the words name, and open it with the platform's command. Where the words name none, or more than one, say so or ask, as above.
+**How to apply:** on `/open`, find the record the words name, and open it with the platform's command. Where the words name none, or more than one, say so or ask, as above. With no words, open the more recent of the last principal record and the last text being worked on.
+
+# The print command prints the last record or text worked on
+
+Source: system/foundation/source/the-print-command-prints-the-last-record-or-text-worked-on.md
+
+Trigger: When the engineer types `/print`, or asks for the last record or text worked on to be printed
+
+**Trigger:** When the engineer types `/print`, or asks for the last record or text worked on to be printed
+
+**As the engineer stated it:** "/print" should print the last record.
+
+**As the engineer later stated it:** For #2 and #3, they should act on either the last record or the last text that was generated and being worked on.
+
+**As the engineer later stated it:** Do #2 with the same reasoning as the "/open" command.
+
+**A bare `/print` prints the last thing worked on: the more recent of the most recent principal record and the last text the agent generated that the engineer is working on.** The principal record is the one the a-reply-that-writes-a-record-ends-with-the-records-path rule names, and `/record print` prints the same one. The text is a piece the agent wrote in the chat and the engineer is working on, such as a draft under review. It is not every reply.
+
+1. Where the more recent is the record, print it as `/record print` does: its contents as the file now stands, under a line naming its path from the project root.
+2. Where the more recent is text already in a file, print that file's contents as the file now stands, under a line naming its path.
+3. Where the more recent is text in the chat only, print it as it now stands.
+4. Where there is neither, say so, and print nothing.
+
+**Print the contents as they are, with nothing added and nothing left out.** Act on nothing else.
+
+**`/print <record>` prints the record the words name**, in the same form, under a line naming its path from the project root. The words name a record as they do for `/open`, under the the-open-command-opens-a-named-record-in-its-default-application rule: an ordinal from the list of records printed last, a handle, a path or a filename, or words from the record's title or filename. Where the words match more than one record, ask which, through the selection interface. Where they match none, say so, and print nothing.
+
+**`/print` is in the RECORD command domain.** `/record help` prints its help. `/print help` says that this command takes no `help`, names `/record help`, and does nothing more.
+
+**Why:** the engineer often wants to read again the thing just worked on, in full, in the chat. That thing can be a record or a draft that is not a record. A bare `/print` most often means the thing just worked on, as a bare `/open` does, so the two commands choose it the same way.
+
+**How to apply:** on a bare `/print`, take the more recent of the last principal record and the last text being worked on, and print it as it now stands. With words, print the record they name.
 
 # The recent report says what was recently done, and what is next
 
