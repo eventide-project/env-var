@@ -53,36 +53,37 @@ Related:
 - the the-progressions-directory-holds-one-record-per-progression rule — the states of `[experiment]` and `[feature]`
 - the the-items-directory-holds-one-file-per-item rule — the states of an item, and of `[work]`
 - the a-note-is-a-remark-worth-keeping-whose-one-state-recorded-never-changes rule — the one state of `[note]`
-- the `journal` package's a-journal-entry-has-a-human-readable-datetime-line-under-its-title rule — where a journal entry's `**Tags:**` line sits
+- the `journal` package's journal-entries-are-recorded-in-the-writers-journal-directory-one-file-per-entry rule — where a journal entry's `**Tags:**` line sits
 
 ---
 
-Authored by Scott Bellware on Mon Aug 17 2026 at 10:13:43 PM PT
-Changed by Scott Bellware on Mon Aug 17 2026 at 10:15:53 PM PT
-Changed by Scott Bellware on Mon Aug 17 2026 at 10:39:52 PM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 12:31:05 PM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 1:41:52 PM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 2:11:33 PM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 2:47:19 PM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 3:04:41 PM PT
-Changed by Scott Bellware on Wed Oct 14 2026 at 1:11:55 PM PT
-Changed by Scott Bellware on Wed Oct 21 2026 at 9:37:27 AM PT
-Changed by Scott Bellware on Thu Oct 22 2026 at 9:53:03 AM PT
-Changed by Scott Bellware on Sat Oct 24 2026 at 3:50:21 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:11:46 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:21:13 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:21:17 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:21:39 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:24:25 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:24:35 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 2:38:01 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 2:42:32 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 6:12:53 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 2:06:51 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 2:19:36 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 2:29:24 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 9:42:16 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 2:41:43 PM PT
-Changed by Scott Bellware on Thu Oct 29 2026 at 6:34:30 PM PT
-Changed by Scott Bellware on Wed Nov 11 2026 at 10:44:56 AM PT
-Changed by Scott Bellware on Fri Nov 20 2026 at 12:24:11 AM PT
+Authored by Scott Bellware on Mon Aug 17 2026 at 22:13:43 PT
+Changed by Scott Bellware on Mon Aug 17 2026 at 22:15:53 PT
+Changed by Scott Bellware on Mon Aug 17 2026 at 22:39:52 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 12:31:05 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 13:41:52 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 14:11:33 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 14:47:19 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 15:04:41 PT
+Changed by Scott Bellware on Wed Oct 14 2026 at 13:11:55 PT
+Changed by Scott Bellware on Wed Oct 21 2026 at 09:37:27 PT
+Changed by Scott Bellware on Thu Oct 22 2026 at 09:53:03 PT
+Changed by Scott Bellware on Sat Oct 24 2026 at 15:50:21 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:11:46 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:21:13 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:21:17 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:21:39 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:24:25 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:24:35 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 14:38:01 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 14:42:32 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 18:12:53 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 14:19:36 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 21:42:16 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 14:41:43 PT
+Changed by Scott Bellware on Thu Oct 29 2026 at 18:34:30 PT
+Changed by Scott Bellware on Wed Nov 11 2026 at 10:44:56 PT
+Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
+Changed by Scott Bellware on Sun Nov 22 2026 at 13:08:40 PT

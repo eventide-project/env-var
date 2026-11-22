@@ -56,33 +56,6 @@ Trigger: When running or writing a Slasher slash command
 8. A command's skill only reads the words typed, and hands the act to the rule that governs it. That rule says what the act is. This rule does not, and governs only how a command is typed and how its words are read.
 9. `help` is always the subcommand, never an argument. `/reserve help` does not reserve the word "help".
 
-# A date in a record's title is written as the day, the date, and the 24-hour time
-
-Source: system/foundation/source/a-date-in-a-records-title-is-written-as-the-day-the-date-and-the-24-hour-time.md
-
-Trigger: When writing a date into a working-state record's title
-
-1. A working-state record's title may carry a date, as the work session record's `# Work Session — <name> (<date>)` does.
-2. In any record whose title is dated, write the date in this form:
-
-```
-Mon Jan 1 2026 18:06
-```
-
-3. The order is day-of-week, month, day, year, then 24-hour hours and minutes.
-4. Do not write `at`, AM/PM, or seconds.
-5. Do not add a timezone abbreviation or any other timezone marker.
-6. The time is the author's local time.
-7. The date is the record's authoring time. It is the same instant as its ISO-8601-UTC filename prefix, rendered in local time.
-8. For a record covering work over more than one day, the title still names the single moment the record was written.
-9. Do not write a date range.
-10. Render the date with the command `date "+%a %b %-d %Y %H:%M"`.
-11. This title form is distinct from the other two record date formats. Each format is used only where it is specified.
-12. The filename prefix stays machine-sortable UTC to the second, such as `2026-07-24T18-16-22Z-…`, per the file-names rule.
-13. The provenance footer stays local time to the second with a zone abbreviation, such as `Fri Jul 24 2026 at 11:58:56 AM PT`, per the record-a-rules-authorship-in-a-provenance-footer rule.
-14. The title is the one exception to the a-time-value-carries-minutes-and-seconds rule. Every other datetime written into a file carries seconds.
-15. The exception is narrow and covers only the title's date.
-
 # A design section documenting a package dependency is titled "Package Dependency"
 
 Source: system/foundation/source/a-design-section-documenting-a-package-dependency-is-titled-package-dependency.md
@@ -277,27 +250,27 @@ Trigger: When the engineer asks for a list of records, as with `/item list`, `/l
 
 1. When the engineer asks for a list of records, render it as a table where every field is short, and as rows where a field runs to a sentence. A table presents the fields in headed columns. Rows present one record to a line, with its fields in sequence and no columns. A list is called a table only where it is formatted as columns.
 2. This applies to any record type. That includes items, progression records, log entries, loop records, work session records, migration records, journal entries, and commits.
-3. The first column is the record's handle and has no heading.
-4. The handle is the ISO-8601-UTC filename prefix for a working-state artifact, or the short SHA for a commit.
-5. Every column after the handle has a heading.
-6. Two SHA columns come right after the handle: the commit that created the record, then the last commit to touch it. A list of items takes no SHA columns, and opens with an ordinal ahead of the handle, which the engineer refers to a row by. The ordinal counts from 1, in the order the rows are printed. A list of progressions opens with a letter ordinal instead: A, B, C, from A in the order the rows are printed, then AA, AB, and so on after Z. The engineer may type a letter in either case. A letter never names an item's row, and a number never names a progression's, so each row `/current` prints has an ordinal no other row has.
+3. The first column is the record's date and has no heading.
+4. For a working-state artifact, the date is its short date: the day its ISO-8601-UTC file name prefix names, in local time, as `Sat Nov 21`. Show no file name prefix. For a commit, the first column is the short SHA. Print the short date with `slasher/system/foundation/format-datetime.sh short-date <prefix>`, never by working it out, as `2026-11-22T02-01-28Z` prints `Sat Nov 21`. Two records written on the same day show the same date, and their order tells them apart. Write a non-breaking space, U+00A0, between the short date's parts, so the date does not break across lines.
+5. Every column after the date has a heading.
+6. Two SHA columns come right after the date: the commit that created the record, then the last commit to touch it. A list of items takes no SHA columns, and opens with an ordinal ahead of the date, which the engineer refers to a row by. The ordinal counts from 1, in the order the rows are printed. A list of progressions opens with a letter ordinal instead: A, B, C, from A in the order the rows are printed, then AA, AB, and so on after Z. The engineer may type a letter in either case. A letter never names an item's row, and a number never names a progression's, so each row `/current` prints has an ordinal no other row has.
 7. These two SHA columns are always present, in every list but a list of items, a list of commits, or the lists `/features`, `/experiments`, and `/contents` print. They are not chosen per request.
 8. After the SHA columns comes the title. Then comes one column for the fact asked about.
 
 ```
-|                        | created   | changed   | progression                      | state     |
-|------------------------|-----------|-----------|----------------------------------|-----------|
-| `2026-08-25T00-36-18Z` | `159985b` | `ed7ec4a` | Feature — Self-Explanation       | Abandoned |
-| `2026-10-21T05-44-56Z` | `d27a638` | `66d2ea2` | Feature — "Item" replaces "idea" | Completed |
+|            | created   | changed   | progression                      | state     |
+|------------|-----------|-----------|----------------------------------|-----------|
+| Mon Aug 24 | `159985b` | `ed7ec4a` | Feature — Self-Explanation       | Abandoned |
+| Tue Oct 20 | `d27a638` | `66d2ea2` | Feature — "Item" replaces "idea" | Completed |
 ```
 
 A list of items takes the ordinal, a kind column, and no SHA columns:
 
 ```
-| # |                        | item                        | kind   | state  |
-|---|------------------------|-----------------------------|--------|--------|
-| 1 | `2026-08-10T20-54-51Z` | A Generalized Description   | Design | Active |
-| 2 | `2026-08-23T06-58-41Z` | Slasher for content and web | Idea   | Open   |
+| # |            | item                        | kind   | state  |
+|---|------------|-----------------------------|--------|--------|
+| 1 | Mon Aug 10 | A Generalized Description   | Design | Active |
+| 2 | Sat Aug 22 | Slasher for content and web | Idea   | Open   |
 ```
 
 9. A record that was never amended shows the same SHA in both columns. This is intended, since it shows the record has not been touched since it was written.
@@ -316,7 +289,7 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 ## The items command
 
 1. `/items` lists every item, whatever its state, oldest first.
-2. Present each item as one row: an ordinal, its handle, its title, its kind, and its state. Give it no SHA columns.
+2. Present each item as one row: an ordinal, its date, its title, its kind, and its state. Give it no SHA columns.
 3. A Suspended item is a hidden record, counted rather than listed, under the a-status-report-prints-a-fixed-whole-project-report rule. Leave it out of the rows. Below the table, print a line giving their count and kind, as `1 suspended item`.
 4. `/items current` lists the Open, Active, and Progression items, as `/item list current` does.
 
@@ -324,19 +297,19 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 1. `/current` lists the Open and Active items, then, under the heading *Progressions (feature, experiment, content)*, the current progressions. It leaves out Progression items, whose work the progressions show. `/items current` still lists them.
 2. The current progressions are the progressions of every kind whose `**State:**` line reads Open, Active, or Suspended.
-3. Present each current progression as one row: its letter ordinal, its handle, its title, and its state. The title is the record's own, as in `Feature — The current command`. Give it no SHA columns. Its letters count from A, apart from the items' numbers.
+3. Present each current progression as one row: its letter ordinal, its date, its title, and its state. The title is the record's own, as in `Feature — The current command`. Give it no SHA columns. Its letters count from A, apart from the items' numbers.
 4. Where no progression is current, print the one line *No current progression.* under that heading, in place of the rows.
 5. The items table `/current` prints takes the kind column every list of items takes.
-6. `/current` takes an optional number *n*, as in `/current 5`. It then lists only the *n* most recently created Open and Active items, by handle, oldest first, with ordinals from 1. It lists the current progressions in full.
-7. Below the items table, under the heading *Other items*, print the count of each state other than Open and Active that some item holds, as one comma-separated sentence: `47 Realized, 18 Recorded, 12 Abandoned`. Order the states from the largest count to the smallest. Count Progression and Suspended items here too.
-8. A number given to `/current` does not change these counts.
+6. `/current` takes an optional number *n*, as in `/current 5`. It then lists only the *n* most recently created Open and Active items, by file name prefix, oldest first, with ordinals from 1. It lists the current progressions in full.
+7. Print no item totals and no *Other items* heading. Below the items table, print one line giving the count and kind of the Suspended items, as `1 suspended item`, and no line where none is Suspended.
+8. A number given to `/current` does not change this count.
 
 ## The features and experiments commands
 
 1. `/features` lists the current features, and `/experiments` lists the current experiments: those whose `**State:**` line reads Open, Active, or Suspended.
 2. A record's kind is the word its title opens with, as in `Feature — The current command`.
-3. Present each record as one row: a letter ordinal, its handle, its title, and its state. The title is the record's own. Give it no SHA columns.
-4. Each command takes an optional number *n*, as in `/features 3`. It then lists only the *n* most recently created current records of its kind, by handle, oldest first, with ordinals from A.
+3. Present each record as one row: a letter ordinal, its date, its title, and its state. The title is the record's own. Give it no SHA columns.
+4. Each command takes an optional number *n*, as in `/features 3`. It then lists only the *n* most recently created current records of its kind, by file name prefix, oldest first, with ordinals from A.
 5. Each command takes `current` too, as `/items` does. `/features current` does what `/features` does, and `/features current 3` what `/features 3` does.
 6. Where none of its kind is current, print the one line *No current feature.* or *No current experiment.* in place of the rows.
 7. Below the list, under the heading *Other features* or *Other experiments*, print the count of each state other than Open, Active, and Suspended that some record of the kind holds, as one comma-separated sentence: `34 Completed, 1 Abandoned`. Order the states from the largest count to the smallest.
@@ -347,8 +320,8 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 ## The notes command
 
 1. `/notes` lists every item tagged `[note]`, oldest first.
-2. Present each note as one row: an ordinal, its handle, and its title. Give it no SHA columns and no state column.
-3. `/notes` takes an optional number *n*, as in `/notes 3`. It then lists only the *n* most recently created notes, by handle, oldest first, with ordinals from 1.
+2. Present each note as one row: an ordinal, its date, and its title. Give it no SHA columns and no state column.
+3. `/notes` takes an optional number *n*, as in `/notes 3`. It then lists only the *n* most recently created notes, by file name prefix, oldest first, with ordinals from 1.
 4. Where no note exists, print the one line *No note.* in place of the rows.
 
 ## Keep every column short
@@ -377,7 +350,7 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 
 ## The branch
 
-1. `new` writes the record `Open`, then creates the branch. `start` makes it `Active`. Where no progression is in place, `start` creates it as `new` does, and writes the record `Active`.
+1. `new` writes the record `Open`, commits it with its log entry on the upstream branch, `master` in the ordinary case, and creates no branch. It asks neither the working-location question nor the participation question. `start` asks both, makes the record `Active`, and creates the branch. Where no progression is in place, `start` creates it and starts it in one step.
 2. Name it `experiment/<subject>`, `feature/<subject>`, `content/<subject>`, `progression/<subject>`, or `implementation/<subject>`, matching the tag.
 3. The subject is short, lower-case, and dash-separated, and names literally what is tested or built.
 4. Add `-run-<n>` only where the work has more than one run.
@@ -391,7 +364,7 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 12. Record the branch, its upstream, and its base. Record the base as its commit SHA and the ref it came from.
 13. Make no git tag for the base.
 14. A later run branches from the recorded commit.
-15. Except on the current branch, `new`, or `start` where it creates the progression, commits the first record, `Open` or `Active`, and its log entry on the upstream branch, `master` in the ordinary case, then creates the progression branch from that commit.
+15. Except on the current branch, `start` writes the working location, the participation level, and the progression branch into the record, commits it `Active` with its log entry on the upstream branch, `master` in the ordinary case, then creates the progression branch from that commit. An `Open` record names no progression branch, base, or working location.
 16. Make every later update to the record on the progression branch. The first records the base, the commit that holds the first record, which that record cannot name. Leave the upstream branch's copy as first written until the work merges.
 17. Where the working location is the current branch, write the record there. There is no second copy.
 
@@ -419,7 +392,7 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 
 ## The working location
 
-1. Put the working location through the selection interface each time a progression is created, with no default.
+1. Put the working location through the selection interface each time a progression is started, with no default. `new` does not ask it.
 2. Each option states what it creates:
 
 > **Branch only** — Create the branch and switch this working tree to it. At the conclusion this
@@ -452,9 +425,9 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 
 ## Participation
 
-1. Put attended or unattended through the selection interface beside the working location.
+1. Put attended or unattended through the selection interface beside the working location, when the progression is started.
 2. Attended is the default.
-3. The design-by-efferent attended-or-unattended-is-chosen-when-the-work-is-created rule states why the two sit at one gate, and what changes between them.
+3. The design-by-efferent attended-or-unattended-is-chosen-when-the-work-is-started rule states why the two sit at one gate, and what changes between them.
 4. Record both choices.
 
 ## The forecast and the verdict
@@ -1024,7 +997,7 @@ Trigger: When creating and naming a new file under slasher/local/ or a new rule 
 
 ## Format
 1. The prefix is an ISO 8601 datetime normalized to UTC. A dash-separated, lower-case name and `.md` follow it.
-2. **Format:** `YYYY-MM-DDTHH-MM-SSZ-<name>.md`.
+2. **Format:** `YYYY-MM-DDTHH-MM-SSZ-<name>.md`. The prefix is the iso-full format in UTC, under the dates-and-times-are-written-in-named-formats rule.
 3. Join the date and time with `T`. The trailing `Z` marks UTC.
 4. Write the time's colons as dashes, for filesystem safety, as in `2026-07-01T20-40-00Z-some-name.md`.
 5. The name is dash-separated and lower-case.
@@ -1036,6 +1009,59 @@ Trigger: When creating and naming a new file under slasher/local/ or a new rule 
 2. Name a rule in a distributed package (`foundation`, `language`, `testing`, …) by a dash-separated, lower-case name alone. An example is `write-subject-first-commit-messages.md`, not `2026-…-subject-first-commit-messages.md`.
 3. A package's structural files take no prefix. These are `README.md`, `vocabulary.md`, and `install-dependencies.sh`, each named by what it is.
 4. A project's own `slasher/local/vocabulary.md` takes no prefix.
+
+# Dates and times are written in named formats
+
+Source: system/foundation/source/dates-and-times-are-written-in-named-formats.md
+
+Trigger: When writing a date or a time into a file, a file name, or a printed list
+
+1. Write every date and time in one of the named formats. A format is named for its form, not for where it is used.
+2. Each use takes the format the mapping names. Do not write a date or a time in a form the table does not name.
+
+## The formats
+
+| Name | Form | Example |
+|---|---|---|
+| **iso-full** | `YYYY-MM-DDTHH-MM-SS` | `2026-11-21T18-01-28` |
+| **iso-date-short-time** | `YYYY-MM-DDTHH-MM` | `2026-11-21T18-01` |
+| **iso-date** | `YYYY-MM-DD` | `2026-11-21` |
+| **date** | `Ddd Mmm D YYYY` | `Sat Nov 21 2026` |
+| **short-date** | `Ddd Mmm D` | `Sat Nov 21` |
+| **date-time-text** | `Ddd Mmm D YYYY at HH:MM:SS` | `Sat Nov 21 2026 at 18:01:28` |
+
+1. The time is 24-hour. The day of the month takes no leading zero.
+2. An ISO format writes the time's colons as dashes.
+
+## The zone
+
+1. An ISO format is written in UTC or local time. A text format, `date`, `short-date`, or `date-time-text`, is written in local time only.
+2. A time in UTC ends in `Z`, as `2026-11-22T02-01-28Z`.
+3. A time in local time in a text format ends in the zone abbreviation, as `18:01:28 PT`. Write `PT`, not `PST` or `PDT`.
+4. A time in local time in an ISO format has no suffix. Never write a numeric offset.
+5. A format with no time has no suffix, and names the local day.
+
+## The mapping
+
+| Use | Format | Zone | Example |
+|---|---|---|---|
+| a dated record's file name prefix | iso-full | UTC | `2026-11-22T02-01-28Z` |
+| a journal entry's file name stamp | iso-date-short-time | local | `2026-11-21T18-01` |
+| a journal entry's file name stamp, where the writer gives seconds | iso-full | local | `2026-11-21T18-01-28` |
+| a journal entry's file name stamp, where the writer gives no time | iso-date | local | `2026-11-21` |
+| a provenance footer line | date-time-text | local | `Sat Nov 21 2026 at 18:01:28 PT` |
+| a Settled resolution, a confirmation, or a Compression line | iso-date | local | `2026-11-21` |
+| a History line | date | local | `Until Sat Nov 21 2026 …` |
+| a printed list of records | short-date | local | `Sat Nov 21` |
+
+1. A record's title carries no date.
+2. A journal entry carries no datetime line under its title.
+3. Add a use to the mapping before writing it. A new form is added to the table first.
+
+## Converting
+
+1. Convert a UTC time to local time with `slasher/system/foundation/format-datetime.sh <format> <prefix>`, never by working it out. `format-datetime.sh short-date 2026-11-22T02-01-28Z` prints `Sat Nov 21`. With no prefix it prints the present moment.
+2. When a time carries seconds is the a-time-value-carries-minutes-and-seconds rule's. A value already written keeps its precision.
 
 # Disclosure is the one reason to edit a historical record
 
@@ -1321,8 +1347,8 @@ Changed by <name> on <datetime>
 Changed by <other name> on <datetime>
 ```
 
-4. The datetime is human-readable local time, formatted `Mon Jan 1 2026 at 3:45:12 PM PT`.
-5. It gives day-of-week, month, day, year, then the time with AM/PM and a timezone abbreviation.
+4. The datetime is human-readable local time, formatted `Mon Jan 1 2026 at 15:45:12 PT`.
+5. It gives day-of-week, month, day, year, then the time as 24-hour hours, minutes, and seconds, and a timezone abbreviation. It carries no AM/PM. It is the date-time-text format in local time, under the dates-and-times-are-written-in-named-formats rule.
 6. The time is in the author's local time.
 7. The time carries minutes and seconds, per the a-time-value-carries-minutes-and-seconds rule.
 8. The footer does not use the ISO-8601-UTC filename-prefix form.
@@ -1330,7 +1356,7 @@ Changed by <other name> on <datetime>
 10. A Changed line is appended each time the rule is edited, oldest first.
 11. Never rewrite or remove an earlier line.
 12. Earlier lines keep the form they were written in. Lines written at hour resolution stay at hour resolution.
-13. Only new lines take the full time. Both forms may coexist in one footer.
+13. Only new lines take the full time. Both forms may coexist in one footer. Lines written in the 12-hour form keep it beside new 24-hour lines.
 14. The name is the contributor's name, as in their git identity.
 15. When authoring a new rule, end it with a `---` divider.
 16. Below the divider, add an `Authored by <name> on <local datetime>` line.
@@ -1637,13 +1663,13 @@ Trigger: When the engineer types `/open`, or asks for a record they name to be o
 **The words name a record in one of four ways.**
 
 1. An ordinal from the list of records printed last in the session: a number for an item's row, as `#3` or `3`, as in `/open #3` after `/items current`, and a letter for a progression's, as `#B` or `B`, as in `/open B` after `/features`. A letter may be typed in either case.
-2. A handle, the record's ISO-8601-UTC filename prefix, as `2026-03-02T10-15-00Z`, or enough of its start to match one record.
+2. A file name prefix, the record's ISO-8601-UTC date and time, as `2026-03-02T10-15-00Z`, or enough of its start to match one record.
 3. A path or a filename, as `slasher/local/items/2026-03-02T10-15-00Z-the-cart-keeps-its-contents.md`.
 4. Words from the record's title or filename, as `/open cart contents`.
 
 **Where the words match one record, open it.** Name it before opening it, so an ordinal is confirmed: after an open, say what was opened, in one line, with the record's title and its path from the project root, in backticks. Act on nothing else.
 
-**Where the words match more than one record, ask which**, through the selection interface, each record an option, named by its title and its handle. Where more match than the selection holds, offer the most recently created, and say how many others matched.
+**Where the words match more than one record, ask which**, through the selection interface, each record an option, named by its title and its file name prefix. Where more match than the selection holds, offer the most recently created, and say how many others matched.
 
 **Where the words match no record, say so, and open nothing.** Where an ordinal is given and no list of records was printed in the session, say so, and open nothing.
 
@@ -1687,7 +1713,7 @@ Trigger: When the engineer types `/print`, or asks for the last record or text w
 
 **Print the contents as they are, with nothing added and nothing left out.** Act on nothing else.
 
-**`/print <record>` prints the record the words name**, in the same form, under a line naming its path from the project root. The words name a record as they do for `/open`, under the the-open-command-opens-a-named-record-in-its-default-application rule: an ordinal from the list of records printed last, a handle, a path or a filename, or words from the record's title or filename. Where the words match more than one record, ask which, through the selection interface. Where they match none, say so, and print nothing.
+**`/print <record>` prints the record the words name**, in the same form, under a line naming its path from the project root. The words name a record as they do for `/open`, under the the-open-command-opens-a-named-record-in-its-default-application rule: an ordinal from the list of records printed last, a file name prefix, a path or a filename, or words from the record's title or filename. Where the words match more than one record, ask which, through the selection interface. Where they match none, say so, and print nothing.
 
 **`/print` is in the RECORD command domain.** `/record help` prints its help. `/print help` says that this command takes no `help`, names `/record help`, and does nothing more.
 
@@ -1714,7 +1740,7 @@ Trigger: When creating or starting an experiment, a feature, or content, or writ
 ## The record
 
 1. Open with the **Question** or the **Intent**.
-2. Then give the setup: a `**State:**` line, the upstream branch it merges into, the progression branch, its base, the working location chosen when the progression is created, and the forecast where the engineer gives one. Add whether it reaches a verdict at the end.
+2. Then give the setup: a `**State:**` line, the upstream branch it merges into, the progression branch, its base, the working location chosen when the progression is started, and the forecast where the engineer gives one. Add whether it reaches a verdict at the end.
 3. The upstream branch is `master` or another topic branch.
 4. The setup also includes a `**Tags:**` line carrying `[experiment]`, `[feature]`, `[content]`, `[progression]`, or `[implementation]`.
 5. Work with a forecast states it, what is expected to happen, before the work.
@@ -1722,7 +1748,7 @@ Trigger: When creating or starting an experiment, a feature, or content, or writ
 7. It then records the findings and any post-hoc misses, including outcomes the forecast did not account for.
 8. Work without a forecast records no comparison against one, and no findings or misses. It concludes Completed, unless the engineer concludes it with a verdict word.
 9. Every record carries the confirmations the lifecycle required, so the work's authority is auditable.
-10. Every record carries these: the working-location selection and the attended-or-unattended selection, each at the progression's creation, and the verdict selection at the end where the work has a forecast.
+10. Every record carries these: the working-location selection and the attended-or-unattended selection, each at the progression's start, and the verdict selection at the end where the work has a forecast.
 11. Every record also carries these: adding a worktree to work already under way, and branch deletion with worktree removal.
 12. Work that reaches a verdict also records the affirmation declaration, concluding a superseded progression, and merging untested code.
 
@@ -1735,7 +1761,7 @@ Trigger: When creating or starting an experiment, a feature, or content, or writ
 5. `Active` is the in-progress state, as it is for an item.
 6. A record without a line is a defect. Absence is not a state.
 7. Do not invent a state word.
-8. `new` creates the branch and writes the record `Open`. `start` makes it `Active`. Where no progression is in place, `start` creates the branch and writes the record `Active`.
+8. `new` writes the record `Open`, and creates no branch. An `Open` record names no progression branch, base, or working location. `start` makes it `Active` and creates the branch. Where no progression is in place, `start` creates the record and the branch, and writes the record `Active`.
 9. The filename carries no state (see the a-records-file-name-carries-no-state rule).
 10. The state words every progression takes are these.
     - **Open**: the record and the branch exist, and the work has not started.

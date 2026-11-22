@@ -54,7 +54,7 @@ Foundation-domain word substitutions. When the impulse is a word in the **Don't 
   - **It overlaps the `Superseded` state word, deliberately and at a cost.** The the-items-directory-holds-one-file-per-item rule and the the-progressions-directory-holds-one-record-per-progression rule give that state a narrower meaning — *another item replaced it, and the two name each other* — which requires a named counterpart. The substitution's sense is wider and needs no counterpart. So a reader who meets `superseded` in prose cannot tell from the word alone whether a `**State:**` line is being reported. **The state line is the only authoritative statement of a state**, which is what keeps the overlap from being ambiguous in the place it would matter.
   - **The `language` vocabulary's `moot` is not displaced.** It remains the adjective for the condition the state word `Obsolete` names — *no longer bearing on anything, because circumstances moved rather than because a judgment was reached*. `superseded` says a later thing replaced this one. `moot` says nothing bears on it now. Reach for `moot` where no replacement exists.
   - **No sweep follows from this.** Recording a substitution settles what is written from now on. Replacing `overtaken` where it already stands is a separate instruction, asked for separately.
-- **work session record** — always carrying **work**. Bare *session* is ambiguous. A reader can supply a shell session, a therapy session, or a parliamentary one, and the shell reading is the one an engineer reaches first. The qualifier says which sense is meant. This holds in the prompt that offers to write one, and in prose about either. The record's own title is `# Work Session — <name> (<date>)`, and the directory name is `slasher/local/logs/work-sessions/`.
+- **work session record** — always carrying **work**. Bare *session* is ambiguous. A reader can supply a shell session, a therapy session, or a parliamentary one, and the shell reading is the one an engineer reaches first. The qualifier says which sense is meant. This holds in the prompt that offers to write one, and in prose about either. The record's own title is `# Work Session — <name>`, and the directory name is `slasher/local/logs/work-sessions/`.
 
 ## Discontinuations
 
@@ -108,7 +108,7 @@ A word taken out of use with **nothing in its place**. This is not a substitutio
 3. **superseded** overlaps the `Superseded` state word, which means another item replaced this one and the two name each other. A reader cannot tell from `superseded` alone whether a state is being reported. The `**State:**` line is the only authoritative statement of a state.
 4. The `language` vocabulary's `moot` is not displaced. It stays the adjective for the condition the state word `Obsolete` names: no longer bearing on anything, because circumstances moved rather than because a judgment was reached. `superseded` says a later thing replaced this one. Write `moot` where no replacement exists.
 5. Recording the substitution orders no sweep. Replacing `overtaken` where it already stands is a separate instruction, asked for separately.
-6. Always write **work session record** with **work**, not bare *session*. This holds in the prompt that offers to write one and in prose about either. The record's title is `# Work Session — <name> (<date>)`, and its directory is `slasher/local/logs/work-sessions/`.
+6. Always write **work session record** with **work**, not bare *session*. This holds in the prompt that offers to write one and in prose about either. The record's title is `# Work Session — <name>`, and its directory is `slasher/local/logs/work-sessions/`.
 
 ## Discontinuations
 
@@ -133,47 +133,47 @@ Until Thu Oct 29 2026 the *superseded* substitution stood in the Waytide authori
 
 ---
 
-Authored by Scott Bellware on Mon Aug 3 2026 at 11:31:19 PM PT
-Changed by Scott Bellware on Tue Aug 4 2026 at 10:12:44 AM PT
-Changed by Scott Bellware on Sat Aug 8 2026 at 2:21:56 PM PT
-Changed by Scott Bellware on Sun Aug 9 2026 at 5:23:03 PM PT
-Changed by Scott Bellware on Sun Aug 9 2026 at 5:50:23 PM PT
-Changed by Scott Bellware on Sun Aug 9 2026 at 6:06:52 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 1:03:20 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 6:14:48 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 8:18:59 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 10:56:35 PM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 12:34:07 AM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 1:12:44 AM PT
-Changed by Scott Bellware on Wed Aug 12 2026 at 7:22:16 AM PT
-Changed by Scott Bellware on Wed Aug 12 2026 at 9:24:38 AM PT
-Changed by Scott Bellware on Wed Aug 12 2026 at 12:14:07 PM PT
-Changed by Scott Bellware on Wed Aug 12 2026 at 2:04:52 PM PT
-Changed by Scott Bellware on Thu Aug 13 2026 at 10:31:52 AM PT
-Changed by Scott Bellware on Thu Aug 13 2026 at 11:18:04 AM PT
-Changed by Scott Bellware on Thu Aug 13 2026 at 12:52:39 PM PT
-Changed by Scott Bellware on Thu Aug 13 2026 at 1:08:26 PM PT
-Changed by Scott Bellware on Fri Aug 14 2026 at 1:29:25 PM PT
-Changed by Scott Bellware on Fri Aug 14 2026 at 1:38:29 PM PT
-Changed by Scott Bellware on Fri Aug 14 2026 at 2:06:30 PM PT
-Changed by Scott Bellware on Fri Aug 14 2026 at 2:08:25 PM PT
-Changed by Scott Bellware on Mon Aug 17 2026 at 10:31:36 PM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 9:24:07 AM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 12:31:05 PM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 1:41:52 PM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 2:11:33 PM PT
-Changed by Scott Bellware on Sun Aug 23 2026 at 12:26:19 AM PT
-Changed by Scott Bellware on Mon Aug 24 2026 at 11:14:28 PM PT
-Changed by Scott Bellware on Mon Aug 24 2026 at 11:22:43 PM PT
-Changed by Scott Bellware on Wed Oct 21 2026 at 9:37:27 AM PT
-Changed by Scott Bellware on Thu Oct 29 2026 at 11:02:45 AM PT
-Changed by Scott Bellware on Thu Oct 29 2026 at 11:55:34 AM PT
-Changed by Scott Bellware on Thu Oct 29 2026 at 12:04:03 PM PT
-Changed by Scott Bellware on Thu Oct 29 2026 at 1:34:54 PM PT
-Changed by Scott Bellware on Thu Oct 29 2026 at 1:40:05 PM PT
-Changed by Scott Bellware on Thu Oct 29 2026 at 1:57:17 PM PT
-Changed by Scott Bellware on Fri Oct 30 2026 at 1:48:35 PM PT
-Changed by Scott Bellware on Thu Nov 5 2026 at 9:09:28 PM PT
-Changed by Scott Bellware on Thu Nov 5 2026 at 9:33:19 PM PT
-Changed by Scott Bellware on Sun Nov 15 2026 at 11:45:04 PM PT
-Changed by Scott Bellware on Fri Nov 20 2026 at 12:24:53 AM PT
+Authored by Scott Bellware on Mon Aug 3 2026 at 23:31:19 PT
+Changed by Scott Bellware on Tue Aug 4 2026 at 10:12:44 PT
+Changed by Scott Bellware on Sat Aug 8 2026 at 14:21:56 PT
+Changed by Scott Bellware on Sun Aug 9 2026 at 17:23:03 PT
+Changed by Scott Bellware on Sun Aug 9 2026 at 17:50:23 PT
+Changed by Scott Bellware on Sun Aug 9 2026 at 18:06:52 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 13:03:20 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 18:14:48 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 20:18:59 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 22:56:35 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 00:34:07 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 01:12:44 PT
+Changed by Scott Bellware on Wed Aug 12 2026 at 07:22:16 PT
+Changed by Scott Bellware on Wed Aug 12 2026 at 09:24:38 PT
+Changed by Scott Bellware on Wed Aug 12 2026 at 12:14:07 PT
+Changed by Scott Bellware on Wed Aug 12 2026 at 14:04:52 PT
+Changed by Scott Bellware on Thu Aug 13 2026 at 10:31:52 PT
+Changed by Scott Bellware on Thu Aug 13 2026 at 11:18:04 PT
+Changed by Scott Bellware on Thu Aug 13 2026 at 12:52:39 PT
+Changed by Scott Bellware on Thu Aug 13 2026 at 13:08:26 PT
+Changed by Scott Bellware on Fri Aug 14 2026 at 13:29:25 PT
+Changed by Scott Bellware on Fri Aug 14 2026 at 13:38:29 PT
+Changed by Scott Bellware on Fri Aug 14 2026 at 14:06:30 PT
+Changed by Scott Bellware on Fri Aug 14 2026 at 14:08:25 PT
+Changed by Scott Bellware on Mon Aug 17 2026 at 22:31:36 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 09:24:07 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 12:31:05 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 13:41:52 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 14:11:33 PT
+Changed by Scott Bellware on Sun Aug 23 2026 at 00:26:19 PT
+Changed by Scott Bellware on Mon Aug 24 2026 at 23:14:28 PT
+Changed by Scott Bellware on Mon Aug 24 2026 at 23:22:43 PT
+Changed by Scott Bellware on Wed Oct 21 2026 at 09:37:27 PT
+Changed by Scott Bellware on Thu Oct 29 2026 at 11:02:45 PT
+Changed by Scott Bellware on Thu Oct 29 2026 at 11:55:34 PT
+Changed by Scott Bellware on Thu Oct 29 2026 at 12:04:03 PT
+Changed by Scott Bellware on Thu Oct 29 2026 at 13:34:54 PT
+Changed by Scott Bellware on Thu Oct 29 2026 at 13:40:05 PT
+Changed by Scott Bellware on Thu Oct 29 2026 at 13:57:17 PT
+Changed by Scott Bellware on Fri Oct 30 2026 at 13:48:35 PT
+Changed by Scott Bellware on Thu Nov 5 2026 at 21:09:28 PT
+Changed by Scott Bellware on Thu Nov 5 2026 at 21:33:19 PT
+Changed by Scott Bellware on Sun Nov 15 2026 at 23:45:04 PT
+Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:53 PT
