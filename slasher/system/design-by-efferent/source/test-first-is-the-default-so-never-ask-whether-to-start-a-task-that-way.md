@@ -6,7 +6,7 @@ Test-first is the standing default for starting any task. Do not ask "shall I st
 
 **Attended or unattended** is a different question: it asks how often the loop **stops**, not what it builds, and nothing about the method is being confirmed or declined.
 
-A question with a genuinely situational answer is a decision rather than a settled default, so this rule's reasoning does not reach it. See the attended-or-unattended-is-chosen-when-the-work-is-created rule.
+A question with a genuinely situational answer is a decision rather than a settled default, so this rule's reasoning does not reach it. See the attended-or-unattended-is-chosen-when-the-work-is-started rule.
 
 **Why:** Asking confirms a settled default and spends a turn on a non-decision. The human's attention belongs at the hinges, which are the actuation and the solubility verdict. It does not belong on whether to follow the method itself. See the human-in-the-loop and DBE-as-design-tool rules. Re-asking the standing default is ceremony, the same failure DBE discontinues.
 
@@ -31,7 +31,7 @@ A question with a genuinely situational answer is a decision rather than a settl
 3. Attended or unattended is a different question. It asks how often the loop stops, not what it builds.
 4. The choice neither confirms nor declines the method.
 5. A question with a genuinely situational answer is a decision, not a settled default. This rule does not forbid asking it.
-6. See the attended-or-unattended-is-chosen-when-the-work-is-created rule.
+6. See the attended-or-unattended-is-chosen-when-the-work-is-started rule.
 
 ## Compression
 
@@ -54,30 +54,30 @@ Related:
 
 - the the-human-deliberates-the-hinges-never-the-pass-fail-bar rule
 - the DBE-as-design-tool rule
-- the attended-or-unattended-is-chosen-when-the-work-is-created rule — the cadence question this does not forbid
+- the attended-or-unattended-is-chosen-when-the-work-is-started rule — the cadence question this does not forbid
 
 ---
 
 Authored by Scott Bellware on Sun Jun 28 2026 at 11 PM PT
-Changed by Scott Bellware on Sun Aug 2 2026 at 1:04:45 PM PT
-Changed by Scott Bellware on Sat Aug 8 2026 at 1:35:10 PM PT
-Changed by Scott Bellware on Sat Aug 8 2026 at 2:32:48 PM PT
-Changed by Scott Bellware on Sat Aug 8 2026 at 8:06:54 PM PT
-Changed by Scott Bellware on Sun Aug 9 2026 at 5:57:58 PM PT
-Changed by Scott Bellware on Sun Aug 9 2026 at 6:06:52 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 6:14:48 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 9:29:23 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 10:58:52 PM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 12:34:07 AM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 2:41:09 AM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 5:06:31 AM PT
-Changed by Scott Bellware on Mon Aug 17 2026 at 9:45:19 PM PT
-Changed by Scott Bellware on Sat Oct 24 2026 at 2:38:25 AM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:17 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:41 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:25:53 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 4:25:02 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 7:16:55 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 2:29:24 PM PT
-Changed by Scott Bellware on Sat Nov 14 2026 at 4:03:08 PM PT
-Changed by Scott Bellware on Sat Nov 14 2026 at 4:42:17 PM PT
+Changed by Scott Bellware on Sun Aug 2 2026 at 13:04:45 PT
+Changed by Scott Bellware on Sat Aug 8 2026 at 13:35:10 PT
+Changed by Scott Bellware on Sat Aug 8 2026 at 14:32:48 PT
+Changed by Scott Bellware on Sat Aug 8 2026 at 20:06:54 PT
+Changed by Scott Bellware on Sun Aug 9 2026 at 17:57:58 PT
+Changed by Scott Bellware on Sun Aug 9 2026 at 18:06:52 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 18:14:48 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 21:29:23 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 22:58:52 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 00:34:07 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 02:41:09 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 05:06:31 PT
+Changed by Scott Bellware on Mon Aug 17 2026 at 21:45:19 PT
+Changed by Scott Bellware on Sat Oct 24 2026 at 02:38:25 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:17 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:41 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:25:53 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 16:25:02 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 19:16:55 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
+Changed by Scott Bellware on Sat Nov 14 2026 at 16:03:08 PT
+Changed by Scott Bellware on Sat Nov 14 2026 at 16:42:17 PT
