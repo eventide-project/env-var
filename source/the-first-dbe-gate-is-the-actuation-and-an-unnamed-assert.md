@@ -46,7 +46,7 @@ Keeping the first gate to the actuation and a single unnamed assert keeps that g
 
 **Acceptance is separate gates, not one.** The *content* of turn one is as above. The human accepts it in separate hinges: **actuation, then observation, then controls**. The implementation is the fourth hinge, and the naming is the fifth, at the feature's close.
 
-Each is proposed and accepted before the next, per the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule. Do not present the whole test file for a single accept, unless the engineer chose unattended work at the start (see the attended-or-unattended-is-chosen-when-the-work-is-created rule). Settle the three test hinges first, then assemble and show the file.
+Each is proposed and accepted before the next, per the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule. Do not present the whole test file for a single accept, unless the engineer chose unattended work at the start (see the attended-or-unattended-is-chosen-when-the-work-is-started rule). Settle the three test hinges first, then assemble and show the file.
 
 ## Compressed
 
@@ -97,7 +97,7 @@ end
 23. Propose each hinge and get it accepted before the next, per the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule.
 24. Do not present the whole test file for a single accept.
 25. Settle the three test hinges first, then assemble and show the file.
-26. The exception to points 24 and 25 is when the engineer chose unattended work at the start, per the attended-or-unattended-is-chosen-when-the-work-is-created rule.
+26. The exception to points 24 and 25 is when the engineer chose unattended work at the start, per the attended-or-unattended-is-chosen-when-the-work-is-started rule.
 
 ## Compression
 
@@ -126,22 +126,22 @@ Related:
 ---
 
 Authored by Scott Bellware on Sat Jun 20 2026 at 11 AM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 1:05:45 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 6:14:48 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 8:18:59 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 9:29:23 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 10:37:36 PM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 1:47:26 AM PT
-Changed by Scott Bellware on Thu Aug 13 2026 at 9:04:18 AM PT
-Changed by Scott Bellware on Tue Oct 20 2026 at 12:26:52 PM PT
-Changed by Scott Bellware on Tue Oct 20 2026 at 8:35:02 PM PT
-Changed by Scott Bellware on Sat Oct 24 2026 at 2:38:25 AM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:17 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:25 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:33 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:21:09 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 3:45:31 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 2:29:24 PM PT
-Changed by Scott Bellware on Sat Nov 14 2026 at 4:03:08 PM PT
-Changed by Scott Bellware on Sat Nov 14 2026 at 4:42:17 PM PT
-Changed by Scott Bellware on Sat Nov 14 2026 at 5:36:24 PM PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 13:05:45 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 18:14:48 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 20:18:59 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 21:29:23 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 22:37:36 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 01:47:26 PT
+Changed by Scott Bellware on Thu Aug 13 2026 at 09:04:18 PT
+Changed by Scott Bellware on Tue Oct 20 2026 at 12:26:52 PT
+Changed by Scott Bellware on Tue Oct 20 2026 at 20:35:02 PT
+Changed by Scott Bellware on Sat Oct 24 2026 at 02:38:25 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:17 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:25 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:33 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:21:09 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 15:45:31 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
+Changed by Scott Bellware on Sat Nov 14 2026 at 16:03:08 PT
+Changed by Scott Bellware on Sat Nov 14 2026 at 16:42:17 PT
+Changed by Scott Bellware on Sat Nov 14 2026 at 17:36:24 PT

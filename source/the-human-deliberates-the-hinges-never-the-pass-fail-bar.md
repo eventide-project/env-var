@@ -11,7 +11,7 @@ Division of labor: the human owns the efferent design — what the actuation loo
 The loop, by turn:
 
 1. **Human sets the cradle — the actuation.** The actuation is the contract and the highest-leverage hinge. The AI may propose it, but the human holds edit and veto power *specifically on the actuation*. When the efferent shape is uncertain, the AI asks rather than averaging toward common code.
-2. **The three test hinges produce turn one.** The actuation, the observation, and the controls are each put to the human in turn, per the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule, and the test file is assembled once all three are accepted. **The whole test file is never produced at an earlier hinge**, unless the engineer chose unattended work at the start, where the agent decides each hinge and generates through (see the attended-or-unattended-is-chosen-when-the-work-is-created rule). The human deliberates whether the actuation reads as soluble use, not the test mechanics: the testing framework and the ceremonies of using it. The actuation, observation, and controls, as well as the naming of things, are the test's content, not its mechanics. Fix the cradle now if not. It is cheapest before any implementation exists.
+2. **The three test hinges produce turn one.** The actuation, the observation, and the controls are each put to the human in turn, per the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule, and the test file is assembled once all three are accepted. **The whole test file is never produced at an earlier hinge**, unless the engineer chose unattended work at the start, where the agent decides each hinge and generates through (see the attended-or-unattended-is-chosen-when-the-work-is-started rule). The human deliberates whether the actuation reads as soluble use, not the test mechanics: the testing framework and the ceremonies of using it. The actuation, observation, and controls, as well as the naming of things, are the test's content, not its mechanics. Fix the cradle now if not. It is cheapest before any implementation exists.
 3. **AI generates the implementation inside the cradle, straight through**, and runs the test to *confirm* (verification, not the green half of a ceremony). The human deliberates the unit's solubility. If it only works by forcing an awkward actuation, the fix goes to the cradle, not the implementation.
 4. **Loop by outcome.** Name the next distinct outcome of the same single actuation. The AI adds an inner `context` and extends the implementation just enough. The human deliberates solubility again.
 5. **Exit on solubility, not coverage.** The stopping criterion is that the unit has dissolved into the reader's understanding, not an assertion count.
@@ -43,7 +43,7 @@ The loop, by turn:
 5. **The three test hinges produce turn one.** Put the actuation, the observation, and the controls to the human in turn, per the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule.
 6. Assemble the test file once all three are accepted.
 7. Never produce the whole test file at an earlier hinge.
-8. The exception is when the engineer chose unattended work at the start. Then the agent decides each hinge and generates through (see the attended-or-unattended-is-chosen-when-the-work-is-created rule).
+8. The exception is when the engineer chose unattended work at the start. Then the agent decides each hinge and generates through (see the attended-or-unattended-is-chosen-when-the-work-is-started rule).
 9. The human deliberates whether the actuation reads as soluble use, not the test mechanics: the testing framework and the ceremonies of using it. The actuation, observation, and controls, as well as the naming of things, are the test's content, not its mechanics.
 10. If it does not, fix the cradle now, before any implementation exists.
 11. **AI generates the implementation inside the cradle, straight through.**
@@ -66,7 +66,7 @@ The loop, by turn:
 
 ## History
 
-Until 2026-10-24 the Why named the hinges as the actuation and the resulting solubility alone, from when those were the only two, and turn two left "test mechanics" undefined. The engineer set out that mechanics are the testing framework and the ceremonies of using it, while the actuation, observation, controls, and naming are the test's content. The rule now says so, and the Why names the hinges of the hinge-cycle rule.
+Until Sat Oct 24 2026 the Why named the hinges as the actuation and the resulting solubility alone, from when those were the only two, and turn two left "test mechanics" undefined. The engineer set out that mechanics are the testing framework and the ceremonies of using it, while the actuation, observation, controls, and naming are the test's content. The rule now says so, and the Why names the hinges of the hinge-cycle rule.
 
 Until Sun Oct 25 2026 this rule was named dbe-human-in-the-loop and titled "Human-in-the-loop: deliberate the hinges (the actuation and solubility), never the pass/fail bar".
 
@@ -81,20 +81,20 @@ Related:
 ---
 
 Authored by Scott Bellware on Sat Jun 20 2026 at 11 AM PT
-Changed by Scott Bellware on Sat Aug 8 2026 at 2:21:56 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 6:14:48 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 9:29:23 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 10:56:35 PM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 2:41:09 AM PT
-Changed by Scott Bellware on Thu Aug 13 2026 at 8:22:31 AM PT
-Changed by Scott Bellware on Tue Oct 20 2026 at 8:34:03 PM PT
-Changed by Scott Bellware on Sat Oct 24 2026 at 2:38:25 AM PT
-Changed by Scott Bellware on Sat Oct 24 2026 at 2:32:41 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:17 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:29 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:33 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:25:53 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 3:45:31 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 2:06:51 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 2:29:24 PM PT
-Changed by Scott Bellware on Sat Nov 14 2026 at 4:42:17 PM PT
+Changed by Scott Bellware on Sat Aug 8 2026 at 14:21:56 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 18:14:48 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 21:29:23 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 22:56:35 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 02:41:09 PT
+Changed by Scott Bellware on Thu Aug 13 2026 at 08:22:31 PT
+Changed by Scott Bellware on Tue Oct 20 2026 at 20:34:03 PT
+Changed by Scott Bellware on Sat Oct 24 2026 at 02:38:25 PT
+Changed by Scott Bellware on Sat Oct 24 2026 at 14:32:41 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:17 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:29 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:33 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:25:53 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 15:45:31 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
+Changed by Scott Bellware on Sat Nov 14 2026 at 16:42:17 PT

@@ -1,8 +1,8 @@
-# Attended or unattended is chosen when the work is created
+# Attended or unattended is chosen when the work is started
 
-**Trigger:** When creating a feature or an experiment
+**Trigger:** When starting a feature or an experiment
 
-Work designed through DBE runs in one of two modes, chosen when a feature or an experiment is created and held for its duration:
+Work designed through DBE runs in one of two modes, chosen when a feature or an experiment is started and held for its duration:
 
 - **Attended** — human-in-the-loop. The loop **waits** at every hinge, and the engineer deliberates each one. **This is the default.**
 - **Unattended** — the loop does not wait. The agent determines each hinge and decides it, generating through to the end of the work.
@@ -17,7 +17,7 @@ Unattended is **big-batch**: no attention is spent until the end. A wrong turn i
 
 Which is cheaper depends on how load-bearing the work is, and on how likely the first pass is to be right. That is a judgment about *this* piece of work.
 
-**It is asked when the work is created, through the selection UI, beside the working location.** The two are decisions about how the work will be conducted. Each is made once and holds for its duration. So they are put at the same gate rather than adding one. The default is attended.
+**It is asked when the work is started, through the selection UI, beside the working location.** It is not asked when the work is created `Open`. The two are decisions about how the work will be conducted. Each is made once and holds for its duration. So they are put at the same gate rather than adding one. The default is attended.
 
 **The question is asked in these words:**
 
@@ -77,13 +77,13 @@ Above 70%, the question carries no warning, neither option is marked, and Unatte
 
 **The mode is recorded in the two records.**
 
-- **The feature or experiment record** carries it as a **confirmation at creation**, beside the working-location selection. It is a lifecycle fact: what was chosen, when, and by whom.
+- **The feature or experiment record** carries it as a **confirmation at its start**, beside the working-location selection. It is a lifecycle fact: what was chosen, when, and by whom.
 
   **The confirmation also records the five figures the question showed, and whether the warning was shown.** For example:
 
   > - **2026-11-06** — Participation: Attended, selected by the engineer. Agent's confidence 60%, risk of redo 40%, It'll work 90%, Your approval 65%, attended confidence 90%. The warning was shown, and Attended was recommended.
 
-  Recorded at creation, before the work, the figures can later be compared with how the work turned out. That comparison is the only way to learn whether the agent's estimates are accurate.
+  Recorded at the start, before the work, the figures can later be compared with how the work turned out. That comparison is the only way to learn whether the agent's estimates are accurate.
 - **The loop record declares it at the top**, because it changes how every cycle below is read.
 
 **An unattended cycle is not written as though an engineer was consulted.** A loop record's cycle ordinarily carries a hinge, the **options** put at the gate, and the **decision or chat** that resolved it. Under unattended work the last two did not happen. So:
@@ -143,7 +143,7 @@ Record the selection as a confirmation in the feature or experiment record, with
 ## Compressed
 
 1. Work designed through DBE runs in one of two modes: attended or unattended.
-2. Choose the mode when a feature or an experiment is created. Hold it for the work's whole duration.
+2. Choose the mode when a feature or an experiment is started, not when it is created `Open`. Hold it for the work's whole duration.
 3. **Attended** is human-in-the-loop. The loop waits at every hinge, and the engineer deliberates each one.
 4. Attended is the default.
 5. **Unattended**: the loop does not wait. The agent determines and decides each hinge, generating through to the end of the work.
@@ -153,7 +153,7 @@ Record the selection as a confirmation in the feature or experiment record, with
 9. Every hinge is still determined and run in both modes. Only who decides it changes, and whether the loop stops.
 10. Attended is small-batch: a wrong turn is caught at its hinge. Unattended is big-batch: a wrong turn is found with everything built on it.
 11. The choice is a judgment about this piece of work: how load-bearing it is, and how likely the first pass is to be right.
-12. Ask the mode when the work is created, through the selection UI, beside the working-location selection.
+12. Ask the mode when the work is started, through the selection UI, beside the working-location selection.
 13. Put both decisions at the same gate. Do not add a separate gate.
 14. Ask the question in these exact words, with the agent's own figures:
 
@@ -193,7 +193,7 @@ with these options:
 27. The engineer may choose either option, whatever the score.
 28. Name no reserved term, such as hinge, gate, or loop, in the question or in any option.
 29. Name the hinges when the loop reaches the first one, not before.
-30. Record the mode in the feature or experiment record, as a confirmation at creation, beside the working-location selection.
+30. Record the mode in the feature or experiment record, as a confirmation at its start, beside the working-location selection.
 31. That confirmation records what was chosen, when, and by whom.
 32. That confirmation also records the five figures the question showed, whether the warning was shown, and whether Attended was recommended. Write it in this form, with the actual date and figures in place of the example ones:
 
@@ -261,8 +261,11 @@ with these exact options:
 - 2026-11-07, revised: the Attended option carries the attended confidence in parentheses, and the confirmation records it, as point 40 and point 32; checked: 51 directives, 51 kept, 0 less precise, 0 lost, 0 repairs
 - 2026-11-08, revised: the Attended option's figure follows *Confidence:*, at the engineer's direction; not re-checked
 - 2026-11-14, revised: the mode is chosen when the work is created, and the rule is renamed to say so; not re-checked
+- 2026-11-22, revised: the mode is asked when the work is started, and the rule is renamed; checked: 34 directives, 34 kept, 0 less precise, 0 lost
 
 ## History
+
+Until Sun Nov 22 2026 this rule was named attended-or-unattended-is-chosen-when-the-work-is-created and titled "Attended or unattended is chosen when the work is created", and the mode was asked when a feature or an experiment was created. The engineer settled that it is asked when the work is started.
 
 Until Sat Nov 14 2026 this rule was named attended-or-unattended-is-chosen-when-the-work-is-started, and said the mode is chosen when the work is *started*, where it now says *created*. The begin, start, end, conclude work item settled that *start* means only the work starting.
 
@@ -298,53 +301,54 @@ Related:
 
 ---
 
-Authored by Scott Bellware on Sun Aug 2 2026 at 1:04:45 PM PT
-Changed by Scott Bellware on Sat Aug 8 2026 at 2:21:56 PM PT
-Changed by Scott Bellware on Sat Aug 8 2026 at 2:32:48 PM PT
-Changed by Scott Bellware on Sat Aug 8 2026 at 8:06:54 PM PT
-Changed by Scott Bellware on Sun Aug 9 2026 at 6:02:16 PM PT
-Changed by Scott Bellware on Sun Aug 9 2026 at 6:04:16 PM PT
-Changed by Scott Bellware on Sun Aug 9 2026 at 6:06:52 PM PT
-Changed by Scott Bellware on Sun Aug 9 2026 at 8:21:33 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 6:14:48 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 8:18:59 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 9:29:23 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 10:35:55 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 11:41:53 PM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 12:34:07 AM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 1:12:44 AM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 5:06:31 AM PT
-Changed by Scott Bellware on Wed Aug 12 2026 at 6:24:18 AM PT
-Changed by Scott Bellware on Thu Aug 13 2026 at 8:22:31 AM PT
-Changed by Scott Bellware on Mon Aug 17 2026 at 9:41:07 PM PT
-Changed by Scott Bellware on Mon Aug 17 2026 at 9:45:19 PM PT
-Changed by Scott Bellware on Mon Aug 17 2026 at 10:31:36 PM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 9:02:44 AM PT
-Changed by Scott Bellware on Tue Oct 20 2026 at 9:00:33 PM PT
-Changed by Scott Bellware on Wed Oct 21 2026 at 9:37:27 AM PT
-Changed by Scott Bellware on Sat Oct 24 2026 at 2:38:25 AM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:17 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:29 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:33 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:37 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:20:41 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:21:53 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:25:53 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 3:45:31 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 4:25:02 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 2:06:51 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 2:29:24 PM PT
-Changed by Scott Bellware on Fri Nov 6 2026 at 1:12:13 AM PT
-Changed by Scott Bellware on Fri Nov 6 2026 at 1:07:02 PM PT
-Changed by Scott Bellware on Fri Nov 6 2026 at 8:47:18 PM PT
-Changed by Scott Bellware on Sat Nov 7 2026 at 12:16:42 AM PT
-Changed by Scott Bellware on Sat Nov 7 2026 at 1:46:52 AM PT
-Changed by Scott Bellware on Sat Nov 7 2026 at 1:52:31 AM PT
-Changed by Scott Bellware on Sat Nov 7 2026 at 1:57:53 AM PT
-Changed by Scott Bellware on Sat Nov 7 2026 at 1:58:31 AM PT
-Changed by Scott Bellware on Sat Nov 7 2026 at 1:59:54 AM PT
-Changed by Scott Bellware on Sat Nov 7 2026 at 2:06:32 AM PT
-Changed by Scott Bellware on Sat Nov 7 2026 at 2:18:41 AM PT
-Changed by Scott Bellware on Sun Nov 8 2026 at 9:44:58 PM PT
-Changed by Scott Bellware on Sat Nov 14 2026 at 4:41:56 PM PT
-Changed by Scott Bellware on Fri Nov 20 2026 at 12:24:11 AM PT
+Authored by Scott Bellware on Sun Aug 2 2026 at 13:04:45 PT
+Changed by Scott Bellware on Sat Aug 8 2026 at 14:21:56 PT
+Changed by Scott Bellware on Sat Aug 8 2026 at 14:32:48 PT
+Changed by Scott Bellware on Sat Aug 8 2026 at 20:06:54 PT
+Changed by Scott Bellware on Sun Aug 9 2026 at 18:02:16 PT
+Changed by Scott Bellware on Sun Aug 9 2026 at 18:04:16 PT
+Changed by Scott Bellware on Sun Aug 9 2026 at 18:06:52 PT
+Changed by Scott Bellware on Sun Aug 9 2026 at 20:21:33 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 18:14:48 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 20:18:59 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 21:29:23 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 22:35:55 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 23:41:53 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 00:34:07 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 01:12:44 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 05:06:31 PT
+Changed by Scott Bellware on Wed Aug 12 2026 at 06:24:18 PT
+Changed by Scott Bellware on Thu Aug 13 2026 at 08:22:31 PT
+Changed by Scott Bellware on Mon Aug 17 2026 at 21:41:07 PT
+Changed by Scott Bellware on Mon Aug 17 2026 at 21:45:19 PT
+Changed by Scott Bellware on Mon Aug 17 2026 at 22:31:36 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 09:02:44 PT
+Changed by Scott Bellware on Tue Oct 20 2026 at 21:00:33 PT
+Changed by Scott Bellware on Wed Oct 21 2026 at 09:37:27 PT
+Changed by Scott Bellware on Sat Oct 24 2026 at 02:38:25 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:17 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:29 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:33 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:37 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:20:41 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:21:53 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:25:53 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 15:45:31 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 16:25:02 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
+Changed by Scott Bellware on Fri Nov 6 2026 at 01:12:13 PT
+Changed by Scott Bellware on Fri Nov 6 2026 at 13:07:02 PT
+Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
+Changed by Scott Bellware on Sat Nov 7 2026 at 00:16:42 PT
+Changed by Scott Bellware on Sat Nov 7 2026 at 01:46:52 PT
+Changed by Scott Bellware on Sat Nov 7 2026 at 01:52:31 PT
+Changed by Scott Bellware on Sat Nov 7 2026 at 01:57:53 PT
+Changed by Scott Bellware on Sat Nov 7 2026 at 01:58:31 PT
+Changed by Scott Bellware on Sat Nov 7 2026 at 01:59:54 PT
+Changed by Scott Bellware on Sat Nov 7 2026 at 02:06:32 PT
+Changed by Scott Bellware on Sat Nov 7 2026 at 02:18:41 PT
+Changed by Scott Bellware on Sun Nov 8 2026 at 21:44:58 PT
+Changed by Scott Bellware on Sat Nov 14 2026 at 16:41:56 PT
+Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
+Changed by Scott Bellware on Sun Nov 22 2026 at 14:38:40 PT
