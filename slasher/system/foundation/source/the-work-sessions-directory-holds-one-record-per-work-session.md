@@ -10,7 +10,7 @@
 
 ## The shape of a work session record
 
-Titled `# Work Session — <name> (<date>)`, it reads in this order. **Records written before 2026-08-03 are titled `# Session — …`** and keep those titles. A record states what it stated when it was written. Retitling it would edit a historical record to suit a later convention.
+Titled `# Work Session — <name>`, it reads in this order. Its title carries no date, since its file name prefix carries the moment it was written. **Records written before 2026-08-03 are titled `# Session — …`** and keep that word. A record states what it stated when it was written. Retitling it would edit a historical record to suit a later convention.
 
 - **Opening summary** — a short paragraph naming what the work session *was*: its arc (started as X, became Y, ended with Z).
 - **Framing note** — that this is the communicable record / guided tour, and that the durable records are the source of truth the narrative points to.
@@ -56,8 +56,8 @@ When *you* raise the question of recording, rather than being told to, put it th
 
 ## The shape of a work session record
 
-1. Title the record `# Work Session — <name> (<date>)`.
-2. Records written before 2026-08-03 are titled `# Session — …`. Keep those titles. Do not retitle them.
+1. Title the record `# Work Session — <name>`. The title carries no date.
+2. Records written before 2026-08-03 are titled `# Session — …`. Keep that word. Do not retitle them `# Work Session — …`.
 3. The parts appear in the order below.
 4. **Opening summary**: a short paragraph naming what the work session was, as its arc. For example, it started as X, became Y, and ended with Z.
 5. **Framing note**: states that this is the communicable record, or guided tour. It states that the durable records it points to are the source of truth.
@@ -86,8 +86,11 @@ When *you* raise the question of recording, rather than being told to, put it th
 - 2026-11-14, revised: *started* replaces *began*, and Completed replaces Done in point 15; not re-checked
 - 2026-11-15, revised: a record is written at a work session's end, where it said close, as point 12; not re-checked
 - 2026-11-20, revised: progression replaces implementation in the record sense, a term swap the engineer settled; not re-checked
+- 2026-11-22, revised: dates and times take the named formats, a record's title carries no date, and a journal entry carries no datetime line; checked: 27 directives, 27 kept, 0 less precise, 0 lost
 
 ## History
+
+Until Sun Nov 22 2026 the record was titled `# Work Session — <name> (<date>)`, with the date written as `Mon Jan 1 2026 18:06`. The dates-and-times-are-written-in-named-formats rule settled that a record's title carries no date, and the titles already written lost their dates in the datetime-normalization migration.
 
 Until Fri Nov 20 2026 this rule said implementation where it now says progression, in the sense of a feature or an experiment and its record. The progression-replaces-implementation work item settled the change.
 
@@ -109,7 +112,7 @@ Until Thu Nov 5 2026 its trigger read *When a work session is closing, or the en
 
 The rule was written in `foundation` rather than in the `plan` package on that ground. That package was included in `foundation` on 2026-08-03, so the distinction no longer decides where a format lives.
 
-Until 2026-10-25 the statement that the prompt always says "work session" sat in the recording prompt's bullet alone, and How to apply worded the design reconciliation's third option as "no design bears on this session". The engineer settled that every prompt this convention puts says "work session", and How to apply now says it too.
+Until Sun Oct 25 2026 the statement that the prompt always says "work session" sat in the recording prompt's bullet alone, and How to apply worded the design reconciliation's third option as "no design bears on this session". The engineer settled that every prompt this convention puts says "work session", and How to apply now says it too.
 
 Until Sun Oct 25 2026 this rule was named work-sessions-convention and titled "`waytide/local/logs/work-sessions/` — the narrative record of a work session".
 
@@ -133,63 +136,64 @@ Related:
 Authored by Scott Bellware on Wed Jul 22 2026 at 8 PM PT
 Changed by Scott Bellware on Wed Jul 22 2026 at 8 PM PT
 Changed by Scott Bellware on Wed Jul 22 2026 at 10 PM PT
-Changed by Scott Bellware on Mon Jul 27 2026 at 2:30:44 PM PT
-Changed by Scott Bellware on Thu Jul 30 2026 at 10:27:32 AM PT
-Changed by Scott Bellware on Thu Jul 30 2026 at 10:43:27 AM PT
-Changed by Scott Bellware on Fri Jul 31 2026 at 11:37:12 PM PT
-Changed by Scott Bellware on Sat Aug 1 2026 at 4:34:12 PM PT
-Changed by Scott Bellware on Mon Aug 3 2026 at 1:42:18 PM PT
-Changed by Scott Bellware on Mon Aug 3 2026 at 2:36:41 PM PT
-Changed by Scott Bellware on Mon Aug 3 2026 at 2:41:55 PM PT
-Changed by Scott Bellware on Tue Aug 4 2026 at 12:05:31 AM PT
-Changed by Scott Bellware on Wed Aug 5 2026 at 1:03:00 AM PT
-Changed by Scott Bellware on Wed Aug 5 2026 at 10:57:02 AM PT
-Changed by Scott Bellware on Wed Aug 5 2026 at 11:16:34 AM PT
-Changed by Scott Bellware on Wed Aug 5 2026 at 12:13:51 PM PT
-Changed by Scott Bellware on Wed Aug 5 2026 at 9:32:50 PM PT
-Changed by Scott Bellware on Wed Aug 5 2026 at 10:15:04 PM PT
-Changed by Scott Bellware on Sat Aug 8 2026 at 2:32:48 PM PT
-Changed by Scott Bellware on Sun Aug 9 2026 at 6:06:52 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 6:14:48 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 8:18:59 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 9:29:23 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 9:43:08 PM PT
-Changed by Scott Bellware on Mon Aug 10 2026 at 10:40:54 PM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 12:34:07 AM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 2:41:09 AM PT
-Changed by Scott Bellware on Tue Aug 11 2026 at 5:06:31 AM PT
-Changed by Scott Bellware on Mon Aug 17 2026 at 10:31:36 PM PT
-Changed by Scott Bellware on Mon Aug 17 2026 at 11:16:30 PM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 9:24:07 AM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 1:41:52 PM PT
-Changed by Scott Bellware on Tue Aug 18 2026 at 5:26:42 PM PT
-Changed by Scott Bellware on Sat Oct 10 2026 at 9:18:53 AM PT
-Changed by Scott Bellware on Tue Oct 20 2026 at 9:03:38 PM PT
-Changed by Scott Bellware on Wed Oct 21 2026 at 9:37:27 AM PT
-Changed by Scott Bellware on Sat Oct 24 2026 at 3:50:33 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 3:57:38 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:22:03 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:22:14 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:22:19 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:22:48 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:23:04 PM PT
-Changed by Scott Bellware on Sun Oct 25 2026 at 4:23:41 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 2:42:32 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 3:02:18 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 3:03:07 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 3:12:23 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 3:13:10 PM PT
-Changed by Scott Bellware on Mon Oct 26 2026 at 3:38:10 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 2:06:51 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 2:19:36 PM PT
-Changed by Scott Bellware on Tue Oct 27 2026 at 2:29:24 PM PT
-Changed by Scott Bellware on Thu Nov 5 2026 at 8:41:02 PM PT
-Changed by Scott Bellware on Thu Nov 5 2026 at 8:51:20 PM PT
-Changed by Scott Bellware on Thu Nov 5 2026 at 8:54:41 PM PT
-Changed by Scott Bellware on Fri Nov 6 2026 at 8:47:18 PM PT
-Changed by Scott Bellware on Sat Nov 7 2026 at 2:26:13 AM PT
-Changed by Scott Bellware on Sat Nov 7 2026 at 11:56:50 AM PT
-Changed by Scott Bellware on Wed Nov 11 2026 at 10:44:56 AM PT
-Changed by Scott Bellware on Sat Nov 14 2026 at 4:03:08 PM PT
-Changed by Scott Bellware on Sat Nov 14 2026 at 5:31:35 PM PT
-Changed by Scott Bellware on Fri Nov 20 2026 at 12:22:11 AM PT
+Changed by Scott Bellware on Mon Jul 27 2026 at 14:30:44 PT
+Changed by Scott Bellware on Thu Jul 30 2026 at 10:27:32 PT
+Changed by Scott Bellware on Thu Jul 30 2026 at 10:43:27 PT
+Changed by Scott Bellware on Fri Jul 31 2026 at 23:37:12 PT
+Changed by Scott Bellware on Sat Aug 1 2026 at 16:34:12 PT
+Changed by Scott Bellware on Mon Aug 3 2026 at 13:42:18 PT
+Changed by Scott Bellware on Mon Aug 3 2026 at 14:36:41 PT
+Changed by Scott Bellware on Mon Aug 3 2026 at 14:41:55 PT
+Changed by Scott Bellware on Tue Aug 4 2026 at 00:05:31 PT
+Changed by Scott Bellware on Wed Aug 5 2026 at 01:03:00 PT
+Changed by Scott Bellware on Wed Aug 5 2026 at 10:57:02 PT
+Changed by Scott Bellware on Wed Aug 5 2026 at 11:16:34 PT
+Changed by Scott Bellware on Wed Aug 5 2026 at 12:13:51 PT
+Changed by Scott Bellware on Wed Aug 5 2026 at 21:32:50 PT
+Changed by Scott Bellware on Wed Aug 5 2026 at 22:15:04 PT
+Changed by Scott Bellware on Sat Aug 8 2026 at 14:32:48 PT
+Changed by Scott Bellware on Sun Aug 9 2026 at 18:06:52 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 18:14:48 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 20:18:59 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 21:29:23 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 21:43:08 PT
+Changed by Scott Bellware on Mon Aug 10 2026 at 22:40:54 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 00:34:07 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 02:41:09 PT
+Changed by Scott Bellware on Tue Aug 11 2026 at 05:06:31 PT
+Changed by Scott Bellware on Mon Aug 17 2026 at 22:31:36 PT
+Changed by Scott Bellware on Mon Aug 17 2026 at 23:16:30 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 09:24:07 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 13:41:52 PT
+Changed by Scott Bellware on Tue Aug 18 2026 at 17:26:42 PT
+Changed by Scott Bellware on Sat Oct 10 2026 at 09:18:53 PT
+Changed by Scott Bellware on Tue Oct 20 2026 at 21:03:38 PT
+Changed by Scott Bellware on Wed Oct 21 2026 at 09:37:27 PT
+Changed by Scott Bellware on Sat Oct 24 2026 at 15:50:33 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 15:57:38 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:22:03 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:22:14 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:22:19 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:22:48 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:23:04 PT
+Changed by Scott Bellware on Sun Oct 25 2026 at 16:23:41 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 14:42:32 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 15:02:18 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 15:03:07 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 15:12:23 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 15:13:10 PT
+Changed by Scott Bellware on Mon Oct 26 2026 at 15:38:10 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 14:19:36 PT
+Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
+Changed by Scott Bellware on Thu Nov 5 2026 at 20:41:02 PT
+Changed by Scott Bellware on Thu Nov 5 2026 at 20:51:20 PT
+Changed by Scott Bellware on Thu Nov 5 2026 at 20:54:41 PT
+Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
+Changed by Scott Bellware on Sat Nov 7 2026 at 02:26:13 PT
+Changed by Scott Bellware on Sat Nov 7 2026 at 11:56:50 PT
+Changed by Scott Bellware on Wed Nov 11 2026 at 10:44:56 PT
+Changed by Scott Bellware on Sat Nov 14 2026 at 16:03:08 PT
+Changed by Scott Bellware on Sat Nov 14 2026 at 17:31:35 PT
+Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:11 PT
+Changed by Scott Bellware on Sun Nov 22 2026 at 13:01:15 PT
