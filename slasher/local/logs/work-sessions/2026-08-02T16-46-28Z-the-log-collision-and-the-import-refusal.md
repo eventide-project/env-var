@@ -1,4 +1,4 @@
-# Session — The Log collision found in review, and the import refusal it produced (Sun Aug 2 2026 09:46)
+# Session — The Log collision found in review, and the import refusal it produced
 
 The session opened as a review of one pull request and became the discovery of a defect in a
 dependency. Pull request #3 replaced the test suite's `include EnvVar` with the constant gem's
@@ -173,4 +173,4 @@ leaving out the parts that went nowhere.
 
 ---
 
-Authored by Scott Bellware on Sun Aug 2 2026 at 9:46:28 AM PT
+Authored by Scott Bellware on Sun Aug 2 2026 at 09:46:28 PT

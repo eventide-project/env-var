@@ -1,4 +1,4 @@
-# Session — The `waytide/` tree restructured to system and local (Mon Jul 27 2026 17:41)
+# Session — The `waytide/` tree restructured to system and local
 
 ## Opening summary
 
@@ -179,4 +179,4 @@ it.
 
 ---
 
-Authored by Scott Bellware on Mon Jul 27 2026 at 5:41:39 PM PT
+Authored by Scott Bellware on Mon Jul 27 2026 at 17:41:39 PT

@@ -1,4 +1,4 @@
-# Session — The block form of `unset` (Fri Jul 24 2026 11:16)
+# Session — The block form of `unset`
 
 ## Opening summary
 
