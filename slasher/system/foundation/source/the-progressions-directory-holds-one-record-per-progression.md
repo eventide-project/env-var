@@ -85,6 +85,10 @@ Open with the **Question** or the **Intent**, then the setup:
 
 The same frontmatter-free markdown as rules — a `# Experiment — <name>`, `# Feature — <name>`, `# Content — <name>`, `# Progression — <name>`, or `# Implementation — <name>` title, then prose and tables. **The kind reads in the title and is stated as data in the `**Tags:**` line**, and a record whose title says one kind and whose tag says another is a defect in the record. The filename takes the ISO-8601-UTC prefix (see the file-names rule), and no state (see the a-records-file-name-carries-no-state rule). End the file with the provenance footer, and pair it with a log entry (see the a-log-entry-is-written-for-a-progression-record-and-the-concluding-entry-depends-on-whether-the-work-merged rule).
 
+**The reply that creates a progression gives its ordinal**, its row in `/current`, as `pB`. A progression created for an item gives its own ordinal, since the item becomes Progression and `/current` no longer lists it.
+
+**As the engineer stated it:** Print the ordinal of a new item when it's created, either the i-ordinal or the p-ordinal
+
 **Why:** an experiment and a feature share one lifecycle. What differs between two progressions is whether the work is judged against a forecast, and that is a decision about this piece of work rather than about its kind. A forecast recorded at creation keeps a verdict possible, and the verdict is decided at the end, when the work has shown what it shows. The kind keeps naming what the work is.
 
 **How to apply:** record every progression here, tagged `[experiment]`, `[feature]`, `[content]`, `[progression]`, or `[implementation]`. Open with the question or the intent, then the branch topology and the working location. Write the forecast before the work where the engineer gives one, and record what happened against it. Record the verdict selection at the end, where the work has a forecast.
@@ -178,6 +182,7 @@ Write the state line as `Open` when `new` writes the record, or as `Active` when
 6. The filename carries no state.
 7. End the file with the provenance footer.
 8. Pair the record with a log entry (see the a-log-entry-is-written-for-a-progression-record-and-the-concluding-entry-depends-on-whether-the-work-merged rule).
+9. The reply that creates a progression gives its ordinal, its row in `/current`, as `pB`. A progression created for an item gives its own ordinal, since the item becomes Progression and `/current` no longer lists it.
 
 ## Compression
 
@@ -207,8 +212,11 @@ Write the state line as `Open` when `new` writes the record, or as `Active` when
 - 2026-11-20, revised: no forecast question is asked, and the forecast selection is no longer a confirmation, which the engineer settled; checked: 96 directives, 96 kept, 0 less precise, 0 lost
 - 2026-11-21, revised: an item started directly takes an implementation; checked: 86 directives, 86 kept, 0 less precise, 0 lost
 - 2026-11-22, revised: `new` writes the record `Open` and creates no branch, and the selections are made at the start; checked: 33 directives, 33 kept, 0 less precise, 0 lost
+- 2026-11-28, revised: the reply that creates a progression gives its ordinal; checked: 78 directives, 77 kept, 1 less precise, 0 lost. Left less precise, untouched by this revision: the selection interface's tool name, and the item case of concluding with no state named
 
 ## History
+
+Until Sat Nov 28 2026 the reply that created a progression gave its path and no ordinal.
 
 Until Sun Nov 22 2026 `new` created the branch as well as writing the record `Open`, and the working-location and attended-or-unattended selections were made at the progression's creation. They are made at its start now, and `start` creates the branch.
 
@@ -308,3 +316,4 @@ Changed by Scott Bellware on Fri Nov 20 2026 at 12:20:45 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 12:37:58 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 18:14:21 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 14:36:10 PT
+Changed by Scott Bellware on Sat Nov 28 2026 at 11:30:40 PT

@@ -253,7 +253,7 @@ Trigger: When the engineer asks for a list of records, as with `/item list`, `/l
 3. The first column is the record's date and has no heading.
 4. For a working-state artifact, the date is its short date: the day its ISO-8601-UTC file name prefix names, in local time, as `Sat Nov 21`. Show no file name prefix. For a commit, the first column is the short SHA. Print the short date with `slasher/system/foundation/format-datetime.sh short-date <prefix>`, never by working it out, as `2026-11-22T02-01-28Z` prints `Sat Nov 21`. Two records written on the same day show the same date, and their order tells them apart. Write a non-breaking space, U+00A0, between the short date's parts, so the date does not break across lines.
 5. Every column after the date has a heading.
-6. Two SHA columns come right after the date: the commit that created the record, then the last commit to touch it. A list of items takes no SHA columns, and opens with an ordinal ahead of the date, which the engineer refers to a row by. The ordinal counts from 1, in the order the rows are printed, and prints with the prefix `i`, as `i1`. A list of progressions opens with a letter ordinal instead: A, B, C, from A in the order the rows are printed, then AA, AB, and so on after Z, printed with the prefix `p`, as `pA`. A letter never names an item's row, and a number never names a progression's, so each row `/current` prints has an ordinal no other row has. A reference to a row may be the prefixed ordinal, the ordinal alone, or either opening with `#`, in either case: `i1`, `1`, `#1`, `#i1`, `I1`, `pA`, `A`, `pa`, `#pA`. A digit after `p` names a `prose` paragraph, as `p4`, and a letter a progression. A list of any other record takes no ordinal.
+6. Two SHA columns come right after the date: the commit that created the record, then the last commit to touch it. A list of items takes no SHA columns, and opens with an ordinal ahead of the date, which the engineer refers to a row by. The ordinal counts from 1, in the order the rows are printed, and prints with the prefix `i`, as `i1`. A list of progressions opens with a letter ordinal instead: A, B, C, from A in the order the rows are printed, then AA, AB, and so on after Z, printed with the prefix `p`, as `pA`. A letter never names an item's row, and a number never names a progression's, so each row `/current` prints has an ordinal no other row has. A reference to a row may be the prefixed ordinal, the ordinal alone, or either opening with `#`, in either case: `i1`, `1`, `#1`, `#i1`, `I1`, `pA`, `A`, `pa`, `#pA`. A digit after `p` names a `prose` paragraph, as `p4`, and a letter a progression. A list of any other record takes no ordinal. The reply that creates an item or a progression gives its ordinal, its row in `/current`, or in `/items` for an item `/current` does not list. That ordinal names the record until another list is printed.
 7. These two SHA columns are always present, in every list but a list of items, a list of commits, or the lists `/features`, `/experiments`, and `/contents` print. They are not chosen per request.
 8. After the SHA columns comes the title. Then comes one column for the fact asked about.
 
@@ -1147,7 +1147,7 @@ Trigger: When the engineer types `/item status`, or asks for the status of an it
 
 **`/item status <item>` reports on the item the identifier names.** An identifier is any of three forms:
 
-- **an ordinal**, of a row in the last list of items printed in the session, as `/item status i6`, `/item status 6`, or `/item status #i6`, in either case
+- **an ordinal**, of a row in the last list of items printed in the session, or the ordinal given when the item was created, as `/item status i6`, `/item status 6`, or `/item status #i6`, in either case
 - **a datetime prefix**, the item's ISO-8601-UTC filename prefix, as `/item status 2026-10-02T14-10-05Z`
 - **words from the title**, which match the title of one item, as `/item status cart payment`
 
@@ -1254,7 +1254,7 @@ Trigger: When the engineer types `/feature status`, `/experiment status`, or `/c
 
 **`/feature status <feature>` reports on the feature the identifier names**, and `/experiment status <experiment>` on the experiment. An identifier is any of three forms:
 
-- **an ordinal**, of a row in the last list of features, experiments, content, or progressions printed in the session, as `/feature status pB`, `/feature status B`, or `/feature status #pB`, in either case
+- **an ordinal**, of a row in the last list of features, experiments, content, or progressions printed in the session, or the ordinal given when the record was created, as `/feature status pB`, `/feature status B`, or `/feature status #pB`, in either case
 - **a datetime prefix**, the record's ISO-8601-UTC filename prefix, as `/feature status 2026-10-02T14-10-05Z`
 - **words from the title**, which match the title of one record of the kind, as `/feature status cart payment`
 
@@ -1527,7 +1527,7 @@ Trigger: When creating an item, changing an item's state or content, or answerin
 3. Name the file with the ISO-8601-UTC prefix and a name. The name carries no state.
 4. Write the item as frontmatter-free markdown.
 5. Give it, in this order, a `# <title>`, a `**State:**` line, a `**Tags:**` line, and whatever the item has to say. A provenance footer ends it.
-6. Write a log entry when the item is created and at each change of its state.
+6. Write a log entry when the item is created and at each change of its state. The reply that creates an item gives its ordinal, as `i5`: its row in `/current`, or in `/items` where `/current` does not list it.
 7. Put no code samples in an item that sequences work.
 8. Nothing else is required. Add no shape the thinking does not have.
 9. Where an item records decisions, record them as dated **Settled** resolutions.
@@ -1664,7 +1664,7 @@ Trigger: When the engineer types `/open`, or asks for a record they name to be o
 
 **The words name a record in one of four ways.**
 
-1. An ordinal from the list of records printed last in the session: an item's row as `i3`, `3`, `#3`, or `#i3`, as in `/open i3` after `/items current`, and a progression's as `pB`, `B`, `#B`, or `#pB`, as in `/open pB` after `/features`. Any of them may be typed in either case.
+1. An ordinal from the list of records printed last in the session, or the ordinal given when the record was created: an item's row as `i3`, `3`, `#3`, or `#i3`, as in `/open i3` after `/items current`, and a progression's as `pB`, `B`, `#B`, or `#pB`, as in `/open pB` after `/features`. Any of them may be typed in either case.
 2. A file name prefix, the record's ISO-8601-UTC date and time, as `2026-03-02T10-15-00Z`, or enough of its start to match one record.
 3. A path or a filename, as `slasher/local/items/2026-03-02T10-15-00Z-the-cart-keeps-its-contents.md`.
 4. Words from the record's title or filename, as `/open cart contents`.
@@ -1814,6 +1814,7 @@ Trigger: When creating or starting an experiment, a feature, or content, or writ
 6. The filename carries no state.
 7. End the file with the provenance footer.
 8. Pair the record with a log entry (see the a-log-entry-is-written-for-a-progression-record-and-the-concluding-entry-depends-on-whether-the-work-merged rule).
+9. The reply that creates a progression gives its ordinal, its row in `/current`, as `pB`. A progression created for an item gives its own ordinal, since the item becomes Progression and `/current` no longer lists it.
 
 # The recent report says what was recently done, and what is next
 
@@ -2036,7 +2037,7 @@ Trigger: When the engineer types `/work-status` or `/ws`, or asks for the status
 
 **`/work-status <record>` reports on the record the identifier names.** An identifier is any of three forms:
 
-- **an ordinal**, of a row in the last list of records printed in the session: an item's row as `/work-status i3`, `3`, or `#i3`, and a progression's as `/work-status pB`, `B`, or `#pB`, in either case
+- **an ordinal**, of a row in the last list of records printed in the session, or the ordinal given when the record was created: an item's row as `/work-status i3`, `3`, or `#i3`, and a progression's as `/work-status pB`, `B`, or `#pB`, in either case
 - **a datetime prefix**, the record's ISO-8601-UTC filename prefix, looked for among the items and the progressions, as `/work-status 2026-10-02T14-10-05Z`
 - **words from the title**, which match the title of one item or progression, as `/work-status cart payment`
 

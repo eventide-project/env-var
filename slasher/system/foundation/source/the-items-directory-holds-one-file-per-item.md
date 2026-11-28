@@ -58,6 +58,9 @@
 - **A provenance footer** ends the file (see the working-state-artifacts-carry-a-provenance-footer rule).
 - **A log entry** pairs with it on creation and on each change of state (see the a-log-entry-is-written-for-an-item-on-creation-on-each-settled-resolution-and-on-a-change-of-state rule).
 - **No code samples** (see the an-item-that-sequences-work-contains-no-code-samples rule).
+- **The reply that creates an item gives its ordinal**, as `i5`: its row in `/current`, or in `/items` where `/current` does not list it, as for a Recorded item. The engineer can then name it without printing a list (see the a-printed-list-of-records-is-formatted-as-a-table-or-as-a-list-of-rows rule).
+
+**As the engineer stated it:** Print the ordinal of a new item when it's created, either the i-ordinal or the p-ordinal
 
 **Nothing else is required.** An item that settles things records them as dated **Settled** resolutions and marks what it deliberately leaves out in an **Out of Scope / Deferred** tail. An item that sequences work carries checkbox tasks stating behavior. An item that does neither carries neither. **The four rules this replaces fixed a spine.** This one does not: an item is thinking, and a shape imposed on thinking is ceremony wherever the thinking does not have it.
 
@@ -162,7 +165,7 @@ Change the state line as the item reaches another word, leave the file's name as
 3. Name the file with the ISO-8601-UTC prefix and a name. The name carries no state.
 4. Write the item as frontmatter-free markdown.
 5. Give it, in this order, a `# <title>`, a `**State:**` line, a `**Tags:**` line, and whatever the item has to say. A provenance footer ends it.
-6. Write a log entry when the item is created and at each change of its state.
+6. Write a log entry when the item is created and at each change of its state. The reply that creates an item gives its ordinal, as `i5`: its row in `/current`, or in `/items` where `/current` does not list it.
 7. Put no code samples in an item that sequences work.
 8. Nothing else is required. Add no shape the thinking does not have.
 9. Where an item records decisions, record them as dated **Settled** resolutions.
@@ -256,8 +259,11 @@ Change the state line as the item reaches another word, leave the file's name as
 - 2026-11-16, revised: a file name carries no state, and a state change renames nothing, which the engineer settled; checked: 75 directives, 73 kept, 2 less precise, 0 lost, 2 repairs: code samples are barred only in an item that sequences work, and a settled item is reconciled, never regenerated; re-checked: 75 directives, 74 kept, 1 less precise, 0 lost. The source decides the less precise one kept: the Out of Scope / Deferred tail is for what an item deliberately leaves out, as the body says
 - 2026-11-20, revised: progression replaces implementation in the record sense, a term swap the engineer settled; not re-checked
 - 2026-11-21, revised: an item started directly takes an implementation, which the engineer settled; checked: 102 directives, 99 kept, 3 less precise, 0 lost, 1 repair: a request naming a kind creates a progression of that kind. Left less precise, neither touched by this revision: where a brainstorm's reframed points sit, and that the compressed text limits the no-code-samples directive to an item that sequences work; re-checked: 102 directives, 99 kept, 3 less precise, 0 lost, 1 repair: point 64 says what the Progression state means; re-checked: 102 directives, 100 kept, 2 less precise, 0 lost, the two left as named above
+- 2026-11-28, revised: the reply that creates an item gives its ordinal; checked: 94 directives, 90 kept, 4 less precise, 0 lost. Left less precise, untouched by this revision: where a reframed brainstorm sits, that the no-code-samples directive narrows to an item that sequences work, that a started item's progression is not called a feature, and the selection interface's tool name
 
 ## History
+
+Until Sat Nov 28 2026 the reply that created an item gave its path and no ordinal.
 
 Until Sat Nov 21 2026 an item asked to be started or done without a kind took a feature. The engineer settled that it takes an implementation.
 
@@ -385,3 +391,4 @@ Changed by Scott Bellware on Sat Nov 14 2026 at 17:36:24 PT
 Changed by Scott Bellware on Mon Nov 16 2026 at 18:36:15 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:11 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 18:14:09 PT
+Changed by Scott Bellware on Sat Nov 28 2026 at 11:30:40 PT
