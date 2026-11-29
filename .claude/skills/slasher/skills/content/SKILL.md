@@ -5,7 +5,7 @@ argument-hint: "[new | status [<content>] | start | complete | defer | suspend |
 disable-model-invocation: true
 ---
 
-The engineer typed `/content $ARGUMENTS`.
+The operator typed `/content $ARGUMENTS`.
 
 1. Load each rule this skill names with the loader. From the project root, run `slasher/system/foundation/load-rules.sh <rule-name>`. Where the project has no `slasher/` directory, run `system/foundation/load-rules.sh <rule-name>`. Follow the rule it prints, and the rules its triggers then name. Load content-is-a-progression-without-the-steps-that-serve-only-code for every subcommand but `help`.
 2. Read the first word typed as the subcommand.

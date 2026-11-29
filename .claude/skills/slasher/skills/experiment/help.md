@@ -14,7 +14,7 @@ EXPERIMENTS
                                    Open, create one Active
   /experiment complete, /complete  -> Completed, or asks which state
                                    where there is a forecast
-  /experiment affirm, /affirm      -> Affirmed (engineer's declaration only)
+  /experiment affirm, /affirm      -> Affirmed (operator's declaration only)
   /experiment refute, /refute      -> Refuted
   /experiment inconclusive, /inconclusive
                                    -> Inconclusive

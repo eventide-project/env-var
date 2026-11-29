@@ -91,7 +91,7 @@ FEATURES
                                    Open, create one Active
   /feature complete, /complete     -> Completed, or asks which state
                                    where there is a forecast
-  /feature affirm, /affirm         -> Affirmed (engineer's declaration only)
+  /feature affirm, /affirm         -> Affirmed (operator's declaration only)
   /feature refute, /refute         -> Refuted
   /feature inconclusive, /inconclusive
                                    -> Inconclusive
@@ -126,7 +126,7 @@ EXPERIMENTS
                                    Open, create one Active
   /experiment complete, /complete  -> Completed, or asks which state
                                    where there is a forecast
-  /experiment affirm, /affirm      -> Affirmed (engineer's declaration only)
+  /experiment affirm, /affirm      -> Affirmed (operator's declaration only)
   /experiment refute, /refute      -> Refuted
   /experiment inconclusive, /inconclusive
                                    -> Inconclusive
@@ -190,7 +190,7 @@ PROGRESSIONS
                                    where there is a forecast
   /progression affirm, refute, inconclusive
                                    -> the verdict (affirm is the
-                                   engineer's declaration only)
+                                   operator's declaration only)
   /progression defer, suspend, discontinue, obsolete, supersede, abandon
                                    -> that state
   /progression resume              Any state but Open or Active -> Active
@@ -212,7 +212,7 @@ PHASE
   /phase new <name>                Create a phase after the last
   /phase start                     Start the next phase
   /phase complete                  -> Completed, merged into the progression
-  /phase affirm                    -> Affirmed (engineer's declaration only)
+  /phase affirm                    -> Affirmed (operator's declaration only)
   /phase refute                    -> Refuted (the phase's proposition is
                                    not realized)
   /phase inconclusive              -> Inconclusive

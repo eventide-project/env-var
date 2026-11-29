@@ -13,7 +13,7 @@ FEATURES
                                    Open, create one Active
   /feature complete, /complete     -> Completed, or asks which state
                                    where there is a forecast
-  /feature affirm, /affirm         -> Affirmed (engineer's declaration only)
+  /feature affirm, /affirm         -> Affirmed (operator's declaration only)
   /feature refute, /refute         -> Refuted
   /feature inconclusive, /inconclusive
                                    -> Inconclusive

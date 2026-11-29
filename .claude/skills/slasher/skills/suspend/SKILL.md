@@ -5,7 +5,7 @@ argument-hint: "[<item> | <feature> | <experiment> | <content> | help]"
 disable-model-invocation: true
 ---
 
-The engineer typed `/suspend $ARGUMENTS`. `/suspend` acts on an item, as `/item suspend` does, or on a feature, an experiment, or content, as `/feature suspend`, `/experiment suspend`, and `/content suspend` do.
+The operator typed `/suspend $ARGUMENTS`. `/suspend` acts on an item, as `/item suspend` does, or on a feature, an experiment, or content, as `/feature suspend`, `/experiment suspend`, and `/content suspend` do.
 
 1. Where the first word is `help`, print the text of `help.md` in the `item` skill's directory, beside this skill's, and do nothing more.
 2. Where the words name an item, make it Suspended, as `/item suspend` does. From the project root, run `slasher/system/foundation/load-rules.sh the-items-directory-holds-one-file-per-item`.

@@ -5,7 +5,7 @@ argument-hint: "[start | end | suspend | resume | <kind> [<text>] | <text> | hel
 disable-model-invocation: true
 ---
 
-The engineer typed `/brainstorm $ARGUMENTS`.
+The operator typed `/brainstorm $ARGUMENTS`.
 
 1. Where the first word is `help`, print the text of `help.md` in the `brainstorm` skill's directory, and do nothing more.
 2. Otherwise, load the rule that governs brainstorming. From the project root, run `slasher/system/foundation/load-rules.sh brainstorming-records-points-as-they-are-said-and-organizes-them-at-the-end`. Where the project has no `slasher/` directory, run `system/foundation/load-rules.sh` with the same rule name. Follow the rule it prints.

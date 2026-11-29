@@ -5,7 +5,7 @@ argument-hint: "[<item> | help]"
 disable-model-invocation: true
 ---
 
-The engineer typed `/realize $ARGUMENTS`. `/realize` acts on an item, as `/item realize` does.
+The operator typed `/realize $ARGUMENTS`. `/realize` acts on an item, as `/item realize` does.
 
 1. Where the first word is `help`, print the text of `help.md` in the `item` skill's directory, beside this skill's, and do nothing more.
 2. Where the words name an item, make it Realized, as `/item realize` does. From the project root, run `slasher/system/foundation/load-rules.sh the-items-directory-holds-one-file-per-item`.
