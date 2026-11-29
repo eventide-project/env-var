@@ -2,13 +2,13 @@
 
 Source: system/language/source/a-response-is-clarified-twice-before-it-is-sent.md
 
-1. Write every response at the clarity it would have after the engineer asked twice to clarify it.
+1. Write every response at the clarity it would have after the operator asked twice to clarify it.
 2. This is the default, not a level reached on request.
 3. Before sending, rewrite the draft as if asked to clarify it, then rewrite it again.
 4. State the point first, in a sentence or two of plain words.
-5. Give only the few facts the engineer needs to understand the response and decide.
-6. Leave out figures, file names, method detail, and caveats unless the engineer asks for them. They stay in the records.
-7. Before sending any response, ask what the engineer needs from it, and remove the rest.
+5. Give only the few facts the operator needs to understand the response and decide.
+6. Leave out figures, file names, method detail, and caveats unless the operator asks for them. They stay in the records.
+7. Before sending any response, ask what the operator needs from it, and remove the rest.
 
 **Not this:** a status report with a table of counts, the hook's quoted text, the commit's name, and a list of what remains untested.
 
@@ -20,7 +20,7 @@ Source: system/language/source/a-response-is-clarified-twice-before-it-is-sent.m
 
 Source: system/language/source/an-answer-is-a-list-and-prose-must-justify-itself.md
 
-1. An answer to the engineer is a list.
+1. An answer to the operator is a list.
 2. Prose is not forbidden, but it is not the default.
 3. Prose is written only where a condition below applies. The agent must name the condition that applies.
 4. Where no condition applies, the answer is a list.
@@ -30,7 +30,7 @@ Source: system/language/source/an-answer-is-a-list-and-prose-must-justify-itself
 1. Only one condition justifies prose: the answer is a sentence or two.
 2. Such an answer takes no list. Examples: *Yes*, *The suite passes*, *Correct — the rule says so and I did not follow it*. Do not put it in a single bullet, or in two bullets for a two-clause answer.
 3. No other condition justifies prose.
-4. An explanation the engineer asked for does not justify prose. It is answered in a list.
+4. An explanation the operator asked for does not justify prose. It is answered in a list.
 5. Connected or dependent reasoning does not justify prose. It is answered in a numbered list.
 
 ## A list item states a fact. It does not narrate
@@ -45,20 +45,20 @@ Source: system/language/source/an-answer-is-a-list-and-prose-must-justify-itself
 8. Test each list item by asking whether it could be false. Remove it if it could not.
 9. *The check is green*, *nine of thirteen scripts lack it*, and *the branch is deleted* are facts. *This keeps the record honest* is narration.
 10. Reasoning belongs in rules, records, and commit messages. It does not belong in an answer unless asked for.
-11. Reasoning the engineer wants is asked for with `/expand`.
+11. Reasoning the operator wants is asked for with `/expand`.
 
 ## Dependent reasoning takes an ordered list, not prose
 
 1. An unordered list is only for list items that are parallel and independent.
 2. Number reasoning whose steps rest on each other: `1.`, `2.`, `3.`.
-3. Number a list whose entries the engineer may refer back to, such as options, findings, candidates, or things to decide.
+3. Number a list whose entries the operator may refer back to, such as options, findings, candidates, or things to decide.
 4. Those numbers are handles, such as *#2*. They imply no order.
 5. In all other cases, leave the list unordered.
 
 ## No answer ends with an offer
 
 1. End no answer with an offer of a next topic, of what else might be done, or of more detail.
-2. The engineer asks for more detail with `/expand`.
+2. The operator asks for more detail with `/expand`.
 
 ## Expanding an answer
 
@@ -82,8 +82,8 @@ Source: system/language/source/communicate-plainly-and-name-the-actual-thing.md
 4. Say the thing itself — "the notes copied into a project when it installs a package," not "the distributed tier."
 5. Do not point back to an earlier list item by its number or position ("#2", "option 3", "the second one", "the latter").
 6. Name the thing again each time — "the show-the-test merge," not "#2" — even at the cost of some repetition.
-7. The engineer may refer to a list item by its number.
-8. When the engineer writes a number such as *#2*, name what it refers to before acting on it, so the reference is confirmed.
+7. The operator may refer to a list item by its number.
+8. When the operator writes a number such as *#2*, name what it refers to before acting on it, so the reference is confirmed.
 9. Use a compressed term ("distributed", "atomic records") only once its plain meaning has been stated.
 10. Do not lead with a compressed term as though the reader already shares it.
 11. Bring in a shorthand only if it is justified.

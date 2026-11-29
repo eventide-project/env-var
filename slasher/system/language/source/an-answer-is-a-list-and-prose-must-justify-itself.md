@@ -1,6 +1,6 @@
 # An answer is a list, and prose must justify itself
 
-An answer to the engineer is a **list**. Prose is not forbidden, and it is not the default. It is written where one of the conditions below applies. Those conditions are the whole of what justifies it.
+An answer to the operator is a **list**. Prose is not forbidden, and it is not the default. It is written where one of the conditions below applies. Those conditions are the whole of what justifies it.
 
 **The burden is inverted deliberately.** A rule saying *prefer lists* leaves prose available whenever the agent finds it easier, which is always. Prose is what an agent produces without deciding to. Requiring a justification means the agent has to name which condition applies, and where none does, the answer is a list.
 
@@ -10,7 +10,7 @@ An answer to the engineer is a **list**. Prose is not forbidden, and it is not t
 
 **That is the whole set.** Two candidates were considered and rejected, and the reasons are worth keeping because each is tempting:
 
-- **An explanation the engineer asked for is not a justification.** The request is for the substance, not for a form. Where this was tested, every explanation asked for outright was answered in a list and none was harder to follow for it.
+- **An explanation the operator asked for is not a justification.** The request is for the substance, not for a form. Where this was tested, every explanation asked for outright was answered in a list and none was harder to follow for it.
 - **Dependent reasoning is not a justification either**, because it is answered inside the form. See below.
 
 ## A list item states a fact. It does not narrate
@@ -28,7 +28,7 @@ An answer to the engineer is a **list**. Prose is not forbidden, and it is not t
 
 **The test:** could the list item be false? A fact can be. *The check is green*, *nine of thirteen scripts lack it*, *the branch is deleted* are all falsifiable. *This keeps the record honest* is not — it is a comment on a fact rather than a fact, and it is where narration hides.
 
-**Why the reasoning still belongs somewhere.** A rule, a record, and a commit message all carry why. Each is written to be read as a document and its reader came for the reasoning. **An answer is not one of those.** The engineer asked something, and reasoning they did not ask for is the agent taking their turn to think out loud. Where the reasoning is wanted, it is asked for, with `/expand`.
+**Why the reasoning still belongs somewhere.** A rule, a record, and a commit message all carry why. Each is written to be read as a document and its reader came for the reasoning. **An answer is not one of those.** The operator asked something, and reasoning they did not ask for is the agent taking their turn to think out loud. Where the reasoning is wanted, it is asked for, with `/expand`.
 
 ## Dependent reasoning takes an ordered list, not prose
 
@@ -36,19 +36,19 @@ An answer to the engineer is a **list**. Prose is not forbidden, and it is not t
 
 **A numbered list asserts sequence.** So reasoning whose steps rest on each other is written `1.`, `2.`, `3.` — the dependence is carried by the form rather than escaping it.
 
-**A list whose entries the engineer may refer back to is numbered too, as handles rather than as a sequence.** That is a list of options, findings, candidates, or things to decide. The engineer can then name one by its number, *#2*, and the number says which entry is meant and nothing about its order.
+**A list whose entries the operator may refer back to is numbered too, as handles rather than as a sequence.** That is a list of options, findings, candidates, or things to decide. The operator can then name one by its number, *#2*, and the number says which entry is meant and nothing about its order.
 
 **This is why dependent reasoning is not an exception.** The problem was never prose against lists. It was one kind of list used where another was meant.
 
 ## No answer ends with an offer
 
-**No answer ends with an offer of a next topic, of what else might be done, or of more detail.** The engineer asks for more detail when they want it, with `/expand`.
+**No answer ends with an offer of a next topic, of what else might be done, or of more detail.** The operator asks for more detail when they want it, with `/expand`.
 
-**Why:** an agent produces prose without choosing to, and prose is where padding, editorializing, and unattributed back-references hide. A list forces each claim onto its own line, where a claim with nothing in it is visible as a line with nothing in it. The engineer this was settled with had stated the preference three times in a week before it was written down. A preference restated is a rule that has not been written, because every restatement is evidence the agent does not hold it between sessions. Inverting the burden, rather than expressing a preference, is what makes the difference survive a session boundary.
+**Why:** an agent produces prose without choosing to, and prose is where padding, editorializing, and unattributed back-references hide. A list forces each claim onto its own line, where a claim with nothing in it is visible as a line with nothing in it. The operator this was settled with had stated the preference three times in a week before it was written down. A preference restated is a rule that has not been written, because every restatement is evidence the agent does not hold it between sessions. Inverting the burden, rather than expressing a preference, is what makes the difference survive a session boundary.
 
 **How to apply:** answer in a list. State facts in it. Remove any list item that describes a decision or explains an unasked-for reason. Remove any list item that characterizes the work, or reports what the agent did to be sure.
 
-Test each survivor by whether it could be false. Number the list where its list items depend on each other, or where the engineer may refer back to them, and leave it unordered otherwise.
+Test each survivor by whether it could be false. Number the list where its list items depend on each other, or where the operator may refer back to them, and leave it unordered otherwise.
 
 Write prose only where the answer is a sentence or two. Do not reach for it because an explanation was requested, or because the reasoning is connected. The first is not a justification, and the second is served by numbering.
 
@@ -62,7 +62,7 @@ Write prose only where the answer is a sentence or two. Do not reach for it beca
 
 ## Compressed
 
-1. An answer to the engineer is a list.
+1. An answer to the operator is a list.
 2. Prose is not forbidden, but it is not the default.
 3. Prose is written only where a condition below applies. The agent must name the condition that applies.
 4. Where no condition applies, the answer is a list.
@@ -72,7 +72,7 @@ Write prose only where the answer is a sentence or two. Do not reach for it beca
 1. Only one condition justifies prose: the answer is a sentence or two.
 2. Such an answer takes no list. Examples: *Yes*, *The suite passes*, *Correct — the rule says so and I did not follow it*. Do not put it in a single bullet, or in two bullets for a two-clause answer.
 3. No other condition justifies prose.
-4. An explanation the engineer asked for does not justify prose. It is answered in a list.
+4. An explanation the operator asked for does not justify prose. It is answered in a list.
 5. Connected or dependent reasoning does not justify prose. It is answered in a numbered list.
 
 ## A list item states a fact. It does not narrate
@@ -87,20 +87,20 @@ Write prose only where the answer is a sentence or two. Do not reach for it beca
 8. Test each list item by asking whether it could be false. Remove it if it could not.
 9. *The check is green*, *nine of thirteen scripts lack it*, and *the branch is deleted* are facts. *This keeps the record honest* is narration.
 10. Reasoning belongs in rules, records, and commit messages. It does not belong in an answer unless asked for.
-11. Reasoning the engineer wants is asked for with `/expand`.
+11. Reasoning the operator wants is asked for with `/expand`.
 
 ## Dependent reasoning takes an ordered list, not prose
 
 1. An unordered list is only for list items that are parallel and independent.
 2. Number reasoning whose steps rest on each other: `1.`, `2.`, `3.`.
-3. Number a list whose entries the engineer may refer back to, such as options, findings, candidates, or things to decide.
+3. Number a list whose entries the operator may refer back to, such as options, findings, candidates, or things to decide.
 4. Those numbers are handles, such as *#2*. They imply no order.
 5. In all other cases, leave the list unordered.
 
 ## No answer ends with an offer
 
 1. End no answer with an offer of a next topic, of what else might be done, or of more detail.
-2. The engineer asks for more detail with `/expand`.
+2. The operator asks for more detail with `/expand`.
 
 ## Expanding an answer
 
@@ -146,7 +146,7 @@ Related:
 - the writing-states-the-evidence-and-the-reader-draws-the-conclusion rule — the forms that characterize the work
 - the communicate-plainly-and-name-the-actual-thing rule — which governs the words inside the list and reaches conversation the same way this does
 - the language-is-used-precisely-here-and-words-are-load-bearing rule premise
-- `foundation`'s present-every-prompt-to-the-engineer-through-the-selection-ui rule — the selection interface, which is where a **question** goes — this rule governs an **answer**, and the two do not overlap
+- `foundation`'s present-every-prompt-to-the-operator-through-the-selection-ui rule — the selection interface, which is where a **question** goes — this rule governs an **answer**, and the two do not overlap
 
 ---
 
@@ -179,3 +179,4 @@ Changed by Scott Bellware on Sat Nov 7 2026 at 00:30:08 PT
 Changed by Scott Bellware on Wed Nov 11 2026 at 15:08:14 PT
 Changed by Scott Bellware on Mon Nov 16 2026 at 18:15:56 PT
 Changed by Scott Bellware on Thu Nov 19 2026 at 16:33:50 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

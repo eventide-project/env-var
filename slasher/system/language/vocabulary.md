@@ -34,14 +34,14 @@ General, domain-less word substitutions. Each puts the literal term in place of 
 | **evaluate** / **evaluated** | "score" / "scored" | judging a thing against a criterion and reaching a verdict — a forecast item against what happened, a result against what it claims — see below. **STE: `evaluate (v)` is not approved. The STE dictionary gives EXAMINE (v), and MAKE AN ANALYSIS for its own example *Evaluate the test results*. Technical verb, ETE deliberation and speech** |
 | **start** | "pick up" | beginning work on something — a task, a deferred item, or other queued work. **STE: `START (n)` and `START (v)` are approved, and used with their approved meanings** |
 | **justified** / **justifiable** | "earns its keep" / "earns its place" | a thing being worth having. The figure is a lodger paying rent, and it says nothing about why the thing is worth having. |
-| **selection** / **decision** | "choice" | what the engineer picks at a prompt is a **selection**, and the matter being settled is a **decision**. **STE: `choice (n)` is not approved. The STE dictionary gives SELECTION (n), whose approved meaning is the action or result of choosing.** |
+| **selection** / **decision** | "choice" | what the operator picks at a prompt is a **selection**, and the matter being settled is a **decision**. **STE: `choice (n)` is not approved. The STE dictionary gives SELECTION (n), whose approved meaning is the action or result of choosing.** |
 | **required** | "owed" | what a rule asks of a thing. The figure is a debt, and a rule is not a creditor. |
 | **cost** | "price" | what a trade gives up, where the giving up is real and stated — see below for how this sits with the **effect** row above. The figure in "price" is a bargain struck, which adds a seller and an agreed sum to a sentence that has neither |
 | **in progress** | "in flight" | work that has been started and has not concluded. The figurative sense is an aircraft between takeoff and landing, and it says nothing the literal phrase does not. **STE: `progress` is not approved as a noun or a verb, and gives CONTINUE (v), which names carrying on rather than a state. Technical adjective, ETE engineering, design, process, and method** |
 | **dash-separated, lower-case** | "kebab-case" | a name written in lower-case with its words joined by dashes. **STE: `dash` is absent, and `case (n)` is not approved and gives CONDITION (n). Technical adjective, ETE engineering, design, process, and method** |
 | **name** | "slug" | the descriptive part of a filename. **STE: `NAME (n)` is approved, and used with its approved meaning** |
 | **discontinue** | "retire" | taking a word or a rule out of use. **STE: not approved.** The STE dictionary gives STOP, whose approved meanings are terminal, and a discontinued word did not end |
-| **engineer** | "developer" | the person the work is done with and for — at the loop, at a hinge, and as the reader the terminology is conveyed to. **STE: absent from the STE dictionary. Technical noun, STE category 11, professional roles, individuals, groups, organizations, and geopolitical entities** |
+| **operator** | "developer" | the person the work is done with and for — at the loop, at a hinge, and as the reader the terminology is conveyed to. **STE: not yet checked against the STE dictionary. Technical noun, STE category 11, professional roles, individuals, groups, organizations, and geopolitical entities** |
 | **mediates** | "wrap" / "wrapper" | an object that provides access to another through itself — see below. **STE: absent from the STE dictionary, and `mediate` is absent too. Technical verb, ETE engineering, design, process, and method** |
 | **obsolete** (or a more exact word) | "dead" | something no longer in force or in use — see below. **STE: absent from the STE dictionary. Technical adjective, ETE engineering, design, process, and method** |
 | **sent to** | "initialized with" / "passed to" | a value passed into a method or initializer — see below. **STE: `SEND (v)` is approved, meaning to cause a thing to go to a place, and Slasher means a value reaching a method. Technical verb, ETE engineering, design, process, and method, with its meaning fixed here** |
@@ -113,14 +113,14 @@ General, domain-less word substitutions. Each puts the literal term in place of 
 | **evaluate** / **evaluated** | "score" / "scored" | judging a thing against a criterion and reaching a verdict, as a forecast item against what happened. |
 | **start** | "pick up" | beginning work on something: a task, a deferred item, or other queued work. |
 | **justified** / **justifiable** | "earns its keep" / "earns its place" | a thing being worth having |
-| **selection** / **decision** | "choice" | what the engineer picks at a prompt is a **selection**, and the matter being settled is a **decision**. |
+| **selection** / **decision** | "choice" | what the operator picks at a prompt is a **selection**, and the matter being settled is a **decision**. |
 | **required** | "owed" | what a rule asks of a thing |
 | **cost** | "price" | what a trade gives up, where the giving up is real and stated |
 | **in progress** | "in flight" | work that has been started and has not concluded. |
 | **dash-separated, lower-case** | "kebab-case" | a name written in lower-case with its words joined by dashes. |
 | **name** | "slug" | the descriptive part of a filename. |
 | **discontinue** | "retire" | taking a word or a rule out of use. |
-| **engineer** | "developer" | the person the work is done with and for: at the loop, at a hinge, and as the reader the terminology is conveyed to. |
+| **operator** | "developer" | the person the work is done with and for: at the loop, at a hinge, and as the reader the terminology is conveyed to. |
 | **mediates** | "wrap" / "wrapper" | an object that provides access to another through itself. |
 | **obsolete** (or a more exact word) | "dead" | something no longer in force or in use. |
 | **sent to** | "initialized with" / "passed to" | a value passed into a method or initializer. |
@@ -216,3 +216,4 @@ Changed by Scott Bellware on Fri Oct 30 2026 at 00:45:47 PT
 Changed by Scott Bellware on Fri Oct 30 2026 at 13:48:35 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 21:09:28 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 21:33:19 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

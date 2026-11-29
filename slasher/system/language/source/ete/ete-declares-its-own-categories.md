@@ -12,7 +12,7 @@
 
 **Evented systems and autonomous components.** Terms that name the parts of a message-based system, the components that run on their own, and what they do. Examples: `projection`, `entity`, `event`, `stream`, `consumer`, `handler`, `message`, `autonomous component`.
 
-**Agent artifacts.** Terms that name the files an agent and an engineer write and read as they work, and what is done to them. Examples: `working-state artifact`, `progression record`, `loop record`, `work session record`, `log entry`, `rule file`, `vocabulary`.
+**Agent artifacts.** Terms that name the files an agent and an operator write and read as they work, and what is done to them. Examples: `working-state artifact`, `progression record`, `loop record`, `work session record`, `log entry`, `rule file`, `vocabulary`.
 
 **Human-computer interaction (HCI).** Terms that name how a person and a machine work together, and what each of them does. Examples: `attended`, `unattended`, `free-text option`, `selection prompt`, `harness`.
 
@@ -56,7 +56,7 @@ Adding a category is one departure, stated once. Reserving each such word by a s
 
 ## Agent artifacts
 
-1. This category holds terms that name the files an agent and an engineer write and read as they work.
+1. This category holds terms that name the files an agent and an operator write and read as they work.
 2. It also holds terms for what is done to those files.
 3. Examples: `working-state artifact`, `progression record`, `loop record`, `work session record`, `log entry`, `rule file`, `vocabulary`.
 
@@ -121,3 +121,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 14:42:32 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 21:09:50 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:11 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

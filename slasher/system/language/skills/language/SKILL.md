@@ -5,7 +5,7 @@ argument-hint: "[help]"
 disable-model-invocation: true
 ---
 
-The engineer typed `/language $ARGUMENTS`.
+The operator typed `/language $ARGUMENTS`.
 
 1. `/language` prints the help of its command domain: `/expand`, `/reserve`, and `/ete`. It takes only `help`.
 2. Where the first word is `help`, or nothing was typed, print the text of `help.md`, in this skill's directory, and do nothing more.

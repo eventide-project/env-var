@@ -14,9 +14,10 @@
 Related:
 
 - the an-answer-is-a-list-and-prose-must-justify-itself rule — a list item states a fact and does not narrate
-- the a-response-is-clarified-twice-before-it-is-sent rule — what the engineer needs from an answer, and nothing more
+- the a-response-is-clarified-twice-before-it-is-sent rule — what the operator needs from an answer, and nothing more
 - the `prose` package's content-is-judged-by-named-criteria-for-each-paragraph-and-each-sentence rule — a passage that breaks this rule is a finding under tone and voice
 
 ---
 
 Authored by Scott Bellware on Mon Nov 16 2026 at 18:15:56 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

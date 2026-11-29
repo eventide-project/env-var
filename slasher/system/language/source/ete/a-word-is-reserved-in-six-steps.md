@@ -20,7 +20,7 @@
 
 **6. Write the entry** in the vocabulary of the package whose domain the term belongs to, per the foundation a-vocabulary-file-holds-terms-substitutions-and-discontinuations-and-each-word-is-approved-or-reserved. The entry gives the definition, what the STE dictionary says about the word, and the category.
 
-**A term is a design decision, so the engineer decides it.** Put the category to them through the selection UI. Bring the lookup in step 1 already done, and the candidate categories named. Steps 4 and 5 are judgment, and step 1 is not.
+**A term is a design decision, so the operator decides it.** Put the category to them through the selection UI. Bring the lookup in step 1 already done, and the candidate categories named. Steps 4 and 5 are judgment, and step 1 is not.
 
 **The phrase reserves the word. It does not order a sweep.** A reservation settles what a word means in Slasher's prose from that point. Replacing some other word with it, wherever that other word already stands, is a separate instruction and is asked for separately. Conform no existing prose until it is.
 
@@ -56,8 +56,8 @@ Reserve the word and stop there. Conform existing prose to it only where that is
 20. The five ETE categories are declared in the ete-declares-its-own-categories rule.
 21. Step 6: write the entry in the vocabulary of the package whose domain the term belongs to, per the foundation a-vocabulary-file-holds-terms-substitutions-and-discontinuations-and-each-word-is-approved-or-reserved.
 22. The entry gives the definition.
-23. The engineer decides the term's category, because a term is a design decision.
-24. Put the category to the engineer through the selection UI.
+23. The operator decides the term's category, because a term is a design decision.
+24. Put the category to the operator through the selection UI.
 25. Bring the step 1 lookup already done, and name the candidate categories.
 26. Steps 4 and 5 are judgment. Step 1 is not.
 27. The phrase reserves the word and does not order a sweep.
@@ -77,7 +77,7 @@ Related:
 - the ete-fixes-the-meaning-of-a-word-in-its-category rule — the meaning a reserved word takes
 - the slasher-keeps-its-word-where-the-ste-word-means-something-else rule — the order the dictionary and Slasher's vocabulary decide in
 - the foundation a-vocabulary-file-holds-terms-substitutions-and-discontinuations-and-each-word-is-approved-or-reserved — which vocabulary the entry is written in
-- the foundation present-every-prompt-to-the-engineer-through-the-selection-ui rule — how the decision is put
+- the foundation present-every-prompt-to-the-operator-through-the-selection-ui rule — how the decision is put
 
 ---
 
@@ -90,3 +90,4 @@ Changed by Scott Bellware on Sun Oct 25 2026 at 16:23:36 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 17:52:32 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 21:09:28 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
