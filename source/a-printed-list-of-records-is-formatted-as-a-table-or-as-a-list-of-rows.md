@@ -1,8 +1,8 @@
 # A printed list of records is formatted as a table or as a list of rows
 
-**Trigger:** When the engineer asks for a list of records, as with `/item list`, `/list`, `/items`, `/current`, `/features`, `/experiments`, `/contents`, or `/notes`
+**Trigger:** When the operator asks for a list of records, as with `/item list`, `/list`, `/items`, `/current`, `/features`, `/experiments`, `/contents`, or `/notes`
 
-**When the engineer asks for a list of records, render it as a table where every field is short, and as rows where a field runs to a sentence.** A table presents the fields in headed columns. Rows present one record to a line, its fields in sequence, with no columns. **A list is called a table only where it is formatted as columns.** That reaches any record — items, progression records, log entries, loop records, work session records, migration records, journal entries, and commits.
+**When the operator asks for a list of records, render it as a table where every field is short, and as rows where a field runs to a sentence.** A table presents the fields in headed columns. Rows present one record to a line, its fields in sequence, with no columns. **A list is called a table only where it is formatted as columns.** That reaches any record — items, progression records, log entries, loop records, work session records, migration records, journal entries, and commits.
 
 **The first column is the record's date and carries no heading.** For a working-state artifact, that is its short date: the day its ISO-8601-UTC file name prefix names, in local time, in the short-date format, as `Sat Nov 21`. The list shows no file name prefix. For a commit, it is the short SHA. The columns after it are headed.
 
@@ -10,23 +10,23 @@
 
 **The short date does not break across lines.** Write a non-breaking space, U+00A0, between its parts, as `Sat Nov 21`, so a narrow terminal wraps the other columns and not the date.
 
-**As the engineer stated it:** Show short form of date in lists
+**As the operator stated it:** Show short form of date in lists
 
-**As the engineer stated it:** The date in the lists should not break across lines
+**As the operator stated it:** The date in the lists should not break across lines
 
-**A list of items opens with an ordinal**, a number from 1 in the order the rows are printed, ahead of the date, printed with the prefix `i`, as `i1`, `i2`. The engineer refers to a row by it.
+**A list of items opens with an ordinal**, a number from 1 in the order the rows are printed, ahead of the date, printed with the prefix `i`, as `i1`, `i2`. The operator refers to a row by it.
 
-**A list of progressions opens with a letter ordinal**, A, B, C, and so on, from A in the order the rows are printed, ahead of the date, printed with the prefix `p`, as `pA`, `pB`. After Z come AA, AB, and so on. The engineer refers to a row by it. A letter never names an item's row, and a number never names a progression's, so `/current`, which prints both, gives each row an ordinal no other row has.
+**A list of progressions opens with a letter ordinal**, A, B, C, and so on, from A in the order the rows are printed, ahead of the date, printed with the prefix `p`, as `pA`, `pB`. After Z come AA, AB, and so on. The operator refers to a row by it. A letter never names an item's row, and a number never names a progression's, so `/current`, which prints both, gives each row an ordinal no other row has.
 
 **A reference to a row takes any of these forms, in either case:** the prefixed ordinal, as `i1` or `pA`. The ordinal alone, as `1` or `A`. Either one opening with `#`, as `#1`, `#i1`, or `#pA`. `I1` names the row `i1` names, and `Pa`, `pa`, and `PA` the row `pA` names. The prefix `p` is also the `prose` package's prefix for a paragraph, as `p4`. A digit after the `p` names a paragraph, and a letter names a progression. **A list of any other record, such as log entries or commits, takes no ordinal and no prefix.**
 
 **The reply that creates an item or a progression gives its ordinal**, as `/current` would print it, or `/items` for an item `/current` does not list. That ordinal names the record as a row of the last list printed does, until another list is printed.
 
-**As the engineer stated it:** Refer to items as i<ordinal number> and refer to progressions as p<ordinal letter>
+**As the operator stated it:** Refer to items as i<ordinal number> and refer to progressions as p<ordinal letter>
 
-**As the engineer later stated it:** Actually, print them in the table
+**As the operator later stated it:** Actually, print them in the table
 
-**As the engineer stated it:** Give progressions an ordinal like items in a list, but sequence them with letters, eg: A, B, C, etc
+**As the operator stated it:** Give progressions an ordinal like items in a list, but sequence them with letters, eg: A, B, C, etc
 
 **Two SHA columns follow the date: the commit that created the record, and the last to touch it.** They are standing columns rather than chosen ones, in every list but a list of items, a list of commits, and the lists `/features`, `/experiments`, and `/contents` print.
 
@@ -50,17 +50,17 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 **The last column is chosen for the question.** A list of items or progressions takes the state. A list of commits asked about for their subject widths takes the width. A column nobody asked for is padding.
 
-**A list of commits takes no SHA columns**, because the first column is already the SHA and a commit has no creation distinct from itself. **A list of items takes none either**, at the engineer's direction. Its rows are referred to by their ordinal.
+**A list of commits takes no SHA columns**, because the first column is already the SHA and a commit has no creation distinct from itself. **A list of items takes none either**, at the operator's direction. Its rows are referred to by their ordinal.
 
 **Every list of items takes a kind column, between the title and the state.** It names the kind each of the item's tags gives, written as a word, not as a tag: *Idea* for `[idea]`, *Work* for `[work]`, and *Legal matter* for `[legal-matter]`. Where the item carries several tags, it names each, separated by commas. `/items`, `/items current`, `/item list`, and `/current` each print it. A list of notes takes none, since every row is a note.
 
-**As the engineer stated it:** Include the item kind in item lists.
+**As the operator stated it:** Include the item kind in item lists.
 
 ## Listing items by state
 
 **A list of items may be asked for by state, and lists the items whose `**State:**` line reads that state.** `current` is not a state: it asks for the Open, Active, and Progression items together, the items whose work has not concluded and is not paused.
 
-**As the engineer stated it:** remove suspended from current.
+**As the operator stated it:** remove suspended from current.
 
 ## The items command
 
@@ -70,41 +70,41 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 **`/items current` lists the current items**, the Open, Active, and Progression ones, as `/item list current` does.
 
-**As the engineer stated it:** The "/items" command should print all items. The "/items current" command should do what "/items" does presently.
+**As the operator stated it:** The "/items" command should print all items. The "/items current" command should do what "/items" does presently.
 
 ## The current command
 
 **`/current` lists the current items, then the current progressions.** The items are the Open and Active ones. A Progression item is left out, since the progressions below show the work it is under. The progressions are the progressions of every kind whose `**State:**` line reads Open, Active, or Suspended: the ones that have not concluded, whether they are not yet started, under way, or paused.
 
-**As the engineer stated it:** When current items and implementations are printed together, as is the case with some commands, items in the Implementation state should not be printed. When current items are printed on their own, items in the Implementation state should be printed.
+**As the operator stated it:** When current items and implementations are printed together, as is the case with some commands, items in the Implementation state should not be printed. When current items are printed on their own, items in the Implementation state should be printed.
 
 **The items table printed by `/current` takes the kind column every list of items takes.**
 
-**As the engineer stated it:** Include the item kind in the table printed by "/current"
+**As the operator stated it:** Include the item kind in the table printed by "/current"
 
 **`/current` takes an optional number, *n*, and then lists only the *n* most recent current items.** An item's recency is its file name prefix, the time it was created. The items listed keep the order of the full list, oldest first, and their ordinals count from 1. The number does not reach the current progressions, which are listed in full. `/current 5` lists the five most recently created current items.
 
-**As the engineer stated it:** The "/current" command should optionally take a number that is the **n-most** recent items
+**As the operator stated it:** The "/current" command should optionally take a number that is the **n-most** recent items
 
-**As the engineer stated it:** Don't print the kind as its tag. eg: for "[idea]", print in the table, "Idea"
+**As the operator stated it:** Don't print the kind as its tag. eg: for "[idea]", print in the table, "Idea"
 
 **`/current` prints no item totals.** It counts no state of the items it leaves out, and prints no *Other items* heading. A Suspended item is a hidden record, under the a-status-report-prints-a-fixed-whole-project-report rule, so below the items table `/current` prints one line giving the count and the kind of the Suspended items, as `1 suspended item`, as `/items` does. Where no item is Suspended, it prints no such line. A number given to `/current` does not change the count.
 
-**As the engineer stated it:** Don't print item totals in current
+**As the operator stated it:** Don't print item totals in current
 
 **Each current progression is one row: its letter ordinal, its date, its title, and its state.** Its title is the record's own, as in `Feature — The current command`. It takes no SHA columns, since the list is a summary below the items, not a list of its own. Its letters count from A, apart from the items' numbers.
 
 **The progressions sit under the heading *Progressions (feature, experiment, content)*.** **Where no progression is current, the summary is one line: *No current progression.*** It is printed under that heading, in place of the rows.
 
-**As the engineer stated it:** No current feature or experiment.
+**As the operator stated it:** No current feature or experiment.
 
-**As the engineer later stated it:** Change it to: No current progression (feature, experiment, article)
+**As the operator later stated it:** Change it to: No current progression (feature, experiment, article)
 
-**As the engineer then stated it:** Put "(feature, experiment, article)" in the "Progressions" heading, remove it from the "No current progression" line
+**As the operator then stated it:** Put "(feature, experiment, article)" in the "Progressions" heading, remove it from the "No current progression" line
 
-**As the engineer then stated it:** (feature, experiment, content)
+**As the operator then stated it:** (feature, experiment, content)
 
-**As the engineer stated it:** Change current-items to current, and include a summary of current implementations at the bottom.
+**As the operator stated it:** Change current-items to current, and include a summary of current implementations at the bottom.
 
 ## The features and experiments commands
 
@@ -124,7 +124,7 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 **Below the list, each command counts the records of its kind it leaves out, by state.** The counts sit under the heading *Other features* or *Other experiments*, as one comma-separated sentence, as in `34 Completed, 1 Abandoned`. Each state other than Open, Active, and Suspended that some record of the kind holds is named once, with its count. The states run from the largest count to the smallest. A number given to the command does not change the counts.
 
-**As the engineer stated it:** Create a "/features" command and an "/experiments" command that does for them what the "/items" command does
+**As the operator stated it:** Create a "/features" command and an "/experiments" command that does for them what the "/items" command does
 
 ## The notes command
 
@@ -136,13 +136,13 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 **Where no note exists, the list is one line:** *No note.*
 
-**As the engineer stated it:** A "/notes" command that lists the items tagged [note]
+**As the operator stated it:** A "/notes" command that lists the items tagged [note]
 
 ## Keep every column short
 
 **A field that is a sentence does not belong in a table.** Column widths are fixed against the widest cell, so one long field narrows every other column and wraps every row. What was a scannable grid becomes prose in boxes.
 
-**Where the engineer asks for a table, render one, in rows and columns, whatever the length of its fields.** The request settles the form.
+**Where the operator asks for a table, render one, in rows and columns, whatever the length of its fields.** The request settles the form.
 
 **Where a record's summary is wanted, the answer is rows rather than a table.** That is not a failure of this rule. Rows are the form where a field runs to a sentence, and the two forms answer to the length of what is in them.
 
@@ -156,18 +156,18 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 Rows are the better form where a field is long, and that is the whole of the exception. The two forms are not in competition — they answer to the length of what is in them.
 
-**How to apply:** on a request for a list of records, render a table where every field is short, and rows where a field runs to a sentence. Do not call a list a table unless it is formatted as columns. Where the engineer asks for a table, render one in rows and columns. In a table, put the date first with no heading, then the creating commit and the last commit to touch it, then the title, then one column for the fact that was asked about. Give a list of commits no SHA columns. Give a list of items an ordinal ahead of the date, and no SHA columns. Give a list of progressions a letter ordinal ahead of the date.
+**How to apply:** on a request for a list of records, render a table where every field is short, and rows where a field runs to a sentence. Do not call a list a table unless it is formatted as columns. Where the operator asks for a table, render one in rows and columns. In a table, put the date first with no heading, then the creating commit and the last commit to touch it, then the title, then one column for the fact that was asked about. Give a list of commits no SHA columns. Give a list of items an ordinal ahead of the date, and no SHA columns. Give a list of progressions a letter ordinal ahead of the date.
 
 Keep every column short. Where a field runs to a sentence, use rows instead.
 
 ## Compressed
 
-1. When the engineer asks for a list of records, render it as a table where every field is short, and as rows where a field runs to a sentence. A table presents the fields in headed columns. Rows present one record to a line, with its fields in sequence and no columns. A list is called a table only where it is formatted as columns.
+1. When the operator asks for a list of records, render it as a table where every field is short, and as rows where a field runs to a sentence. A table presents the fields in headed columns. Rows present one record to a line, with its fields in sequence and no columns. A list is called a table only where it is formatted as columns.
 2. This applies to any record type. That includes items, progression records, log entries, loop records, work session records, migration records, journal entries, and commits.
 3. The first column is the record's date and has no heading.
 4. For a working-state artifact, the date is its short date: the day its ISO-8601-UTC file name prefix names, in local time, as `Sat Nov 21`. Show no file name prefix. For a commit, the first column is the short SHA. Print the short date with `slasher/system/foundation/format-datetime.sh short-date <prefix>`, never by working it out, as `2026-11-22T02-01-28Z` prints `Sat Nov 21`. Two records written on the same day show the same date, and their order tells them apart. Write a non-breaking space, U+00A0, between the short date's parts, so the date does not break across lines.
 5. Every column after the date has a heading.
-6. Two SHA columns come right after the date: the commit that created the record, then the last commit to touch it. A list of items takes no SHA columns, and opens with an ordinal ahead of the date, which the engineer refers to a row by. The ordinal counts from 1, in the order the rows are printed, and prints with the prefix `i`, as `i1`. A list of progressions opens with a letter ordinal instead: A, B, C, from A in the order the rows are printed, then AA, AB, and so on after Z, printed with the prefix `p`, as `pA`. A letter never names an item's row, and a number never names a progression's, so each row `/current` prints has an ordinal no other row has. A reference to a row may be the prefixed ordinal, the ordinal alone, or either opening with `#`, in either case: `i1`, `1`, `#1`, `#i1`, `I1`, `pA`, `A`, `pa`, `#pA`. A digit after `p` names a `prose` paragraph, as `p4`, and a letter a progression. A list of any other record takes no ordinal. The reply that creates an item or a progression gives its ordinal, its row in `/current`, or in `/items` for an item `/current` does not list. That ordinal names the record until another list is printed.
+6. Two SHA columns come right after the date: the commit that created the record, then the last commit to touch it. A list of items takes no SHA columns, and opens with an ordinal ahead of the date, which the operator refers to a row by. The ordinal counts from 1, in the order the rows are printed, and prints with the prefix `i`, as `i1`. A list of progressions opens with a letter ordinal instead: A, B, C, from A in the order the rows are printed, then AA, AB, and so on after Z, printed with the prefix `p`, as `pA`. A letter never names an item's row, and a number never names a progression's, so each row `/current` prints has an ordinal no other row has. A reference to a row may be the prefixed ordinal, the ordinal alone, or either opening with `#`, in either case: `i1`, `1`, `#1`, `#i1`, `I1`, `pA`, `A`, `pa`, `#pA`. A digit after `p` names a `prose` paragraph, as `p4`, and a letter a progression. A list of any other record takes no ordinal. The reply that creates an item or a progression gives its ordinal, its row in `/current`, or in `/items` for an item `/current` does not list. That ordinal names the record until another list is printed.
 7. These two SHA columns are always present, in every list but a list of items, a list of commits, or the lists `/features`, `/experiments`, and `/contents` print. They are not chosen per request.
 8. After the SHA columns comes the title. Then comes one column for the fact asked about.
 
@@ -241,7 +241,7 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 ## Keep every column short
 
 1. Keep every column short.
-2. Do not put a field that runs to a sentence in a table. Present rows instead, unless the engineer asks for a table, which is then rendered in rows and columns.
+2. Do not put a field that runs to a sentence in a table. Present rows instead, unless the operator asks for a table, which is then rendered in rows and columns.
 3. Where a record's summary is wanted, present rows instead of a table. This is part of the rule, not a failure of it.
 
 ## What this does not reach
@@ -366,7 +366,7 @@ Related:
 - the a-status-report-prints-a-fixed-whole-project-report rule — whose tables this agrees with
 - the file-names rule — the prefix the short date is read from
 - the dates-and-times-are-written-in-named-formats rule — the short-date format the first column takes
-- the `git` package's a-commits-sha-refers-to-the-work-the-commit-carries rule — what a SHA in those columns refers to when the engineer names one back
+- the `git` package's a-commits-sha-refers-to-the-work-the-commit-carries rule — what a SHA in those columns refers to when the operator names one back
 - the `language` package's an-answer-is-a-list-and-prose-must-justify-itself rule — the answer's form, which this does not displace
 - the content-is-a-progression-without-the-steps-that-serve-only-code rule — the content kind, which `/contents` and `/content list` list
 
@@ -424,3 +424,4 @@ Changed by Scott Bellware on Sun Nov 22 2026 at 14:12:30 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 14:21:10 PT
 Changed by Scott Bellware on Mon Nov 23 2026 at 22:55:10 PT
 Changed by Scott Bellware on Sat Nov 28 2026 at 11:30:40 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

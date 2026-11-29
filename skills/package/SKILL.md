@@ -5,7 +5,7 @@ argument-hint: "[activate <package> | deactivate <package> | update <package> | 
 disable-model-invocation: true
 ---
 
-The engineer typed `/package $ARGUMENTS`.
+The operator typed `/package $ARGUMENTS`.
 
 1. Load each rule this skill names with the loader. From the project root, run `slasher/system/foundation/load-rules.sh <rule-name>`. Where the project has no `slasher/` directory, run `system/foundation/load-rules.sh <rule-name>`. Follow the rule it prints, and the rules its triggers then name.
 2. Read the first word typed as the subcommand. The words after it are its arguments.

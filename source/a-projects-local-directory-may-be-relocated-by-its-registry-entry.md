@@ -8,7 +8,7 @@
 6. Every worktree of a project uses the one relocated directory. Write a record once, there. No merge acts on it, and no record is written on `master` and then again on a branch.
 7. Commit a record in the git repository that holds the relocated directory. Where no git repository holds it, the record is not committed, and say so in the reply that wrote it.
 
-**As the engineer stated it:** A project's local directory can be located in any directory. When the local directory is not in its default location, it's configured in the project registry.
+**As the operator stated it:** A project's local directory can be located in any directory. When the local directory is not in its default location, it's configured in the project registry.
 
 **Why:** a project's own records need not live inside the project, as in a content project whose records belong elsewhere. The registry is per machine and outside every repository, so it can say where they are without the project naming that place.
 
@@ -24,3 +24,4 @@ Related:
 
 Authored by Scott Bellware on Mon Nov 16 2026 at 20:50:16 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

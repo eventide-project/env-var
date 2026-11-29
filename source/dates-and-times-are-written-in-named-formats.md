@@ -4,7 +4,7 @@
 
 **Every date and time Slasher writes takes one of the named formats below.** A format is named for its form, not for the place it is used. Each use names the format it takes, in the mapping below. Do not write a date or a time in a form the table does not name.
 
-**As the engineer stated it:** I would also like to define named datetime formats and then use those in specific circumstances. ie: There wouldn't be a "footer format" because that's a use case - an efferent, rather than an afferent defined format. I would need to name the different formats and specify their formatting.
+**As the operator stated it:** I would also like to define named datetime formats and then use those in specific circumstances. ie: There wouldn't be a "footer format" because that's a use case - an efferent, rather than an afferent defined format. I would need to name the different formats and specify their formatting.
 
 ## The formats
 
@@ -31,7 +31,7 @@
 
 **A format with no time has no suffix, and names the local day.**
 
-**As the engineer stated it:** Numeric offsets shall not be used with ISO times
+**As the operator stated it:** Numeric offsets shall not be used with ISO times
 
 ## The mapping
 
@@ -126,3 +126,4 @@ Related:
 ---
 
 Authored by Scott Bellware on Sun Nov 22 2026 at 12:52:10 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

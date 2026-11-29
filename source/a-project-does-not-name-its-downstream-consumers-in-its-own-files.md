@@ -20,11 +20,11 @@ That is ordinary, and removing such a name would cost the record its subject. Sl
 
 **A historical record that already names one.** A record states what was true when it was written and is not revised to suit a later convention. The one exception is disclosure, and it is the disclosure rule that governs it. The correction removes the name and keeps every claim true by stating it at a lower resolution.
 
-The engineer is the authority on what counts. This rule governs what is **written from now on**. It does not license going back through the records.
+The operator is the authority on what counts. This rule governs what is **written from now on**. It does not license going back through the records.
 
 ## Where the operational need goes instead
 
-A tool sometimes genuinely has to reach the Slasher projects — to survey them, or to drive a refresh over them. What it reads is **per-machine configuration outside the repository**, under `~/.config/`. So the constraint holds without depending on a `.gitignore` staying correct. And the list is what it actually is: one engineer's machine, not a fact about the project.
+A tool sometimes genuinely has to reach the Slasher projects — to survey them, or to drive a refresh over them. What it reads is **per-machine configuration outside the repository**, under `~/.config/`. So the constraint holds without depending on a `.gitignore` staying correct. And the list is what it actually is: one operator's machine, not a fact about the project.
 
 The tool itself is committed and names no consumer. It reads the configuration. That separation is what lets the tooling be shared while the list stays local.
 
@@ -53,7 +53,7 @@ A decision may have been about that project, and its name is there for that. Lea
 5. Leave a historical record that already names a consumer as written. It is not revised to suit a later convention.
 6. The one exception is disclosure, governed by the disclosure rule, not this one. A consumer's name already in a record is that rule's concern.
 7. That correction removes the name and keeps every claim true by stating it at a lower resolution.
-8. The engineer is the authority on what counts as a consumer.
+8. The operator is the authority on what counts as a consumer.
 9. This rule governs what is written from now on. It does not license going back through the records.
 
 ## Where the operational need goes instead
@@ -99,3 +99,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
 Changed by Scott Bellware on Sun Nov 15 2026 at 23:44:42 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

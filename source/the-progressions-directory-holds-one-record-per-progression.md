@@ -8,9 +8,9 @@
 
 **Any kind opens with a question or an intent, whichever the work has.** An experiment may be built to an intent, and a feature to a question.
 
-**As the engineer stated it:** change features and experiments so that both can have either an intent or a question. And: an intent can also bring a forecast and verdict.
+**As the operator stated it:** change features and experiments so that both can have either an intent or a question. And: an intent can also bring a forecast and verdict.
 
-**No forecast question is asked, and whether the work reaches a verdict is asked at its end. The lifecycle reads both.** The work states a forecast only where the engineer gives one without being asked. Only work with a forecast is asked the verdict question, when its work is complete. Neither follows from the kind, or from whether the work opens with a question or an intent.
+**No forecast question is asked, and whether the work reaches a verdict is asked at its end. The lifecycle reads both.** The work states a forecast only where the operator gives one without being asked. Only work with a forecast is asked the verdict question, when its work is complete. Neither follows from the kind, or from whether the work opens with a question or an intent.
 
 ## The record
 
@@ -21,16 +21,20 @@ Open with the **Question** or the **Intent**, then the setup:
 - the **progression branch**
 - its **base**
 - the **working location** chosen when the progression is started. An `Open` record names no progression branch, base, or working location, since `new` creates no branch.
-- **the forecast**, where the engineer gives one without being asked
+- **the forecast**, where the operator gives one without being asked
 - **whether it reaches a verdict**, asked at the end of work with a forecast
 - a **`**Tags:**`** line carrying `[experiment]`, `[feature]`, `[content]`, `[progression]`, or `[implementation]`
 
 **Work with a forecast states it** — what is expected to happen — **before** the work. As the work proceeds it records what actually happened against that forecast, then the findings and any post-hoc misses. The outcomes the forecast did not account for are usually the most informative.
 
-**Work without a forecast states none of that.** There is no comparison against a forecast, and no findings or misses. It concludes Completed, unless the engineer concludes it with a verdict word, which any progression can take.
+**Work without a forecast states none of that.** There is no comparison against a forecast, and no findings or misses. It concludes Completed, unless the operator concludes it with a verdict word, which any progression can take.
 
 **Every record carries the confirmations the lifecycle required**, so the work's authority is auditable: the working-location selection and the attended-or-unattended selection, each at the progression's start, the verdict selection at the end where the work has a forecast, adding a worktree to work already under way, and branch deletion with worktree removal. **Work that reaches a verdict also records** the affirmation declaration, concluding a superseded one, and merging untested code.
 
+
+**Where the progression carries an item's work, it holds how the work went**: the plan, the working location, participation, confirmations, checks, tests, and the means of building and checking. A design decision, one that would still matter after the branch is deleted, goes on the item, under the the-items-directory-holds-one-file-per-item rule, even when it is made during the progression. *What happened* names it in a line and points to the item, and says what was redone where it changes work already on the branch. Each fact is written in one place.
+
+**As the operator stated it:** Make sure that information is not lost between items and progressions. Determine where new information goes.
 ## The state
 
 **The state sits on a canonical `**State:**` line**, carrying one word and nothing else — `- **State:** Suspended`. It is written with the record, and changes as the record reaches another word. That line is the only authoritative statement of the state: the same words run through a record's prose freely, and nothing else in the file can be read as the state.
@@ -53,23 +57,23 @@ Open with the **Question** or the **Intent**, then the setup:
 **The concluding words:**
 
 - **Completed** — integrated into the upstream branch. The ordinary conclusion.
-- **Affirmed** — the question held, or the intent was met, as forecast where there is a forecast. The engineer declares it.
+- **Affirmed** — the question held, or the intent was met, as forecast where there is a forecast. The operator declares it.
 - **Refuted** — the question was disproven, or the intent was not met.
 - **Inconclusive** — it ran and gave no clear verdict either way.
 
-**Any progression can take any concluding word, whether or not it has a forecast.** The engineer concludes it Affirmed, Refuted, or Inconclusive with `affirm`, `refute`, or `inconclusive`. **`complete` concludes a progression without a forecast as Completed.** Where it has a forecast, the agent asks which concluding word it takes: Completed, Affirmed, Refuted, or Inconclusive.
+**Any progression can take any concluding word, whether or not it has a forecast.** The operator concludes it Affirmed, Refuted, or Inconclusive with `affirm`, `refute`, or `inconclusive`. **`complete` concludes a progression without a forecast as Completed.** Where it has a forecast, the agent asks which concluding word it takes: Completed, Affirmed, Refuted, or Inconclusive.
 
-**Where the progression is created for an item, the item takes `Progression`**, and the two records name each other. When the progression is Completed or Affirmed, the item takes its kind's concluding state. When it reaches another concluding state, or is set aside, the agent asks the engineer what state the item takes. An item started directly, without a kind named, takes an implementation. See the the-items-directory-holds-one-file-per-item rule.
+**Where the progression is created for an item, the item takes `Progression`**, and the two records name each other. When the progression is Completed or Affirmed, the item takes its kind's concluding state. When it reaches another concluding state, or is set aside, the agent asks the operator what state the item takes. An item started directly, without a kind named, takes an implementation. See the the-items-directory-holds-one-file-per-item rule.
 
 **An item already on `master` takes each of these state changes on `master` too**, not only on the progression's branch. Change the item's state line and write its log entry on `master`, with the same content as on the branch, so the two match when the branch merges. Contributors read `master`, so the items there show the state each item is in now.
 
-**As the engineer stated it:** The records already on master should be up to date, because contributors all have access to master, and will need to understand the correct and current state of items.
+**As the operator stated it:** The records already on master should be up to date, because contributors all have access to master, and will need to understand the correct and current state of items.
 
 **Any state but Open and Active can be taken back**, by `resume`, which returns the progression to Active. What resuming a Completed progression does to its merged branch is settled when it first occurs.
 
-**Where the engineer asks for a progression to be concluded and names no state, the state is put to the engineer through the selection interface.** Each concluding state the progression can take is an option. The agent does not choose the state, and does not conclude the progression before the engineer selects one. *Conclude the feature* names no state. *The feature is completed* names one.
+**Where the operator asks for a progression to be concluded and names no state, the state is put to the operator through the selection interface.** Each concluding state the progression can take is an option. The agent does not choose the state, and does not conclude the progression before the operator selects one. *Conclude the feature* names no state. *The feature is completed* names one.
 
-**As the engineer stated it:** When an item or an implementation is concluded without the engineer having given the concluding state, present the engineer with the state options using AskUserQuestion.
+**As the operator stated it:** When an item or an implementation is concluded without the operator having given the concluding state, present the operator with the state options using AskUserQuestion.
 
 ## Runs
 
@@ -77,7 +81,7 @@ Open with the **Question** or the **Intent**, then the setup:
 
 ## It is the lifecycle record, not the design record
 
-**The same work's design belongs in a loop record** under `slasher/local/logs/loops/` — each cycle's hinge, the options put to the engineer, and the decision. The two divide by concern and each names the other.
+**The same work's design belongs in a loop record** under `slasher/local/logs/loops/` — each cycle's hinge, the options put to the operator, and the decision. The two divide by concern and each names the other.
 
 **They are separate files because of the package graph, and that is a refused dependency.** `slasher/local/logs/loops/` is contributed by `design-by-efferent`, which includes `foundation` rather than the reverse. A foundation rule requiring fields in that directory would invert the graph, and would make the progression lifecycle unavailable to a project that installs `foundation` alone. Naming the loop record in prose is a **citation** and costs nothing.
 
@@ -87,11 +91,11 @@ The same frontmatter-free markdown as rules — a `# Experiment — <name>`, `# 
 
 **The reply that creates a progression gives its ordinal**, its row in `/current`, as `pB`. A progression created for an item gives its own ordinal, since the item becomes Progression and `/current` no longer lists it.
 
-**As the engineer stated it:** Print the ordinal of a new item when it's created, either the i-ordinal or the p-ordinal
+**As the operator stated it:** Print the ordinal of a new item when it's created, either the i-ordinal or the p-ordinal
 
 **Why:** an experiment and a feature share one lifecycle. What differs between two progressions is whether the work is judged against a forecast, and that is a decision about this piece of work rather than about its kind. A forecast recorded at creation keeps a verdict possible, and the verdict is decided at the end, when the work has shown what it shows. The kind keeps naming what the work is.
 
-**How to apply:** record every progression here, tagged `[experiment]`, `[feature]`, `[content]`, `[progression]`, or `[implementation]`. Open with the question or the intent, then the branch topology and the working location. Write the forecast before the work where the engineer gives one, and record what happened against it. Record the verdict selection at the end, where the work has a forecast.
+**How to apply:** record every progression here, tagged `[experiment]`, `[feature]`, `[content]`, `[progression]`, or `[implementation]`. Open with the question or the intent, then the branch topology and the working location. Write the forecast before the work where the operator gives one, and record what happened against it. Record the verdict selection at the end, where the work has a forecast.
 
 Write the state line as `Open` when `new` writes the record, or as `Active` when `start` writes it, make it `Active` when the work starts, and update it as the state changes. Record each confirmation the lifecycle requires.
 
@@ -104,23 +108,24 @@ Write the state line as `Open` when `new` writes the record, or as `Active` when
 5. An experiment is tagged `[experiment]`, a feature `[feature]`, and a piece of writing, called content, `[content]`. A progression created directly, with no kind, is tagged `[progression]`, or `[implementation]` where `/implementation` created it. These are ordinary square-bracket tags (see the a-record-may-be-categorized-with-square-bracket-tags rule).
 6. The tags name what the work is. No rule reads them to decide how the work runs, except `[content]`. Content leaves out the steps that serve only code, as the content-is-a-progression-without-the-steps-that-serve-only-code rule says.
 7. Any kind opens with a question or an intent, whichever the work has.
-8. No forecast question is asked. The work states a forecast only where the engineer gives one without being asked.
+8. No forecast question is asked. The work states a forecast only where the operator gives one without being asked.
 9. Whether the work reaches a verdict is asked at the end, of work with a forecast only, and recorded as a confirmation. The lifecycle reads both. Neither follows from the kind, or from whether the work opens with a question or an intent.
 
 ## The record
 
 1. Open with the **Question** or the **Intent**.
-2. Then give the setup: a `**State:**` line, the upstream branch it merges into, the progression branch, its base, the working location chosen when the progression is started, and the forecast where the engineer gives one. Add whether it reaches a verdict at the end.
+2. Then give the setup: a `**State:**` line, the upstream branch it merges into, the progression branch, its base, the working location chosen when the progression is started, and the forecast where the operator gives one. Add whether it reaches a verdict at the end.
 3. The upstream branch is `master` or another topic branch.
 4. The setup also includes a `**Tags:**` line carrying `[experiment]`, `[feature]`, `[content]`, `[progression]`, or `[implementation]`.
 5. Work with a forecast states it, what is expected to happen, before the work.
 6. As the work proceeds, it records what actually happened against the forecast.
 7. It then records the findings and any post-hoc misses, including outcomes the forecast did not account for.
-8. Work without a forecast records no comparison against one, and no findings or misses. It concludes Completed, unless the engineer concludes it with a verdict word.
+8. Work without a forecast records no comparison against one, and no findings or misses. It concludes Completed, unless the operator concludes it with a verdict word.
 9. Every record carries the confirmations the lifecycle required, so the work's authority is auditable.
 10. Every record carries these: the working-location selection and the attended-or-unattended selection, each at the progression's start, and the verdict selection at the end where the work has a forecast.
 11. Every record also carries these: adding a worktree to work already under way, and branch deletion with worktree removal.
 12. Work that reaches a verdict also records the affirmation declaration, concluding a superseded progression, and merging untested code.
+13. Where the progression carries an item's work, it holds how the work went: the plan, the location, participation, confirmations, checks, tests, and the means of building and checking. A design decision goes on the item, even when made during the progression. *What happened* names it in a line, points to the item, and says what was redone where it changes work already on the branch. Each fact is written in one place.
 
 ## The state
 
@@ -144,14 +149,14 @@ Write the state line as `Open` when `new` writes the record, or as `Active` when
     - **Abandoned**: dropped before concluding, by decision. It is not merged, and the record is kept.
 11. The concluding words are these, and any progression takes any of them, whether or not it has a forecast.
     - **Completed**: integrated into the upstream branch. It is the ordinary conclusion.
-    - **Affirmed**: the question held, or the intent was met, as forecast where there is one. The engineer declares it.
+    - **Affirmed**: the question held, or the intent was met, as forecast where there is one. The operator declares it.
     - **Refuted**: the question was disproven, or the intent was not met.
     - **Inconclusive**: it ran and gave no clear verdict either way.
-12. The engineer concludes a progression Affirmed, Refuted, or Inconclusive with `affirm`, `refute`, or `inconclusive`. `complete` concludes work without a forecast as Completed. Where the work has a forecast, ask which concluding word it takes.
-13. Where the progression is created for an item, make the item Progression, and name each record in the other. An item started directly, without a kind named, takes an implementation, as the the-items-directory-holds-one-file-per-item rule says. When the progression is Completed or Affirmed, conclude the item in its kind's concluding state. Otherwise, at its conclusion or when it is set aside, ask the engineer what state the item takes.
+12. The operator concludes a progression Affirmed, Refuted, or Inconclusive with `affirm`, `refute`, or `inconclusive`. `complete` concludes work without a forecast as Completed. Where the work has a forecast, ask which concluding word it takes.
+13. Where the progression is created for an item, make the item Progression, and name each record in the other. An item started directly, without a kind named, takes an implementation, as the the-items-directory-holds-one-file-per-item rule says. When the progression is Completed or Affirmed, conclude the item in its kind's concluding state. Otherwise, at its conclusion or when it is set aside, ask the operator what state the item takes.
     - Where the item is already on `master`, make each of these state changes on `master` too, not only on the progression's branch. Commit the same item content and the same log entry on both, so the merge matches.
 14. `resume` takes back any state but Open and Active, to Active. What resuming a Completed progression does to its merged branch is settled when it first occurs.
-15. Where the engineer asks for a progression to be concluded and names no state, put the concluding states it can take to the engineer through the selection interface. Do not choose the state, and do not conclude the progression before the engineer selects one. *Conclude the feature* names no state. *The feature is completed* names one.
+15. Where the operator asks for a progression to be concluded and names no state, put the concluding states it can take to the operator through the selection interface. Do not choose the state, and do not conclude the progression before the operator selects one. *Conclude the feature* names no state. *The feature is completed* names one.
 
 ## Runs
 
@@ -166,7 +171,7 @@ Write the state line as `Open` when `new` writes the record, or as `Active` when
 ## It is the lifecycle record, not the design record
 
 1. The same work's design belongs in a loop record under `slasher/local/logs/loops/`.
-2. A loop record holds each cycle's hinge, the options put to the engineer, and the decision.
+2. A loop record holds each cycle's hinge, the options put to the operator, and the decision.
 3. The progression record and the loop record divide by concern. Each names the other.
 4. Keep them as separate files. `slasher/local/logs/loops/` belongs to `design-by-efferent`, which includes `foundation`, not the reverse.
 5. A foundation rule must not require fields in that directory. That dependency is refused.
@@ -213,8 +218,11 @@ Write the state line as `Open` when `new` writes the record, or as `Active` when
 - 2026-11-21, revised: an item started directly takes an implementation; checked: 86 directives, 86 kept, 0 less precise, 0 lost
 - 2026-11-22, revised: `new` writes the record `Open` and creates no branch, and the selections are made at the start; checked: 33 directives, 33 kept, 0 less precise, 0 lost
 - 2026-11-28, revised: the reply that creates a progression gives its ordinal; checked: 78 directives, 77 kept, 1 less precise, 0 lost. Left less precise, untouched by this revision: the selection interface's tool name, and the item case of concluding with no state named
+- 2026-11-29, revised: the progression holds how the work went, and points to the item for a design decision; checked: 95 directives, 93 kept, 2 less precise, 0 lost, 1 repair: the means of building and checking; re-checked: 95 directives, 91 kept, 4 less precise, 0 lost, 1 repair: what was redone, where it changes work on the branch; re-checked: 95 directives, 94 kept, 1 less precise, 0 lost. Left less precise: the engineer's words asking for an item's ordinal at creation, which the items rule carries
 
 ## History
+
+Until Sun Nov 29 2026 no rule said whether a decision made during a progression went on the progression or its item.
 
 Until Sat Nov 28 2026 the reply that created a progression gave its path and no ordinal.
 
@@ -317,3 +325,5 @@ Changed by Scott Bellware on Fri Nov 20 2026 at 12:37:58 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 18:14:21 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 14:36:10 PT
 Changed by Scott Bellware on Sat Nov 28 2026 at 11:30:40 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 09:36:20 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

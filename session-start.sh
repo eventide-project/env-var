@@ -52,7 +52,7 @@ count=$(printf '%s\n' "$packages" | wc -l | tr -d ' ')
 list=$(printf '%s\n' "$packages" | tr '\n' ',' | sed 's|,$||; s|,|, |g')
 
 # Installing foundation alone is the ordinary first install, so the single-package
-# notice is what a engineer sees before any other package is added.
+# notice is what a operator sees before any other package is added.
 noun=packages
 if [ "$count" = "1" ]; then
   noun=package
@@ -84,9 +84,9 @@ own=$("$system/foundation/local-directory.sh" 2>/dev/null) || own=
 # 2026-11-04, and the notice ends with what it reports: the install. It named the open
 # experiments and features until 2026-11-14, and the status line's second line shows them now.
 
-# The read instruction, carried to the agent rather than to the engineer. It goes in
+# The read instruction, carried to the agent rather than to the operator. It goes in
 # additionalContext, not in the notice: the notice is rendered for a person, and an
-# instruction addressed to the agent is not something the engineer needs to read every
+# instruction addressed to the agent is not something the operator needs to read every
 # session. The two channels have different audiences, so they carry different text.
 #
 # It states the read is unconditional because the failure it answers was conditional —
@@ -115,9 +115,9 @@ own_rules=${own:-slasher/local}
 # startup-display.sh, as the session starts and on its first prompt — see the
 # the-startup-display-prints-as-the-session-starts rule. The
 # agent printed it until 2026-10-10, on an instruction here naming the the-startup-display-prints-as-the-session-starts rule as the
-# first file to open, and under a later model the display stopped reaching the engineer: it was
+# first file to open, and under a later model the display stopped reaching the operator: it was
 # skipped, or written into the agent's thinking where it is not shown. Nothing reported either.
-instruction=$(printf 'Slasher is installed at %s/. Before your first substantive action in this session, run %s/foundation/load-rules.sh from the project root, in one command, and read its whole output; where the output is saved to a file because it is long, read that file to its end. It prints, each under a line naming it, every package'\''s rules-pre-loaded.md and vocabulary.md, foundation first, since it defines the system; the vocabularies'\'' terms are binding and cannot be applied unread. It then prints the local rules this project adds, in %s/rules/, which are binding in the same way, this project'\''s own vocabulary, %s/vocabulary.md, whose terms and substitutions decide over every package'\''s, and the journal. Follow the rules. Read no rule file one by one; the loader'\''s output is the read. Each package'\''s ON DEMAND section lists rules it does not print, each with its trigger and the command that loads it. When the act a trigger names comes up, run that command and follow the rule it prints before acting. Read only those two beside the packages, unless an installed package'\''s own rule directs another read: the working directories next to them — logs, items, progressions, migration — are worked with as their own conventions describe and are not read as binding rules at session start. The read is unconditional: the apparent size of the first request is not a reason to defer it, because the size of the opening request predicts nothing about where the session goes. Do not print the startup display the the-startup-display-prints-as-the-session-starts rule describes. The harness prints it. Once the rules are read, wait for the engineer to make a request. The engineer may open with /load, or with the command load rules, which ask for exactly that and nothing more. Do not restate the session-start notice or print a package count; the the-harness-announces-slashers-installation-and-the-agent-never-prints-the-notice rule reserves that to the harness.' \
+instruction=$(printf 'Slasher is installed at %s/. Before your first substantive action in this session, run %s/foundation/load-rules.sh from the project root, in one command, and read its whole output; where the output is saved to a file because it is long, read that file to its end. It prints, each under a line naming it, every package'\''s rules-pre-loaded.md and vocabulary.md, foundation first, since it defines the system; the vocabularies'\'' terms are binding and cannot be applied unread. It then prints the local rules this project adds, in %s/rules/, which are binding in the same way, this project'\''s own vocabulary, %s/vocabulary.md, whose terms and substitutions decide over every package'\''s, and the journal. Follow the rules. Read no rule file one by one; the loader'\''s output is the read. Each package'\''s ON DEMAND section lists rules it does not print, each with its trigger and the command that loads it. When the act a trigger names comes up, run that command and follow the rule it prints before acting. Read only those two beside the packages, unless an installed package'\''s own rule directs another read: the working directories next to them — logs, items, progressions, migration — are worked with as their own conventions describe and are not read as binding rules at session start. The read is unconditional: the apparent size of the first request is not a reason to defer it, because the size of the opening request predicts nothing about where the session goes. Do not print the startup display the the-startup-display-prints-as-the-session-starts rule describes. The harness prints it. Once the rules are read, wait for the operator to make a request. The operator may open with /load, or with the command load rules, which ask for exactly that and nothing more. Do not restate the session-start notice or print a package count; the the-harness-announces-slashers-installation-and-the-agent-never-prints-the-notice rule reserves that to the harness.' \
   "$system" "$system" "$own_rules" "$own_rules")
 
 # The package set, where the project has declared one. It goes to the agent and not into the
@@ -161,7 +161,7 @@ if [ -n "$declaration" ]; then
   )
 
   # Both of the first two are required. A record naming a set but resolving to nothing would
-  # deactivate everything, which no engineer means by declaring one, so it is treated as no
+  # deactivate everything, which no operator means by declaring one, so it is treated as no
   # declaration at all rather than obeyed.
   if [ -n "$declared" ] && [ -n "$active" ]; then
     # The word for what is not active, when nothing is. Declaring a set that happens to cover
@@ -171,7 +171,7 @@ if [ -n "$declaration" ]; then
       inactive="none"
     fi
 
-    set_instruction=$(printf ' This project has declared a package set: %s. The active packages are %s, and the deactivated ones are %s. The loader does not print a deactivated package'\''s rules; its DEACTIVATED section names the command that loads it. If the engineer reactivates a deactivated package during the session, run that command and follow its rules from then on. Follow only the active packages'\'' rules.' \
+    set_instruction=$(printf ' This project has declared a package set: %s. The active packages are %s, and the deactivated ones are %s. The loader does not print a deactivated package'\''s rules; its DEACTIVATED section names the command that loads it. If the operator reactivates a deactivated package during the session, run that command and follow its rules from then on. Follow only the active packages'\'' rules.' \
       "$declared" "$active" "$inactive")
 
     # The set is printed unless it is `default` with nothing deactivated, where the initialization
@@ -203,7 +203,7 @@ if [ "$source" = "compact" ]; then
   instruction="The context has just been compacted. The rules read at the start of this session now survive only as the compaction's summary, which does not hold them. Before your next act, whatever the next request is, run the loader again and read its whole output, as follows. ${instruction}"
 fi
 
-# After a compaction the session is under way, so the engineer sees one line in place of the
+# After a compaction the session is under way, so the operator sees one line in place of the
 # startup display and the notice.
 if [ "$source" = "compact" ]; then
   notice="Context compacted. Slasher is reloading its rules."

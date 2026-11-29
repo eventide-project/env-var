@@ -1,11 +1,11 @@
 # The work-sessions directory holds one record per work session
 
-`slasher/local/logs/work-sessions/` holds **work session records**: the communicable, chronological narrative of a discrete work session between an engineer and Claude. A work session is a unit of the engineer's work. It may run a few hours, a whole day, or span more than a day. Its boundaries are the discrete piece of work, not a fixed clock.
+`slasher/local/logs/work-sessions/` holds **work session records**: the communicable, chronological narrative of a discrete work session between an operator and Claude. A work session is a unit of the operator's work. It may run a few hours, a whole day, or span more than a day. Its boundaries are the discrete piece of work, not a fixed clock.
 
 - **What a work session record is.** The **guided tour** of the work session — what was asked and what was concluded at each step, in order, with the settled vocabulary defined as it arises. It is written to be *read by a person*, so its job is orientation and reasoning, not truth-of-record.
 - **It is not the source of truth.** The durable records are: the binding rules (`slasher/system/`, `slasher/local/rules/`), the project's items (`slasher/local/items/`), the log (`slasher/local/logs/log/`), and the progression records (`slasher/local/progressions/`). The work session record **points to** them throughout. They are authoritative, and the work session record is the narrative that ties them together and preserves the reasoning behind each fork.
-- **When it is written.** At the end of a work session that produced substantial dialogue, decisions, or discovery worth a durable narrative — on the engineer's request, or when the agent recognizes the work session has accumulated such work and proposes recording it. A trivial work session needs no record. The work session record is not a per-session obligation. **The agent also proposes recording at a conclusion it carries out:** when it concludes a feature, an experiment, or a phase, or takes an item to Completed, Realized, Abandoned, or Superseded. Each is a discrete act the agent takes, so the proposal cannot be missed there.
-- **How the recording is asked.** When the agent raises the question of recording a work session, it puts the decision through the **AskUserQuestion** selection UI, not a free-text prose question. It offers three options, each naming it a **work session record**: **write a new work session record** for the work, **amend the previous work session record**, or **don't write a work session record**. The amend option names the previous record in a few words, as in *Amend the previous work session record, "Checkout payments"*, so the engineer knows which record it is. The engineer's selection decides it. **The prompt says "work session"** — the directory is `work-sessions/`, a work session here is a unit of the engineer's work, and the shortened form invites the reader to supply some other sense of "session". (A direct instruction from the engineer to write or amend a record needs no such prompt — the question isn't being asked.)
+- **When it is written.** At the end of a work session that produced substantial dialogue, decisions, or discovery worth a durable narrative — on the operator's request, or when the agent recognizes the work session has accumulated such work and proposes recording it. A trivial work session needs no record. The work session record is not a per-session obligation. **The agent also proposes recording at a conclusion it carries out:** when it concludes a feature, an experiment, or a phase, or takes an item to Completed, Realized, Abandoned, or Superseded. Each is a discrete act the agent takes, so the proposal cannot be missed there.
+- **How the recording is asked.** When the agent raises the question of recording a work session, it puts the decision through the **AskUserQuestion** selection UI, not a free-text prose question. It offers three options, each naming it a **work session record**: **write a new work session record** for the work, **amend the previous work session record**, or **don't write a work session record**. The amend option names the previous record in a few words, as in *Amend the previous work session record, "Checkout payments"*, so the operator knows which record it is. The operator's selection decides it. **The prompt says "work session"** — the directory is `work-sessions/`, a work session here is a unit of the operator's work, and the shortened form invites the reader to supply some other sense of "session". (A direct instruction from the operator to write or amend a record needs no such prompt — the question isn't being asked.)
 - **Naming.** A work session record is a dated working-state artifact, so it takes the ISO-8601-UTC filename prefix (see the file-names rule): `YYYY-MM-DDTHH-MM-SSZ-<name>.md`.
 
 ## The shape of a work session record
@@ -29,13 +29,13 @@ A narrative work session record preserves that arc as a communicable whole. It p
 
 **How to apply:** at a substantial work session's end, write a work session record here. It narrates the work session chronologically per the shape above. It defines the settled vocabulary, and points to the durable records it produced. It ends with a provenance footer in the record-a-rules-authorship-in-a-provenance-footer format.
 
-When *you* raise the question of recording, rather than being told to, put it through the AskUserQuestion selection UI. It carries the three options, each naming a **work session record**: a new one, amending the previous one, named in a few words, or none. Let the engineer's selection decide.
+When *you* raise the question of recording, rather than being told to, put it through the AskUserQuestion selection UI. It carries the three options, each naming a **work session record**: a new one, amending the previous one, named in a few words, or none. Let the operator's selection decide.
 
 ## Compressed
 
 1. `slasher/local/logs/work-sessions/` holds work session records.
-2. A work session record is the chronological narrative of one discrete work session between an engineer and Claude.
-3. A work session is a unit of the engineer's work. It may last hours, a day, or longer.
+2. A work session record is the chronological narrative of one discrete work session between an operator and Claude.
+3. A work session is a unit of the operator's work. It may last hours, a day, or longer.
 4. The discrete piece of work sets a work session's boundaries, not a fixed clock.
 5. A work session record is the guided tour of the work session. It gives what was asked and concluded at each step, in order.
 6. It defines settled vocabulary as that vocabulary arises.
@@ -45,13 +45,13 @@ When *you* raise the question of recording, rather than being told to, put it th
 10. The record points to the durable records throughout. It does not restate them.
 11. The record keeps the reasoning behind each fork in the work. It ties the durable records together as a narrative and keeps the arc.
 12. Write a record at the end of a work session that produced substantial dialogue, decisions, or discovery worth keeping as a narrative.
-13. Write it when the engineer asks. Or propose it when the agent sees the work session has built up such work.
+13. Write it when the operator asks. Or propose it when the agent sees the work session has built up such work.
 14. A trivial work session needs no record. A record is not required for every session.
 15. Also propose it when the agent concludes a feature, an experiment, or a phase, or takes an item to Completed, Realized, Abandoned, or Superseded.
 16. When the agent raises the question of recording, it asks through the AskUserQuestion selection UI, not as a prose question. The prompt offers three options, each naming a **work session record**: **write a new work session record**, **amend the previous work session record**, or **don't write a work session record**. The amend option names the previous record in a few words.
-17. The engineer's selection decides.
+17. The operator's selection decides.
 18. The prompt says "work session", never the shortened "session".
-19. A direct instruction from the engineer to write or amend a record needs no prompt.
+19. A direct instruction from the operator to write or amend a record needs no prompt.
 20. Name a record with the ISO-8601-UTC filename prefix, per the file-names rule: `YYYY-MM-DDTHH-MM-SSZ-<name>.md`.
 
 ## The shape of a work session record
@@ -126,7 +126,7 @@ Related:
 
 - the the-progressions-directory-holds-one-record-per-progression rule and the the-items-directory-holds-one-file-per-item rule — the sibling artifact conventions
 - the record-a-rules-authorship-in-a-provenance-footer rule — the footer's format
-- the present-every-prompt-to-the-engineer-through-the-selection-ui rule — why every prompt goes through the selection UI
+- the present-every-prompt-to-the-operator-through-the-selection-ui rule — why every prompt goes through the selection UI
 - the the-log-holds-one-file-per-entry-with-a-one-line-title rule
 - the notes rule
 - the the-logs-directory-holds-the-contemporaneous-historical-records rule — the contemporaneous, historical records this sits among
@@ -197,3 +197,4 @@ Changed by Scott Bellware on Sat Nov 14 2026 at 16:03:08 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 17:31:35 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:11 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 13:01:15 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

@@ -8,7 +8,7 @@
 
 **The plugin directory is assembled from foundation's `plugin/` directory and the active packages' skills.** `plugin/` holds the plugin's manifest and its hooks: the session-start hooks, which the the-harness-announces-slashers-installation-and-the-agent-never-prints-the-notice rule governs, and the hook that reports a branch switch, which the `git` package's announce-a-branch-switch-in-a-bordered-block rule governs. `assemble-plugin.sh` copies it, then each active package's `skills/`, into `.claude/skills/slasher/`, and leaves out a deactivated package's. `install.sh` and `update-packages.sh` run it in a Slasher project, and `compile.sh` runs it in the Slasher authoring source. A package activated or deactivated takes its skills with it at the next assembly.
 
-**The plugin directory is committed with the project**, as `.claude/settings.json` is, so every engineer who clones the project has the skills and the hooks. It is assembled rather than edited: a change to a skill is made in its package, and reaches the plugin at the next install or refresh.
+**The plugin directory is committed with the project**, as `.claude/settings.json` is, so every operator who clones the project has the skills and the hooks. It is assembled rather than edited: a change to a skill is made in its package, and reaches the plugin at the next install or refresh.
 
 **A skill's body stays thin.** It reads the words typed, loads the rule that governs the act with `load-rules.sh`, and follows it, per the a-command-takes-its-subcommand-first-asks-when-it-has-none-and-its-domain-takes-help rule. Where a script already prints the instruction the act follows, the skill runs that script and follows what it prints, so the instruction has one text. `/load` runs `session-start.sh instruction`.
 
@@ -102,3 +102,4 @@ Changed by Scott Bellware on Sat Nov 7 2026 at 02:40:29 PT
 Changed by Scott Bellware on Sat Nov 7 2026 at 02:46:44 PT
 Changed by Scott Bellware on Sun Nov 15 2026 at 23:44:42 PT
 Changed by Scott Bellware on Tue Nov 17 2026 at 11:43:35 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

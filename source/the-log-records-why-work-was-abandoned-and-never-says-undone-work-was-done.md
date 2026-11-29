@@ -4,13 +4,13 @@
 
 **A log entry never conveys that something was done when it was not done.** That is the whole prohibition, and it holds whatever the entry is about.
 
-**As the engineer stated it:** if work is abandoned, the log can record any reasoning given for the abandonment, but the log should never make a record that conveys that something was done when in fact it was not done. The log on `master` shouldn't convey that work from an abandoned branch landed on `master`.
+**As the operator stated it:** if work is abandoned, the log can record any reasoning given for the abandonment, but the log should never make a record that conveys that something was done when in fact it was not done. The log on `master` shouldn't convey that work from an abandoned branch landed on `master`.
 
 ## What an abandonment entry carries
 
 **The reasoning, where reasoning was given.** Why the work stopped is what a later reader reconsidering it decides against, and it is the part nothing else on `master` holds once the branch is gone.
 
-**Where no reason was given, the entry says so and invents none.** An agent's reading of why the engineer stopped is not the engineer's reason.
+**Where no reason was given, the entry says so and invents none.** An agent's reading of why the operator stopped is not the operator's reason.
 
 **What it does not carry is the work that was not concluded.** Not the plan that was never executed, not the increments that were never run, not the design that was never built. Those were produced on a branch that is gone, and reproducing them in the log makes the project appear to hold as settled knowledge what it holds as nothing at all.
 
@@ -40,7 +40,7 @@ Write no reason that was not given. Do not reproduce the plan, the increments, o
 
 1. When work is abandoned, write the entry as the decision to stop and the reasoning given for it.
 2. Where no reason was given, the entry says so.
-3. Write no reason that was not given. An agent's reading of why the engineer stopped is not the engineer's reason.
+3. Write no reason that was not given. An agent's reading of why the operator stopped is not the operator's reason.
 4. Say plainly that nothing merged.
 5. Say plainly where the work was.
 6. Do not carry the work that was not concluded: not the unexecuted plan, the unrun increments, or the unbuilt design.
@@ -92,3 +92,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 17:36:24 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

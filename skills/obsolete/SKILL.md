@@ -5,7 +5,7 @@ argument-hint: "[<item> | <feature> | <experiment> | <content> | help]"
 disable-model-invocation: true
 ---
 
-The engineer typed `/obsolete $ARGUMENTS`. `/obsolete` acts on an item, as `/item obsolete` does, or on a feature, an experiment, or content, as `/feature obsolete`, `/experiment obsolete`, and `/content obsolete` do.
+The operator typed `/obsolete $ARGUMENTS`. `/obsolete` acts on an item, as `/item obsolete` does, or on a feature, an experiment, or content, as `/feature obsolete`, `/experiment obsolete`, and `/content obsolete` do.
 
 1. Where the first word is `help`, print the text of `help.md` in the `item` skill's directory, beside this skill's, and do nothing more.
 2. Where the words name an item, make it Obsolete, as `/item obsolete` does. From the project root, run `slasher/system/foundation/load-rules.sh the-items-directory-holds-one-file-per-item`.

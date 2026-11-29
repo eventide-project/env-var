@@ -2,7 +2,7 @@
 
 **A paragraph is written as a single line.** No newline is inserted to hold a column width. The reader's editor soft-wraps it to whatever width they have chosen, which is the width they can actually read at.
 
-**As the engineer stated it:** there are not supposed to be newline characters. The reader's editor should be allowed to soft-wrap per the user's preference.
+**As the operator stated it:** there are not supposed to be newline characters. The reader's editor should be allowed to soft-wrap per the user's preference.
 
 ## What still stands on its own line
 
@@ -71,3 +71,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 18:45:53 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 21:09:50 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

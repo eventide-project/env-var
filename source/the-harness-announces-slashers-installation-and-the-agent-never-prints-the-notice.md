@@ -33,19 +33,19 @@ slasher · master · uncommitted changes · untracked files · unpushed commits 
 
   **The repository's name leads the line, in bold.** It is the first orientation the line gives — which repository this is. Every segment after it annotates that: the branch, the uncommitted and unpushed work, and the system in force. Bold separates the subject from its annotations, so the line is read at a glance rather than parsed left to right. It is a terminal escape sequence, which the harness passes through. Only the repository name takes one, since a line where several segments are emphasized emphasizes nothing.
 
-  **The Slasher segment is one word and carries no package count.** The count told an engineer nothing they act on. It changed only when a package was installed or removed, and it competed for width with the segments that do change. What the line is for here is the standing fact that the system is in force.
+  **The Slasher segment is one word and carries no package count.** The count told an operator nothing they act on. It changed only when a package was installed or removed, and it competed for width with the segments that do change. What the line is for here is the standing fact that the system is in force.
 
   Presence is still read from disk: at least one directory carrying a `README.md`, the same test for a package the notice uses. So only the display drops the number. The on-demand detail is the status report's job (see the a-status-report-prints-a-fixed-whole-project-report rule).
 
-  **The Slasher segment trails after a double colon.** A hyphen would also join words. So it would read as punctuation inside the sentence of segments, not as the break between the engineer's own state and the system standing behind it. The double colon separates and does nothing else, which is the whole of what is wanted there.
+  **The Slasher segment trails after a double colon.** A hyphen would also join words. So it would read as punctuation inside the sentence of segments, not as the break between the operator's own state and the system standing behind it. The double colon separates and does nothing else, which is the whole of what is wanted there.
 
-  The middle dot between the engineer's own segments is unaffected. The two marks now differ from each other. That is what makes the trailing segment read as an annotation on the line rather than another segment in it.
+  The middle dot between the operator's own segments is unaffected. The two marks now differ from each other. That is what makes the trailing segment read as an annotation on the line rather than another segment in it.
 
   **The uncommitted changes segment** appears only when the working tree has something not committed. That is a modified tracked file, a staged change, or an untracked file that is not ignored. All three are uncommitted, and the untracked case is the point rather than noise. A file left untracked is usually one that should be added or ignored. Absence is the clean signal. It is words rather than a mark on the branch — `master*` is the conventional form and means nothing until a reader is taught it.
 
-  **The untracked files segment** names the one of those three states whose remedy differs. A modified tracked file is committed. An untracked file is added or ignored, and until it is, it is the file most easily lost. Before this segment existed the line reported `uncommitted changes` over a tree where nothing had been modified at all. That was true on the axis the segment names, and still misleading: it sent the engineer looking for an edit that was not there.
+  **The untracked files segment** names the one of those three states whose remedy differs. A modified tracked file is committed. An untracked file is added or ignored, and until it is, it is the file most easily lost. Before this segment existed the line reported `uncommitted changes` over a tree where nothing had been modified at all. That was true on the axis the segment names, and still misleading: it sent the operator looking for an edit that was not there.
 
-  **An untracked file raises the two segments, deliberately.** `uncommitted changes` names the **axis** — work that is not in the history — and an untracked file is on it. Narrowing that segment to tracked modifications would make the two of them a partition and cost the axis. An engineer scanning for whether anything at all is uncommitted would have to read two segments to answer one question. The overlap is the cost of keeping one segment that answers it alone.
+  **An untracked file raises the two segments, deliberately.** `uncommitted changes` names the **axis** — work that is not in the history — and an untracked file is on it. Narrowing that segment to tracked modifications would make the two of them a partition and cost the axis. An operator scanning for whether anything at all is uncommitted would have to read two segments to answer one question. The overlap is the cost of keeping one segment that answers it alone.
 
   **The unpushed commits segment** is the next state along the same axis. It is work that is committed but exists only in this working copy, and would be lost with it just the same. The two segments can be present at once, so each is named in words that read distinctly.
 
@@ -59,7 +59,7 @@ slasher · master · uncommitted changes · untracked files · unpushed commits 
 
 The notice and the display are wired by the hooks of the Slasher plugin, in `.claude/skills/slasher/`, which `install.sh` assembles in the Slasher project. The status line is wired by a committed `.claude/settings.json`, which `install.sh` places too, because a plugin cannot set the main status line.
 
-- **The hook also carries the read instruction to the agent, on a separate channel.** The `SessionStart` hook emits two things, addressed to two different readers. The **notice** goes in `systemMessage`, which the harness renders for the engineer. The **instruction to read the rules** goes in `hookSpecificOutput.additionalContext`, which reaches the agent's context and is never displayed. They are not the same text, because they are not for the same reader. The engineer does not need an instruction addressed to the agent restated every session.
+- **The hook also carries the read instruction to the agent, on a separate channel.** The `SessionStart` hook emits two things, addressed to two different readers. The **notice** goes in `systemMessage`, which the harness renders for the operator. The **instruction to read the rules** goes in `hookSpecificOutput.additionalContext`, which reaches the agent's context and is never displayed. They are not the same text, because they are not for the same reader. The operator does not need an instruction addressed to the agent restated every session.
 
   The instruction states that the read is **unconditional** — that the apparent size of the first request is not a reason to defer it. That is the failure it answers: a session opened with a one-line request, the read was judged not worth it. The session grew into rule edits, a work session record, and two package publishes governed by rules that were never read. Reading on demand kept producing locally plausible results, so nothing ever announced the gap.
 
@@ -67,25 +67,25 @@ The notice and the display are wired by the hooks of the Slasher plugin, in `.cl
 
 - **The notice has no close of its own.** It ends with what it reports: the install. The startup display's load line, printed after it in the same message, says when the rules load and that `/load` loads them now. It is left out where Claude Code was started with `/load`. See the the-startup-display-prints-as-the-session-starts rule.
 
-  **Something the engineer types is required, whatever it says.** Nothing the hook supplies can execute on its own, since an agent produces nothing until the engineer speaks. So the read cannot happen before some first message exists. What the line settles is only what that first message should be.
+  **Something the operator types is required, whatever it says.** Nothing the hook supplies can execute on its own, since an agent produces nothing until the operator speaks. So the read cannot happen before some first message exists. What the line settles is only what that first message should be.
 
-  **The notice is plain text, not markdown.** The harness does not render `systemMessage` as markdown, so asterisks reach the engineer literally. Markup meant to put the typed words where the eye lands would draw the eye to punctuation instead.
+  **The notice is plain text, not markdown.** The harness does not render `systemMessage` as markdown, so asterisks reach the operator literally. Markup meant to put the typed words where the eye lands would draw the eye to punctuation instead.
 
   Emphasis is not available on this channel. The status line's bold repository name is a terminal escape sequence, which is a different mechanism and unaffected. And the line does not need it: the command already ends the sentence that points at it. Nothing else in the notice takes markup either, for the same reason.
 
   **What that gives up is attributability.** The alternative is a **foil request**: a message with no content of its own, such as `begin`, whose only purpose is to give the agent an occasion to act on an instruction already in its context. It is contentless on purpose.
 
-  The agent never sees this notice, since `systemMessage` renders for the engineer alone. So `begin` would be the entire content reaching the agent, and the instruction to read would come from `hookSpecificOutput.additionalContext`. A read that followed could only have come from the hook. An agent that never received the instruction would get an opaque word and have to ask what it meant, which is a loud failure.
+  The agent never sees this notice, since `systemMessage` renders for the operator alone. So `begin` would be the entire content reaching the agent, and the instruction to read would come from `hookSpecificOutput.additionalContext`. A read that followed could only have come from the hook. An agent that never received the instruction would get an opaque word and have to ask what it meant, which is a loud failure.
 
-  A named command collapses that: the read now happens whether or not the hook's channel reached the agent, and no session distinguishes the two. The trade is deliberate: legibility to the engineer over observability of the mechanism. It means the hook's channel is no longer testable from ordinary use.
+  A named command collapses that: the read now happens whether or not the hook's channel reached the agent, and no session distinguishes the two. The trade is deliberate: legibility to the operator over observability of the mechanism. It means the hook's channel is no longer testable from ordinary use.
 
-**The hook still carries the whole instruction.** The engineer's command names the read. What the agent is to do with it reaches the agent only through `additionalContext`:
+**The hook still carries the whole instruction.** The operator's command names the read. What the agent is to do with it reaches the agent only through `additionalContext`:
 
   - read `foundation/` first
   - read each `vocabulary.md` a package has
   - read the project's own `local/rules/` and `local/vocabulary.md` as well
   - leave the other working directories out of the read
-  - wait for the engineer's request
+  - wait for the operator's request
   - print no package count
 
   **The instruction names the project's own `local/rules/`, unconditionally.** Naming only the installed packages would make it **narrower than the rule it exists to get followed**. a-projects-binding-rules-are-recorded-in-its-packages-and-its-local-rules-directory rule requires reading `slasher/system/` and `slasher/local/rules/`, and the `AGENTS.md` bootstrap `install.sh` generates names the two. So the two surfaces carrying the read would disagree, with the hook carrying less.
@@ -104,15 +104,15 @@ The notice and the display are wired by the hooks of the Slasher plugin, in `.cl
 
   **Neither copy was wrong to exist — the second one was.** A reader wanting the list reads the script, which is what actually reaches the agent. A reader wanting to know what the instruction is *for* reads this rule. Describing a list and reproducing it are different jobs, and only the first belongs here.
 
-**The instruction ends the read with the wait for the engineer's request.**
+**The instruction ends the read with the wait for the operator's request.**
 
 **After a compaction, the instruction opens with one more sentence.** The hook runs again when the context is compacted, and it reads the event's source from its input. Where the source is `compact`, the instruction first says that the rules read at the start now survive only as the compaction's summary, which does not hold them, and that the loader is to be run again before the next act. Without that sentence, the instruction given at the start reads as already done: the summary says the read happened, and most sessions went on from the summary. A start, a resume, and a clear get the instruction unchanged.
 
-**After a compaction, the engineer sees one line in place of the startup display and the notice:** `Context compacted. Slasher is reloading its rules.` The session is already under way, so the title, the copyright and license, the install line and the load line tell the engineer nothing new. The load line would also be wrong, since the agent reads the rules again without `/load`. The line says what the session does next, as the read instruction does, and reports no read, so it is no exception to *installed, never loaded*.
+**After a compaction, the operator sees one line in place of the startup display and the notice:** `Context compacted. Slasher is reloading its rules.` The session is already under way, so the title, the copyright and license, the install line and the load line tell the operator nothing new. The load line would also be wrong, since the agent reads the rules again without `/load`. The line says what the session does next, as the read instruction does, and reports no read, so it is no exception to *installed, never loaded*.
 
 **The instruction carries the core rules after it, so they hold from the session's start, before the read.** `foundation/core-rules` names them, and the hook adds each as the loader prints it, under a line saying they hold before the read, which still runs in full. A hook can give the agent at most 10,000 characters, and Claude Code saves anything longer to a file the agent is not asked to read. So the core holds only the rules that shape the first answer, and the whole of what the hook gives the agent stays within 10,000 characters. The core rules hold quotation marks and backslashes, which the hook escapes, unlike the notice, which carries none.
 
-**It tells the agent not to print the startup display, because the harness prints it.** Under a later model the display stopped reaching the engineer, skipped or written into the agent's thinking, and nothing reported it. The plugin's hooks now print it, as the session starts and on its first prompt (see the the-startup-display-prints-as-the-session-starts rule). The **art is not carried on this channel either**. The display hook reads it from that rule.
+**It tells the agent not to print the startup display, because the harness prints it.** Under a later model the display stopped reaching the operator, skipped or written into the agent's thinking, and nothing reported it. The plugin's hooks now print it, as the session starts and on its first prompt (see the the-startup-display-prints-as-the-session-starts rule). The **art is not carried on this channel either**. The display hook reads it from that rule.
 
   **The instruction says the rules are to be read. The notice's install line still says installed.** They are different claims about different things. The install line reports what a pre-session hook can observe — that the packages are on disk and the configuration is live. The instruction describes what the session does next. It reports no read as having happened.
 
@@ -121,9 +121,9 @@ The notice and the display are wired by the hooks of the Slasher plugin, in `.cl
 - **The agent does not print a notice.** Not at session start, not before the first response, not at all. The harness has already printed it, and an agent-printed copy would only duplicate it. **The agent does not print the startup display either.** That is the third surface the harness renders. Its session-start part frames the notice's message as the session starts, and its loading part prints on the session's first prompt. See the the-startup-display-prints-as-the-session-starts rule. The agent prints two things at the start, because each needs markdown: the package set stanza, where a project shows one, and the command domain table, at the end of the session-start read. See the the-command-domain-table-prints-when-the-rules-have-loaded rule.
 - **Enumerate what is actually on disk.** The scripts list the package directories under `slasher/system/` (or `system/` in the authoring source). A directory carrying a `README.md` is a package — which is what distinguishes a grouped package (one carrying a README) from the grouping directory above it. Nothing prints a fixed list. The notice reflects the real install because the directories must be read to produce it.
 - **What the notice claims is narrow, and its wording says so.** It reports that the system is **installed** and its configuration is live. It says nothing about whether the rules were read or internalized — the agent is not its author, so it cannot vouch for the agent. That verification comes from the work honoring the rules, as it always did. **Carrying the read instruction does not widen this claim.** Instructing and vouching are different acts: the hook tells the agent to read the rules, and still reports nothing about whether it did.
-- **The notice says "installed", never "loaded".** The two words claim different things, and only one of them is observable at the moment the notice prints. A hook runs **before** the session, so no rule file has been read yet. The notice and the read instruction are emitted in the same output. So the notice is printed at the very moment the reading is still being asked for. "Loaded" means brought into a runtime, read in. That is precisely the fact the hook cannot establish. The notice earlier used it anyway, so the rule's narrow claim and the script's wording disagreed, and the wide reading was the one an engineer actually saw. Nothing about the timing can be fixed — no message emitted before a session can report on what the session then does — so the correction is the verb, not the mechanism. The same holds for the term: this is the **session-start notice**, not "the load notice", and the status line reports the system **active**, which is a claim about the configuration rather than the agent.
-- **A project that ignores `.claude/` is warned.** The notice travels only if the plugin is committed, and the status line only if `.claude/settings.json` is, so `install.sh` checks whether git is set to ignore either path. When it is, and the file is not already tracked, it prints how to correct it. Without the check the install reports success while the notice stays on one machine. It works for whoever ran the install and reaches nobody else on the team. Git cannot re-include a file inside an excluded directory, so a negation added under a `.claude/` rule does nothing. The rule has to become `.claude/*` plus `!.claude/settings.json` and `!.claude/skills/`, which keeps each engineer's personal `.claude/settings.local.json` ignored.
-- **Adopting the status line replaces the engineer's own.** A project-level `statusLine` overrides whatever the engineer configured for themselves. That is why the script also renders the directory and branch, and why `install.sh` never merges into an existing `.claude/settings.json` — it prints the block and leaves the decision with the engineer.
+- **The notice says "installed", never "loaded".** The two words claim different things, and only one of them is observable at the moment the notice prints. A hook runs **before** the session, so no rule file has been read yet. The notice and the read instruction are emitted in the same output. So the notice is printed at the very moment the reading is still being asked for. "Loaded" means brought into a runtime, read in. That is precisely the fact the hook cannot establish. The notice earlier used it anyway, so the rule's narrow claim and the script's wording disagreed, and the wide reading was the one an operator actually saw. Nothing about the timing can be fixed — no message emitted before a session can report on what the session then does — so the correction is the verb, not the mechanism. The same holds for the term: this is the **session-start notice**, not "the load notice", and the status line reports the system **active**, which is a claim about the configuration rather than the agent.
+- **A project that ignores `.claude/` is warned.** The notice travels only if the plugin is committed, and the status line only if `.claude/settings.json` is, so `install.sh` checks whether git is set to ignore either path. When it is, and the file is not already tracked, it prints how to correct it. Without the check the install reports success while the notice stays on one machine. It works for whoever ran the install and reaches nobody else on the team. Git cannot re-include a file inside an excluded directory, so a negation added under a `.claude/` rule does nothing. The rule has to become `.claude/*` plus `!.claude/settings.json` and `!.claude/skills/`, which keeps each operator's personal `.claude/settings.local.json` ignored.
+- **Adopting the status line replaces the operator's own.** A project-level `statusLine` overrides whatever the operator configured for themselves. That is why the script also renders the directory and branch, and why `install.sh` never merges into an existing `.claude/settings.json` — it prints the block and leaves the decision with the operator.
 
 **There is no opt-out.** An option whose whole purpose is to make the system invisible while it is in force sits against every reason these surfaces exist.
 
@@ -141,19 +141,19 @@ The two failures have one source: the party being announced was also the announc
 
 Keep the mark out of the notice's own text — the startup display carries it, ahead of the notice, and the the-startup-display-prints-as-the-session-starts rule governs it. Keep the scripts reading the real directories rather than asserting a list. Keep the notice claiming **installation** rather than a load. The word has to stay inside what a pre-session hook can observe.
 
-Keep the notice and the read instruction on their separate channels. `systemMessage` is for the engineer, and `hookSpecificOutput.additionalContext` is for the agent. Keep the instruction firing unconditionally.
+Keep the notice and the read instruction on their separate channels. `systemMessage` is for the operator, and `hookSpecificOutput.additionalContext` is for the agent. Keep the instruction firing unconditionally.
 
 Keep the instruction naming the project's own `local/rules/` and `local/vocabulary.md` alongside the packages. Name them unconditionally, with the other working directories explicitly left out. Do not restate the instruction's list of working directories here. `session-start.sh` enumerates them, and this rule describes what the enumeration is for. A second copy is a second thing to keep true, and it has already drifted once.
 
 Keep it telling the agent not to print the startup display. Add no opt-out: these surfaces are not silenceable, and the read instruction is emitted every session. Keep the mark's art out of this hook's script: it belongs in the startup display rule, where it is not a JSON literal, and `session-start.sh` takes it from `startup-display.sh message`, which escapes it.
 
-Keep the load command named in both channels. The startup display's load line, after the notice, tells the engineer to type `/load`. The instruction tells the agent that `/load`, or `load rules`, asks for the read and nothing more. `/load` is the same command delivered as a skill, typed `/load` or `/slasher:load`. It asks for the same read and nothing more. It takes the read instruction from `session-start.sh instruction`, which prints the instruction alone, as plain text, so `/load` and `load rules` follow one text.
+Keep the load command named in both channels. The startup display's load line, after the notice, tells the operator to type `/load`. The instruction tells the agent that `/load`, or `load rules`, asks for the read and nothing more. `/load` is the same command delivered as a skill, typed `/load` or `/slasher:load`. It asks for the same read and nothing more. It takes the read instruction from `session-start.sh instruction`, which prints the instruction alone, as plain text, so `/load` and `load rules` follow one text.
 
 Keep the notice ending with what it reports. The startup display's load line, after it, names `/load`.
 
 Write the notice as plain text, with no markdown markup, since the harness renders it literally. Keep the repository name bold in the status line. It is a terminal escape sequence, the one emphasis that does render. Leave every other segment plain.
 
-Keep the engineer's own segments separated by the middle dot. Set the trailing Slasher segment off by the double colon. Keep an untracked file raising the uncommitted segment as well as the untracked one.
+Keep the operator's own segments separated by the middle dot. Set the trailing Slasher segment off by the double colon. Keep an untracked file raising the uncommitted segment as well as the untracked one.
 
 ## Compressed
 
@@ -175,7 +175,7 @@ Slasher installed at slasher/system/ — 5 packages: foundation, language, testi
 4. Nothing prints a fixed list.
 5. The notice reports the install and nothing more. It names no experiment or feature. The status line's second line shows one that has not concluded, and `/current` lists every one.
 6. The notice has no close of its own. It ends with what it reports. The startup display's load line, after it in the same message, says when the rules load and that `/load` loads them now. It is left out where Claude Code was started with `/load`.
-7. Something the engineer types is required in any case, since the agent produces nothing until the engineer speaks.
+7. Something the operator types is required in any case, since the agent produces nothing until the operator speaks.
 8. This gives up a contentless foil word whose only effect came through the hook's channel. So that channel is no longer testable from ordinary use.
 9. The trade of observability for legibility is deliberate.
 10. The notice says `installed`, never `loaded`.
@@ -183,7 +183,7 @@ Slasher installed at slasher/system/ — 5 packages: foundation, language, testi
 12. The read instruction describes what the session does next, and reports no read.
 13. Call it the session-start notice, not the load notice.
 14. The status line reports the system active, a claim about the configuration rather than the agent.
-15. The notice is plain text. The harness renders `systemMessage` literally, so markup reaches the engineer as punctuation.
+15. The notice is plain text. The harness renders `systemMessage` literally, so markup reaches the operator as punctuation.
 16. The notice carries no mark of its own. The startup display, which holds it, leads the same message, taken from `startup-display.sh message` (see the the-startup-display-prints-as-the-session-starts rule).
 17. Put no quotation marks, and no lone backslash, in anything the hook emits.
 18. `printf` interpolates the notice and the instruction into a JSON string with no escaping.
@@ -194,7 +194,7 @@ Slasher installed at slasher/system/ — 5 packages: foundation, language, testi
 ## The read instruction
 
 1. The same hook carries the read instruction to the agent on a separate channel.
-2. The notice goes in `systemMessage`, for the engineer.
+2. The notice goes in `systemMessage`, for the operator.
 3. The instruction goes in `hookSpecificOutput.additionalContext`, which reaches the agent and is never displayed.
 4. They are different texts for different readers.
 5. The read is unconditional. The apparent size of the first request is not a reason to defer it.
@@ -207,7 +207,7 @@ Slasher installed at slasher/system/ — 5 packages: foundation, language, testi
 12. Name the other working directories, as not read as binding rules at session start.
 13. Do not print the startup display.
 14. Print no package count.
-15. Then wait for the engineer's request.
+15. Then wait for the operator's request.
 16. After a compaction, the instruction opens by saying the rules now survive only as the compaction's summary, and that the loader is to be run again before the next act. The hook reads the event's source from its input. A start, a resume, and a clear get the instruction unchanged.
 17. The instruction carries the core rules after it, the rules `foundation/core-rules` names, each as the loader prints it, under a line saying they hold before the read, which still runs in full. The core holds only the rules that shape the first answer, so the whole of what the hook gives the agent stays within 10,000 characters, the most a hook can give. The hook escapes their quotation marks and backslashes.
 18. `load rules` asks for exactly that read and nothing more. The startup display's load line names `/load`, and the instruction names both. `/load`, its skill, typed `/load` or `/slasher:load`, is the same command. It follows the instruction `session-start.sh instruction` prints, the one text both follow.
@@ -230,7 +230,7 @@ slasher · master · uncommitted changes · untracked files · unpushed commits 
 
 2. The repository name leads, in bold. The bold is a terminal escape sequence the harness passes through.
 3. The bold repository name is the only emphasis on the line.
-4. A middle dot separates the engineer's segments.
+4. A middle dot separates the operator's segments.
 5. The Slasher segment trails after a double colon, which separates and does nothing else. So the segment reads as an annotation on the line.
 6. The Slasher segment is one word, with no package count.
 7. Presence is read from disk, by the same README test the notice uses.
@@ -263,8 +263,8 @@ slasher · master · uncommitted changes · untracked files · unpushed commits 
 4. `install.sh` warns when git ignores `.claude/settings.json` or the plugin and the file is not tracked, and prints how to correct it.
 5. The fix is `.claude/*` with `!.claude/settings.json` and `!.claude/skills/`, since git cannot re-include a file inside an excluded directory.
 6. The fix keeps `.claude/settings.local.json` ignored.
-7. A project-level `statusLine` replaces the engineer's own, so the script renders the directory and branch too.
-8. `install.sh` never merges into an existing `.claude/settings.json`. It prints the block, or the hook entries to remove where the file still runs the session-start scripts, and leaves the decision to the engineer.
+7. A project-level `statusLine` replaces the operator's own, so the script renders the directory and branch too.
+8. `install.sh` never merges into an existing `.claude/settings.json`. It prints the block, or the hook entries to remove where the file still runs the session-start scripts, and leaves the decision to the operator.
 
 ## There is no opt-out
 
@@ -484,3 +484,4 @@ Changed by Scott Bellware on Sat Nov 14 2026 at 15:19:02 PT
 Changed by Scott Bellware on Sun Nov 15 2026 at 23:44:42 PT
 Changed by Scott Bellware on Mon Nov 16 2026 at 23:21:51 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:11 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

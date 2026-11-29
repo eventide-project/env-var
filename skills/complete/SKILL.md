@@ -5,7 +5,7 @@ argument-hint: "[<item> | <feature> | <experiment> | <content> | help]"
 disable-model-invocation: true
 ---
 
-The engineer typed `/complete $ARGUMENTS`. `/complete` acts on an item, as `/item complete` does, or on a feature, an experiment, or content, as `/feature complete`, `/experiment complete`, and `/content complete` do.
+The operator typed `/complete $ARGUMENTS`. `/complete` acts on an item, as `/item complete` does, or on a feature, an experiment, or content, as `/feature complete`, `/experiment complete`, and `/content complete` do.
 
 1. Where the first word is `help`, print the text of `help.md` in the `item` skill's directory, beside this skill's, and do nothing more.
 2. Where the words name an item, conclude it in its kind's concluding state, as the items rule's table gives, as `/item complete` does. From the project root, run `slasher/system/foundation/load-rules.sh the-items-directory-holds-one-file-per-item`.

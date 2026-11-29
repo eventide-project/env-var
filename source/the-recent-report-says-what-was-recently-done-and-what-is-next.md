@@ -1,20 +1,20 @@
 # The recent report says what was recently done, and what is next
 
-**Trigger:** When the engineer types `/recent`, or asks what was recently done and what is next
+**Trigger:** When the operator types `/recent`, or asks what was recently done and what is next
 
 **`/recent` answers two questions in a few lines: what was recently done, and what is next.**
 
-**As the engineer stated it:** what was recently done, and what's next.
+**As the operator stated it:** what was recently done, and what's next.
 
 **What was recently done is read from the latest log entries and commits.** It is a short list of what changed, newest last, each a fact about the work: a skill built, a rule written, a decision recorded. It covers the branch the work is on, and `master` where work landed there too. It says which commits are not yet pushed, by branch, as a count.
 
 **What is next is the next step of the work under way**, as the next-takes-the-next-step-of-the-work-under-way rule finds it for `/next?`. Where more than one piece of work is under way, the answer names the next step of each, the one the conversation is on first.
 
-**The list of what was recently done is numbered.** Its items carry sequence numbers from 1, not bullets, so the engineer can refer to an item by its number. The part that gives the next step takes bullets, not numbers.
+**The list of what was recently done is numbered.** Its items carry sequence numbers from 1, not bullets, so the operator can refer to an item by its number. The part that gives the next step takes bullets, not numbers.
 
-**The part that gives the next step is headed *What's next*, not *What is next*.** The engineer asks the question in those words, and the answer is headed as it was asked.
+**The part that gives the next step is headed *What's next*, not *What is next*.** The operator asks the question in those words, and the answer is headed as it was asked.
 
-**It is not the status report.** The a-status-report-prints-a-fixed-whole-project-report rule's report adds a task table, a map of `slasher/`, and a run of the test suite. `/recent` carries none of them. Where the engineer wants the whole project, `/status-report` gives it.
+**It is not the status report.** The a-status-report-prints-a-fixed-whole-project-report rule's report adds a task table, a map of `slasher/`, and a run of the test suite. `/recent` carries none of them. Where the operator wants the whole project, `/status-report` gives it.
 
 **It is read from current state, never from memory.** The log, the commits, and the records are read when the command is typed. A record that summary rule hides, such as a suspended item, is counted rather than listed here too.
 
@@ -88,3 +88,4 @@ Changed by Scott Bellware on Fri Nov 6 2026 at 23:52:45 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 23:54:57 PT
 Changed by Scott Bellware on Sat Nov 7 2026 at 01:04:28 PT
 Changed by Scott Bellware on Sat Nov 7 2026 at 01:27:22 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

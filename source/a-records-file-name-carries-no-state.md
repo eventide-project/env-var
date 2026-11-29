@@ -9,7 +9,7 @@
 2026-08-05T19-37-06Z-the-receipt-shows-the-tax.md
 ```
 
-**As the engineer stated it:** Consider removing the state from records' file names so that referencing them via URL is stable. The change will also require a migration for downstream projects.
+**As the operator stated it:** Consider removing the state from records' file names so that referencing them via URL is stable. The change will also require a migration for downstream projects.
 
 **A state change edits the `**State:**` line and renames nothing.** A record keeps one path for its whole life, from the reply that wrote it to its conclusion and after. So a link to it keeps working: a URL on a repository host, a path printed under *Record:*, and a path written in another record.
 
@@ -112,3 +112,4 @@ Changed by Scott Bellware on Mon Nov 9 2026 at 21:33:14 PT
 Changed by Scott Bellware on Wed Nov 11 2026 at 10:44:56 PT
 Changed by Scott Bellware on Mon Nov 16 2026 at 18:36:15 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:14 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

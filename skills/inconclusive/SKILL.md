@@ -5,7 +5,7 @@ argument-hint: "[<feature> | <experiment> | help]"
 disable-model-invocation: true
 ---
 
-The engineer typed `/inconclusive $ARGUMENTS`. `/inconclusive` acts on a feature or an experiment, as `/feature inconclusive` and `/experiment inconclusive` do.
+The operator typed `/inconclusive $ARGUMENTS`. `/inconclusive` acts on a feature or an experiment, as `/feature inconclusive` and `/experiment inconclusive` do.
 
 1. Where the first word is `help`, print the text of `help.md` in the `item` skill's directory, beside this skill's, and do nothing more.
 2. Where the words name an item, say that an item takes no state `/inconclusive` gives, name the subcommand that concludes it, `complete`, and do nothing more.

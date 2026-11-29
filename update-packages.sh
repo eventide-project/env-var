@@ -211,7 +211,7 @@ fi
 # and what they ask of the project's own files. Only the pulled installer knows its migrations.
 # An installer predating the migrate mode would treat the request as an install, so it is never
 # invoked on a guess. The mode asks nothing and prints only what it changed, and its changes are
-# left uncommitted for the engineer to commit with the update.
+# left uncommitted for the operator to commit with the update.
 if [ -f "$installer" ] && grep -q '"\$1" = "migrate"' "$installer"; then
   migrated=$(sh "$installer" migrate < /dev/null 2>&1) || true
   if [ -n "$migrated" ]; then
@@ -233,7 +233,7 @@ fi
 
 # The Slasher plugin carries the skills and the session-start hooks, assembled from the packages,
 # so a refresh that moves a package reassembles it. The assembly is not a package, so no subtree
-# pull touches it, and it is left uncommitted for the engineer to commit with the refresh.
+# pull touches it, and it is left uncommitted for the operator to commit with the refresh.
 if [ -f slasher/system/foundation/assemble-plugin.sh ]; then
   sh slasher/system/foundation/assemble-plugin.sh
   if [ -n "$(git status --porcelain .claude/skills/slasher 2>/dev/null)" ]; then

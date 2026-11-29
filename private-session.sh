@@ -14,7 +14,7 @@
 #
 # The state file holds the time of the session's last prompt, in seconds since the epoch. Each
 # prompt in a private session writes <now> there. Where more than 4 minutes passed since the last
-# prompt, it prints the instruction to ask the engineer whether to continue the private session
+# prompt, it prints the instruction to ask the operator whether to continue the private session
 # or end it.
 #
 # The plugin's hooks/private-session runs this. See the
@@ -80,5 +80,5 @@ last_prompt=$(cat "$state")
 printf '%s\n' "$now" > "$state"
 
 if [ $((now - last_prompt)) -gt 240 ]; then
-  echo "The $kind session has had no prompt for more than 4 minutes. Before anything else, ask the engineer, through the selection interface, whether to continue the $kind session or end it. Where the engineer ends it, delete $state."
+  echo "The $kind session has had no prompt for more than 4 minutes. Before anything else, ask the operator, through the selection interface, whether to continue the $kind session or end it. Where the operator ends it, delete $state."
 fi

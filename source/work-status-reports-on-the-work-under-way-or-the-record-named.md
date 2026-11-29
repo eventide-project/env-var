@@ -1,12 +1,12 @@
 # Work status reports on the work under way, or on the record named
 
-**Trigger:** When the engineer types `/work-status` or `/ws`, or asks for the status of the work under way
+**Trigger:** When the operator types `/work-status` or `/ws`, or asks for the status of the work under way
 
 **`/work-status` reports the status of one item, feature, experiment, or content progression.** It finds the record, then reports on it as the command of its kind does: an item as `/item status` does, a feature as `/feature status` does, an experiment as `/experiment status` does, and content as `/content status` does. `/ws` is its shortcut alias, and does exactly what it does. It is in the PROCESS command domain, so `/work-status help` says that the command takes no `help`, and names `/process help`.
 
-**As the engineer stated it:** Add a root "/status" command
+**As the operator stated it:** Add a root "/status" command
 
-**As the engineer later stated it:** "/work-status" instead of "/status", with the alias "/ws"
+**As the operator later stated it:** "/work-status" instead of "/status", with the alias "/ws"
 
 **A bare `/work-status` reports on the work under way.** That is the feature, experiment, or content the conversation is on. Where the conversation is on none, it is the one progression whose `**State:**` line reads Active, and where none is Active, the one Active item. Where more than one record is a candidate at the step that decides, ask which, through the selection interface, each candidate an option. Where no record is a candidate, say that no work is under way, and report nothing.
 
@@ -20,11 +20,11 @@
 
 **The report ends with whether the record is ready to conclude**, for an item and for a progression alike, as the rule for its kind says.
 
-**As the engineer later stated it:** "/status" invoked on either an item or a progression includes in the output whether it's ready to be concluded
+**As the operator later stated it:** "/status" invoked on either an item or a progression includes in the output whether it's ready to be concluded
 
 **The report changes nothing.** It writes no record, changes no state, and offers no state change.
 
-**Why:** the engineer asks *where does this stand?* without stopping to name the kind of record. One root command finds the work under way, or the record named, and gives the report its kind gives.
+**Why:** the operator asks *where does this stand?* without stopping to name the kind of record. One root command finds the work under way, or the record named, and gives the report its kind gives.
 
 **How to apply:** on `/work-status`, find the record from the identifier, or the work under way where none was given. Then report on it under the item-status-reports-an-items-state-what-exists-and-what-is-left rule for an item, or the progression-status-reports-its-phases-its-state-what-exists-and-what-is-left rule for a feature or an experiment.
 
@@ -61,3 +61,4 @@ Changed by Scott Bellware on Sat Nov 21 2026 at 13:46:54 PT
 Changed by Scott Bellware on Sat Nov 21 2026 at 14:26:02 PT
 Changed by Scott Bellware on Mon Nov 23 2026 at 22:58:30 PT
 Changed by Scott Bellware on Sat Nov 28 2026 at 11:30:40 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

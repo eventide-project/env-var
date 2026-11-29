@@ -5,7 +5,7 @@ argument-hint: "[<item> | <feature> | <experiment> | <content> | help]"
 disable-model-invocation: true
 ---
 
-The engineer typed `/discontinue $ARGUMENTS`. `/discontinue` acts on an item, as `/item discontinue` does, or on a feature, an experiment, or content, as `/feature discontinue`, `/experiment discontinue`, and `/content discontinue` do.
+The operator typed `/discontinue $ARGUMENTS`. `/discontinue` acts on an item, as `/item discontinue` does, or on a feature, an experiment, or content, as `/feature discontinue`, `/experiment discontinue`, and `/content discontinue` do.
 
 1. Where the first word is `help`, print the text of `help.md` in the `item` skill's directory, beside this skill's, and do nothing more.
 2. Where the words name an item, make it Discontinued, as `/item discontinue` does. From the project root, run `slasher/system/foundation/load-rules.sh the-items-directory-holds-one-file-per-item`.

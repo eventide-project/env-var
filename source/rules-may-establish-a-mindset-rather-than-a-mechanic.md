@@ -5,7 +5,7 @@
 A rule's package — `language`, `testing`, `git`, and the others — names the **surface** a rule acts on (words, commits, tests, code), not the **purpose** it serves. A large share of rules exist to establish a **mental stance**, which is a way of thinking about the code and the work. They do not exist to standardize a mechanic. Purpose is not confined to category. Two rules in different packages can be doing the same work, and a rule's real justification is often not visible from its package.
 
 - **Terminology is the purest case.** Every terminology rule is an X-not-Y substitution (controls-not-factories, name-concepts-literally-not-by-analogy-code-or-jargon rule). None change what the code *does*. Each swaps a word to swap the concept the word installs. Vocabulary is the most direct lever on a mental model.
-- **The same purpose recurs under other categories, through other levers.** The subject-first commit-message rule sits in the `git` package, but its point — state what changed about the code, not what the engineer did, because centering the engineer reinforces anthropocentrism — is a mindset rule reached through a *grammar* lever (passive voice, indicative mood) rather than a vocabulary one.
+- **The same purpose recurs under other categories, through other levers.** The subject-first commit-message rule sits in the `git` package, but its point — state what changed about the code, not what the operator did, because centering the operator reinforces anthropocentrism — is a mindset rule reached through a *grammar* lever (passive voice, indicative mood) rather than a vocabulary one.
 - **The reach can exceed the artifact.** The no-slang rule extends to conversation with the user, not only what goes into the codebase, because the mindset it preserves lives in the person, not the artifact.
 
 **Why:** Read as local conventions, these rules look like an arbitrary list of do-this-not-that. Read for purpose, they are one stance expressed through many levers. Naming the purpose keeps them coherent, and prevents contradictory rules from accreting in other packages. It also gives the right test for judging a rule. A rule that establishes a stance is judged by the mindset it produces, not by surface conformance. A rule that is technically obeyed while the intended stance is absent has failed.
@@ -23,7 +23,7 @@ State its purpose, the mindset, in the rule's body. Cross-reference sibling rule
 5. Terminology rules are the purest case. Each is an X-not-Y substitution (controls-not-factories, name-concepts-literally-not-by-analogy-code-or-jargon rule) that swaps a word to swap the concept it installs.
 6. Terminology rules do not change what the code does.
 7. The same purpose recurs under other packages through other levers. The `git` subject-first commit-message rule is a mindset rule reached through grammar (passive voice, indicative mood).
-8. That rule states what changed about the code, not what the engineer did, because centering the engineer reinforces anthropocentrism.
+8. That rule states what changed about the code, not what the operator did, because centering the operator reinforces anthropocentrism.
 9. A rule's reach can exceed the artifact. The no-slang rule extends to conversation with the user, because the mindset it preserves lives in the person.
 10. When writing or evaluating a rule, first ask *"what stance does this establish?"*. Do not ask only *"what does it standardize?"*.
 11. Place a rule in a package by the surface it acts on.
@@ -72,3 +72,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 18:19:31 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 20:41:02 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

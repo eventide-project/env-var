@@ -1,32 +1,32 @@
 # The record command copies, prints, or opens the most recent principal record
 
-**Trigger:** When the engineer types `/record`, or asks for the record just written to be copied, printed, or opened
+**Trigger:** When the operator types `/record`, or asks for the record just written to be copied, printed, or opened
 
 **`/record` acts on the most recent principal record: that of the latest reply that had one, however many replies have passed since.** A reply that wrote no record, such as a `/records show` or a `/record print`, leaves it as it was. The principal record is the record a reply's operation was about, the one its records line gives, as the a-reply-that-writes-a-record-ends-with-the-records-path rule has it. `/record copy` copies its path, `/record print` prints its contents, and `/record open` opens it. A bare `/record` prints its path.
 
-**As the engineer stated it:** Add a "/copy-last-line" command that copies the last line of output to the clipboard
+**As the operator stated it:** Add a "/copy-last-line" command that copies the last line of output to the clipboard
 
-**As the engineer later stated it:** Give the "/copy-last-line" command the alias "/cll"
+**As the operator later stated it:** Give the "/copy-last-line" command the alias "/cll"
 
-**As the engineer later stated it:** Proceed with both of those changes, of a record's path written in backticks, and copied without them
+**As the operator later stated it:** Proceed with both of those changes, of a record's path written in backticks, and copied without them
 
-**As the engineer later stated it:** Change "/copy-last-line" to "/copy-record". Remove the "/cll" command.
+**As the operator later stated it:** Change "/copy-last-line" to "/copy-record". Remove the "/cll" command.
 
-**As the engineer later stated it:** Create a "/open-record" command that opens the last record with the registered application
+**As the operator later stated it:** Create a "/open-record" command that opens the last record with the registered application
 
-**As the engineer later stated it:** Consolidate "/copy-record" and "/open-record" in a "/record" command, with the subcommands "copy", "print", and "open"
+**As the operator later stated it:** Consolidate "/copy-record" and "/open-record" in a "/record" command, with the subcommands "copy", "print", and "open"
 
-**As the engineer later stated it:** The "/record" command should work on the most recent principal record, even if the previous reply wrote no record
+**As the operator later stated it:** The "/record" command should work on the most recent principal record, even if the previous reply wrote no record
 
-**As the engineer later stated it:** A bare "/record" command prints the filepath of the most recent principal record
+**As the operator later stated it:** A bare "/record" command prints the filepath of the most recent principal record
 
 **A bare `/record` prints the record's path from the project root**, as the file now stands, in backticks, as a records line gives it. Print nothing else.
 
-**`/record copy` copies the record's full, absolute path to the clipboard**, as the file now stands, with no dash and no backticks. Copy it with the platform's clipboard command: `pbcopy` on macOS, and `wl-copy` or `xclip -selection clipboard` on Linux. Copy the path without a trailing newline. Where no clipboard command is found, say so, and print the path so the engineer can copy it by hand.
+**`/record copy` copies the record's full, absolute path to the clipboard**, as the file now stands, with no dash and no backticks. Copy it with the platform's clipboard command: `pbcopy` on macOS, and `wl-copy` or `xclip -selection clipboard` on Linux. Copy the path without a trailing newline. Where no clipboard command is found, say so, and print the path so the operator can copy it by hand.
 
 **`/record print` prints the record's contents in the chat**, as the file now stands, under a line naming its path from the project root. Print the contents as they are, with nothing added and nothing left out.
 
-**`/record open` opens the record in the default application for its kind of file**, by its full, absolute path. Open it with `open` on macOS, and `xdg-open` on Linux. Where no such command is found, say so, and print the path so the engineer can open it by hand.
+**`/record open` opens the record in the default application for its kind of file**, by its full, absolute path. Open it with `open` on macOS, and `xdg-open` on Linux. Where no such command is found, say so, and print the path so the operator can open it by hand.
 
 **After a copy or an open, say what was copied or opened, in one line, with the record's path.** Act on nothing else.
 
@@ -34,7 +34,7 @@
 
 **Where no reply in the session has had a principal record, say so, and act on nothing.**
 
-**Why:** the engineer often wants to pass on, read, or edit the record just written. Claude Code's `/copy` copies the whole of the last reply, and finding a file to read or open it takes a search. One command acting on the principal record saves both.
+**Why:** the operator often wants to pass on, read, or edit the record just written. Claude Code's `/copy` copies the whole of the last reply, and finding a file to read or open it takes a search. One command acting on the principal record saves both.
 
 **How to apply:** on `/record`, take the most recent principal record, and print its path, copy its path, print its contents, or open it, as the subcommand says. With no subcommand, print its path.
 
@@ -74,3 +74,4 @@ Changed by Scott Bellware on Sat Nov 14 2026 at 20:51:48 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 20:59:07 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 21:10:14 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 21:23:12 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

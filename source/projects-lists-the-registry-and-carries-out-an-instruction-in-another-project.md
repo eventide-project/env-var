@@ -1,6 +1,6 @@
 # Projects lists the registry, and carries out an instruction in another project
 
-**Trigger:** When the engineer asks for the Slasher projects on this machine, or asks for an instruction to be carried out in another project, as with `/projects`, `/projects -workspace`, `/workspace`, `/system`, `/projects -system`, `/slasher-home`, `/projects -slasher-home`, or `/projects <name>`
+**Trigger:** When the operator asks for the Slasher projects on this machine, or asks for an instruction to be carried out in another project, as with `/projects`, `/projects -workspace`, `/workspace`, `/system`, `/projects -system`, `/slasher-home`, `/projects -slasher-home`, or `/projects <name>`
 
 **`/projects` lists the Slasher projects registered on this machine, from within any project on it.** It runs foundation's `list-projects.sh`, which reads the registry at `~/.config/slasher/projects.toml`, and the workspace list where there is one, and prints what the script reports. Where neither list exists, it says there is none.
 
@@ -10,13 +10,13 @@
 
 **The target is resolved by foundation's `resolve-project.sh`, run from the root of the current project.** `slasher/system/foundation/resolve-project.sh -workspace`, `-system`, `-slasher-home`, or `<name>` prints the target's root. Where the project has no `slasher/` directory, it is `system/foundation/resolve-project.sh`. Where the script fails, report its message and do nothing more. It fails where `slasher.toml` or `system-project.toml` is missing, where the machine declares no Slasher home directory in `~/.config/slasher/slasher-home.toml`, where no registered project has the name, and where more than one has it. Any project can name `-slasher-home`. On a machine that declares no Slasher home directory, it does not resolve to a project.
 
-**The target's own rules govern the act.** Before acting, run the target's loader, `slasher/system/foundation/load-rules.sh`, or `system/foundation/load-rules.sh` where it has no `slasher/` directory, from the target's root, and follow the rules it prints for that act. Then carry out the instruction under the target's root. A record written there is written by the target's conventions. A commit in the target waits for the engineer's selection, whatever the current project allows. Report what was done and where.
+**The target's own rules govern the act.** Before acting, run the target's loader, `slasher/system/foundation/load-rules.sh`, or `system/foundation/load-rules.sh` where it has no `slasher/` directory, from the target's root, and follow the rules it prints for that act. Then carry out the instruction under the target's root. A record written there is written by the target's conventions. A commit in the target waits for the operator's selection, whatever the current project allows. Report what was done and where.
 
 **With a target and no instruction, `/projects` prints the target's root.** It acts on nothing.
 
 **The registry and the three configuration files are per-machine configuration, and stay outside every repository.** `slasher.toml` sits in the shared parent directory of a project and its workspace project, outside both. The workspace list is the one list inside a repository. It holds only relative paths, so it is correct on every machine, and it names a project because the project is in the workspace, not because it installed the workspace project. `/projects` does not change the registry, the workspace list, or any of the three files. It writes no project's name into the project the session is in, per the a-project-does-not-name-its-downstream-consumers-in-its-own-files rule.
 
-**Why:** an engineer with Slasher in several projects asks which they are, and moves ideas, patterns, and corrections between them. The answer to the first is on the machine rather than in any project, and the second needs the other project addressed from where the engineer is working. Its own rules govern it, because its conventions are the ones its records must keep.
+**Why:** an operator with Slasher in several projects asks which they are, and moves ideas, patterns, and corrections between them. The answer to the first is on the machine rather than in any project, and the second needs the other project addressed from where the operator is working. Its own rules govern it, because its conventions are the ones its records must keep.
 
 **How to apply:** on `/projects`, run `list-projects.sh` and print its report. On `/projects` with a target, run `resolve-project.sh` from the current project's root, then the target's loader from the target's root, and carry out the instruction under the target's root by its rules. Ask before any commit in the target.
 
@@ -28,7 +28,7 @@
 4. Where the script fails, report its message and do nothing more. It fails where `slasher.toml` or `system-project.toml` is missing, where `~/.config/slasher/slasher-home.toml` declares no Slasher home directory, and where no registered project, or more than one, has the name. On a machine that declares no Slasher home directory, `-slasher-home` does not resolve to a project.
 5. Before acting, run the target's loader from the target's root: `slasher/system/foundation/load-rules.sh`, or `system/foundation/load-rules.sh` where the target has no `slasher/` directory. Follow the rules it prints for the act.
 6. Carry out the instruction under the target's root, by the target's conventions. Report what was done and where.
-7. A commit in the target waits for the engineer's selection, whatever the current project allows.
+7. A commit in the target waits for the operator's selection, whatever the current project allows.
 8. With a target and no instruction, print the target's root, and act on nothing.
 9. The registry, `slasher.toml`, `system-project.toml`, and `slasher-home.toml` are per-machine and stay outside every repository. Do not change them or the workspace list. Write no project's name into the project the session is in.
 10. The workspace list is `projects.toml` in the workspace project's local directory. It is the one list inside a repository. Read it where `slasher.toml`, in the shared parent directory of a project and its workspace project, names a workspace project. It is added to the registry, and a project in both is listed once.
@@ -79,3 +79,4 @@ Changed by Scott Bellware on Wed Nov 18 2026 at 15:20:28 PT
 Changed by Scott Bellware on Thu Nov 19 2026 at 20:56:08 PT
 Changed by Scott Bellware on Thu Nov 19 2026 at 21:39:05 PT
 Changed by Scott Bellware on Thu Nov 19 2026 at 22:05:09 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

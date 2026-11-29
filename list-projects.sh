@@ -9,7 +9,7 @@
 #
 # It is packaged rather than kept with the authoring tools because it is not one.
 # It is machine-scoped rather than project-scoped: it reports the Slasher projects
-# on this machine, and the engineer who wants that is anyone who installed
+# on this machine, and the operator who wants that is anyone who installed
 # Slasher into more than one project, not only whoever maintains Slasher. The
 # authoring tools at the composite root run against the packages; this runs
 # beside projects, which is a third position and the reason it is here.
@@ -44,7 +44,7 @@ set -e
 scripts=$(dirname "$0")
 
 # Overridable so the script can be exercised against a registry written for a
-# test, without touching the engineer's own.
+# test, without touching the operator's own.
 registry=${SLASHER_REGISTRY:-$HOME/.config/slasher/projects.toml}
 
 # --- The workspace list ----------------------------------------------------

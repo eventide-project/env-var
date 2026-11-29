@@ -7,7 +7,7 @@
 #   slasher/system/foundation/started-with-load.sh
 #
 # Nobody types it. session-start.sh runs it to decide whether to print the startup display's
-# load line, which tells the engineer to enter /load. Where the engineer already started Claude
+# load line, which tells the operator to enter /load. Where the operator already started Claude
 # Code with /load, as in `claude /load`, the line tells them nothing. The line is recorded
 # because a script whose invocation is not written down is one nobody can reproduce when the
 # wiring breaks.

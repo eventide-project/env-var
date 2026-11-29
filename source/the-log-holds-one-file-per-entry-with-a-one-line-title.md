@@ -14,7 +14,7 @@ Record the log's entries made during sessions as one file per entry in `slasher/
 
 ## Logging the work under way
 
-**A bare `/log` writes a log entry for the work the conversation is on, without the engineer stating the decision.** The agent states the decision or the finding the work has just reached as the entry's title, and adds a body where the reasoning will not fit. Where the work has reached nothing to log, it says so and writes nothing. Where it is unclear which decision is meant, it asks, through the selection interface. The entry follows every convention an entry the engineer dictates follows.
+**A bare `/log` writes a log entry for the work the conversation is on, without the operator stating the decision.** The agent states the decision or the finding the work has just reached as the entry's title, and adds a body where the reasoning will not fit. Where the work has reached nothing to log, it says so and writes nothing. Where it is unclear which decision is meant, it asks, through the selection interface. The entry follows every convention an entry the operator dictates follows.
 
 ## Compressed
 
@@ -68,7 +68,7 @@ Record the log's entries made during sessions as one file per entry in `slasher/
 
 1. A bare `/log` writes a log entry for the work the conversation is on. State as its title the decision or finding the work has just reached, with a body where the reasoning will not fit.
 2. Where nothing has been reached, say so and write nothing. Where it is unclear which decision is meant, ask, through the selection interface.
-3. The entry follows every convention of an entry the engineer dictates.
+3. The entry follows every convention of an entry the operator dictates.
 
 ## Compression
 
@@ -113,7 +113,7 @@ Related:
 - the a-log-entry-is-written-for-an-item-on-creation-on-each-settled-resolution-and-on-a-change-of-state rule — an item, deferred work included, logs on creation and on each change of state
 - the the-logs-directory-holds-the-contemporaneous-historical-records rule — the contemporaneous, historical records this sits among
 - the a-record-may-be-categorized-with-square-bracket-tags rule — the `**Tags:**` line an entry carries, in the one form
-- the a-log-entry-recording-an-engineers-decision-is-tagged-decision rule — `[decision]`, the tag an engineer's decision carries
+- the a-log-entry-recording-an-operators-decision-is-tagged-decision rule — `[decision]`, the tag an operator's decision carries
 
 ---
 
@@ -158,3 +158,4 @@ Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
 Changed by Scott Bellware on Mon Nov 9 2026 at 15:06:44 PT
 Changed by Scott Bellware on Mon Nov 9 2026 at 15:07:53 PT
 Changed by Scott Bellware on Wed Nov 11 2026 at 10:44:56 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
