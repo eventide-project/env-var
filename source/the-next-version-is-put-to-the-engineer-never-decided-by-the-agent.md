@@ -63,7 +63,7 @@ Until Sun Oct 25 2026 this rule was named the-next-version-is-chosen-by-the-engi
 Related:
 
 - the a-version-is-semver-optionally-prefixed-by-a-product-generation-number rule — what the segments mean and why the generation is excluded
-- the `foundation` present-every-prompt-to-the-engineer-through-the-selection-ui rule — why every prompt goes through the selection UI
+- the `foundation` present-every-prompt-to-the-operator-through-the-selection-ui rule — why every prompt goes through the selection UI
 - the `git` write-subject-first-commit-messages rule — the commit that records the change, `Package version is increased from X to Y`
 
 ---
@@ -84,3 +84,4 @@ Changed by Scott Bellware on Sun Oct 25 2026 at 16:24:14 PT
 Changed by Scott Bellware on Sun Oct 25 2026 at 16:27:43 PT
 Changed by Scott Bellware on Sun Oct 25 2026 at 16:27:48 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
