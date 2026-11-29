@@ -128,7 +128,7 @@ Related:
 
 - the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule — the five hinges, of which this is the fourth
 - the dbe-is-a-design-tool-not-a-testing-ritual rule — which rejects the cycle as choreography, not as a decision
-- the present-every-prompt-to-the-engineer-through-the-selection-ui rule — the two-option floor this must not be used to satisfy
+- the present-every-prompt-to-the-operator-through-the-selection-ui rule — the two-option floor this must not be used to satisfy
 - the tdd-designs-behavior-coverage-prevents-regression-and-neither-breaks-an-implementation and the-design-of-a-test-waits-at-the-hinges-coverage-included rules — the coverage case where the cycle is unavailable
 - the a-test-of-behavior-that-already-exists-is-coverage-not-design rule — the no-op implementation hinge, where there is nothing to drive
 
@@ -164,3 +164,4 @@ Changed by Scott Bellware on Sun Nov 8 2026 at 14:15:41 PT
 Changed by Scott Bellware on Mon Nov 9 2026 at 23:26:02 PT
 Changed by Scott Bellware on Mon Nov 9 2026 at 23:28:31 PT
 Changed by Scott Bellware on Wed Nov 11 2026 at 13:34:22 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

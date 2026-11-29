@@ -420,7 +420,7 @@ Trigger: When starting the DBE loop on an outcome, before the first hinge
 22. Settle the outcome taxonomy deliberately, as a design artifact. Do not treat it as a label applied after the fact.
 23. Where a hinge has genuinely distinct options, present them as options.
 24. Never pass a hinge without the human's acceptance.
-25. An option is the artifact, not a label for it. It is the line that would be written, shown as it would be written. Where it runs past one line, show it in the chat under a label and in the option's preview, as the `foundation` present-every-prompt-to-the-engineer-through-the-selection-ui rule shows a code example. The option takes the label, and the artifact's key line as its description.
+25. An option is the artifact, not a label for it. It is the line that would be written, shown as it would be written. Where it runs past one line, show it in the chat under a label and in the option's preview, as the `foundation` present-every-prompt-to-the-operator-through-the-selection-ui rule shows a code example. The option takes the label, and the artifact's key line as its description.
 26. For example, the option reads `assert(retries == 3)` or `Controls::Upload.example(client: control_client, retries: 3)`.
 27. A gloss may follow an option where the difference between two candidates is not visible in the code alone.
 28. A label standing in place of the artifact is not an option. For example, `Accept — assert the returned count against 3` is not an option.

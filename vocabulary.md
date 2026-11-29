@@ -208,7 +208,7 @@ A word removed from use with nothing in its place. **This is not a substitution.
 - 2026-10-29, revised: the head line saying every word is approved or reserved is left out of the compressed text, at the engineer's direction, since the a-packages-vocabulary-holds-its-terms-and-the-most-specific-one-decides rule states it in the read
 - 2026-10-29, revised: the lines naming the vocabulary and saying it is binding are left out of the compressed text, at the engineer's direction; the loader names the file, and the a-packages-vocabulary-holds-its-terms-and-the-most-specific-one-decides rule says every vocabulary binds
 - 2026-10-29, revised: the line "Prefer these words over synonyms. Do not reintroduce a discontinued term." is left out of the compressed text, at the engineer's direction, after an evaluation found the a-packages-vocabulary-holds-its-terms-and-the-most-specific-one-decides rule and the language rules already say to use a vocabulary's terms and no loose synonym, and the Discontinuations section takes a discontinued word out of use
-- 2026-10-29, revised: the `Explain` option and every statement about the free-text option are removed, at the engineer's direction; checked: 111 directives, 96 kept, 6 less precise, 9 lost; what is not kept was left out on purpose, in this revision or an earlier one, or is stated in the pre-loaded present-every-prompt-to-the-engineer-through-the-selection-ui rule
+- 2026-10-29, revised: the `Explain` option and every statement about the free-text option are removed, at the engineer's direction; checked: 111 directives, 96 kept, 6 less precise, 9 lost; what is not kept was left out on purpose, in this revision or an earlier one, or is stated in the pre-loaded present-every-prompt-to-the-operator-through-the-selection-ui rule
 - 2026-11-05, revised: each entry's STE note is left out of the compressed text, at the engineer's direction; it matters only when a word is reserved or an entry written, and the full text keeps it
 
 ## History
@@ -274,3 +274,4 @@ Changed by Scott Bellware on Thu Oct 29 2026 at 13:34:54 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 13:40:05 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 21:09:28 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 21:33:19 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
