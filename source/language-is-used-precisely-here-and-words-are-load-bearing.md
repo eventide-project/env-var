@@ -12,7 +12,7 @@ On the other side there is **dramatic jargon**, an impressive or academic term r
 
 Precision is not a lean toward the plain or toward the technical. It is holding the term that says the thing exactly. That term is as often an established technical one as a plain one.
 
-**Why:** the terminology is the conveyable output of this work. It is how the approach is taught to other engineers, and how the people doing it stay oriented to the same concepts. Imprecise words do not merely read badly. They *do damage*, and they do it quietly.
+**Why:** the terminology is the conveyable output of this work. It is how the approach is taught to other operators, and how the people doing it stay oriented to the same concepts. Imprecise words do not merely read badly. They *do damage*, and they do it quietly.
 
 A metaphor carries baggage the author never intended and the reader cannot unsee. An overdramatic word distorts judgment — a routine tidying reads as urgent repair. A loose synonym silently merges two concepts that the design depends on keeping apart. By the time the confusion shows up in the work, its origin is a word chosen carelessly some distance back.
 
@@ -70,3 +70,4 @@ Changed by Scott Bellware on Sun Oct 25 2026 at 16:25:32 PT
 Changed by Scott Bellware on Sun Oct 25 2026 at 16:25:42 PT
 Changed by Scott Bellware on Sun Oct 25 2026 at 16:25:53 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

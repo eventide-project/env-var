@@ -26,8 +26,8 @@ Trigger: When asked to reserve a word (e.g. "Slasher reserves the word, X", or `
 20. The five ETE categories are declared in the ete-declares-its-own-categories rule.
 21. Step 6: write the entry in the vocabulary of the package whose domain the term belongs to, per the foundation a-vocabulary-file-holds-terms-substitutions-and-discontinuations-and-each-word-is-approved-or-reserved.
 22. The entry gives the definition.
-23. The engineer decides the term's category, because a term is a design decision.
-24. Put the category to the engineer through the selection UI.
+23. The operator decides the term's category, because a term is a design decision.
+24. Put the category to the operator through the selection UI.
 25. Bring the step 1 lookup already done, and name the candidate categories.
 26. Steps 4 and 5 are judgment. Step 1 is not.
 27. The phrase reserves the word and does not order a sweep.
@@ -63,7 +63,7 @@ Trigger: When reserving a word or choosing a vocabulary category for a term
 
 ## Agent artifacts
 
-1. This category holds terms that name the files an agent and an engineer write and read as they work.
+1. This category holds terms that name the files an agent and an operator write and read as they work.
 2. It also holds terms for what is done to those files.
 3. Examples: `working-state artifact`, `progression record`, `loop record`, `work session record`, `log entry`, `rule file`, `vocabulary`.
 
