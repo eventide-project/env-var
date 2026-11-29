@@ -2,19 +2,19 @@
 
 **Trigger:** When recording or revising a note in slasher/local/items/
 
-**A note is a remark worth keeping that binds nothing.** It can be a working hypothesis, a definition, a method the engineer has not ratified, a finding, or anything else said in the work that should not be lost. It is not read as binding at session start, as a rule is. It records what was thought or seen at the time it was written.
+**A note is a remark worth keeping that binds nothing.** It can be a working hypothesis, a definition, a method the operator has not ratified, a finding, or anything else said in the work that should not be lost. It is not read as binding at session start, as a rule is. It records what was thought or seen at the time it was written.
 
 **A note lives in `slasher/local/items/` and is tagged `[note]`.** The tag is what makes a record a note.
 
-**As the engineer stated it:** "Observation" items become "note" items. Observeration stays exclusive to DBE
+**As the operator stated it:** "Observation" items become "note" items. Observeration stays exclusive to DBE
 
 **The word *observation* belongs to Design By Efferent.** There, an observation is what a test reads about the outcome of an actuation. A remark worth keeping is a note, never an observation, so the one word does not name two things.
 
 ## `Recorded` is a note's only state, and it never changes
 
-**As the engineer stated it:** observations don't need a state, they don't have a lifecycle, they are just stated — and the state could be `Stated`.
+**As the operator stated it:** observations don't need a state, they don't have a lifecycle, they are just stated — and the state could be `Stated`.
 
-**As the engineer later stated it:** change an observation's "stated" state to "recorded".
+**As the operator later stated it:** change an observation's "stated" state to "recorded".
 
 **A note carries `**State:** Recorded` from the moment it is written**, and it carries that word for the rest of its life. Its filename carries no state.
 
@@ -30,7 +30,7 @@
 
 ## The shape
 
-- **When to use:** the material is worth keeping and binds nothing: a hypothesis under discovery, a method or definition the engineer has not ratified as a convention, a finding, or a remark. When in doubt between a rule and a note, prefer a note. Writing a rule later is cheap, and retracting a premature rule is not.
+- **When to use:** the material is worth keeping and binds nothing: a hypothesis under discovery, a method or definition the operator has not ratified as a convention, a finding, or a remark. When in doubt between a rule and a note, prefer a note. Writing a rule later is cheap, and retracting a premature rule is not.
 - **Format:** the same frontmatter-free markdown as rules: a `# <title>`, a `**State:** Recorded` line, a `**Tags:**` line carrying `[note]`, then the content in prose. The filename follows the ISO-8601-UTC prefix convention (see the file-names rule) and carries no state.
 - **Provenance footer:** end the file with the `Authored by … / Changed by …` footer, like every working-state artifact.
 - **Recording one:** add the file, and add a matching one-line entry to `slasher/local/logs/log/` noting it was recorded as a note.
@@ -166,3 +166,4 @@ Changed by Scott Bellware on Fri Nov 6 2026 at 00:45:17 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
 Changed by Scott Bellware on Wed Nov 11 2026 at 10:44:10 PT
 Changed by Scott Bellware on Mon Nov 16 2026 at 18:36:15 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

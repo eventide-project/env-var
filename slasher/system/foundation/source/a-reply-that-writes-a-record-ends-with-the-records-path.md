@@ -2,27 +2,27 @@
 
 **A reply in which the agent wrote a record ends with the path of its principal record, under the heading *Record:*, in backticks.** The principal record is the record the reply's operation is about: the item, where the operation acts on an item, the progression record, where it acts on a feature or an experiment, the rule, where it changes a rule, and so on. The other records the reply wrote, such as its log entries, are printed only on `/records show`. A record is an item, a progression record, a rule, a log entry, a journal entry, a work session record, a loop record, or any other record the agent writes to disk. The path is the file's path from the project root, as it now stands, as `slasher/local/items/…`. A path from the project root is short enough that it seldom wraps. `/record copy` copies the absolute path.
 
-**As the engineer stated it:** After any record is written to disk, eg: item, implementation, rule, log, journal, etc, print the written file path and name to the screen. It should be the last line printed so that the user can /copy it to their clipboard, or open it in their editor.
+**As the operator stated it:** After any record is written to disk, eg: item, implementation, rule, log, journal, etc, print the written file path and name to the screen. It should be the last line printed so that the user can /copy it to their clipboard, or open it in their editor.
 
-**As the engineer later stated it:** If the folder printed is the home folder, use the "~/" shortcut in the output
+**As the operator later stated it:** If the folder printed is the home folder, use the "~/" shortcut in the output
 
-**As the engineer later stated it:** Can the list of written records have each record in blue the way the agent often outputs filepaths? Proceed with both of those changes
+**As the operator later stated it:** Can the list of written records have each record in blue the way the agent often outputs filepaths? Proceed with both of those changes
 
-**As the engineer later stated it:** Write each filepath line as a "-" bullet list item, and print the heading "Recorded in:" above the list
+**As the operator later stated it:** Write each filepath line as a "-" bullet list item, and print the heading "Recorded in:" above the list
 
-**As the engineer later stated it:** Change "Recorded in:" to "Records:"
+**As the operator later stated it:** Change "Recorded in:" to "Records:"
 
-**As the engineer later stated it:** When a single record is printed, the heading should be "Record:" instead of "Records:". Don't print the bullet character, but do indent the line as if the bullet is printed.
+**As the operator later stated it:** When a single record is printed, the heading should be "Record:" instead of "Records:". Don't print the bullet character, but do indent the line as if the bullet is printed.
 
-**As the engineer later stated it:** the whole filepath should continue to be indented as if it were a bullet. That means a soft break across a line starts the new line with the same level of indentation
+**As the operator later stated it:** the whole filepath should continue to be indented as if it were a bullet. That means a soft break across a line starts the new line with the same level of indentation
 
-**As the engineer later stated it:** The blockquote isn't right. Then, of printing each path from the project root so it seldom wraps: Let's try option #5
+**As the operator later stated it:** The blockquote isn't right. Then, of printing each path from the project root so it seldom wraps: Let's try option #5
 
-**As the engineer later stated it:** Don't put a blank line between the "Record:" heading and the record filepath
+**As the operator later stated it:** Don't put a blank line between the "Record:" heading and the record filepath
 
 **One record is printed under the heading *Record:*, on a line of its own, indented two spaces where a list item's dash would stand, then the path in backticks, with no dash.** The indent is two non-breaking spaces, since the terminal's markdown drops ordinary leading spaces. No blank line stands between the heading and the path: the heading line ends with a backslash, a hard line break, so the path starts the next line. A path that wraps starts its next line at the left edge, which the short path makes rare. **Two or more are printed under the heading *Records:*, each path a list item of its own, written `- ` and then the path in backticks.** The backticks make the terminal show the path in color, as a file path is usually shown. Nothing else goes on the line: no label, and no sentence. `/record copy` copies the principal record's path without the dash and the backticks.
 
-**As the engineer later stated it:** Instead of proactively printing out the filepaths of the records written after an operation, only print them if the records command is issued. However, the principal record should always be printed. The principal record is the one that is the subject of the operation, ie: an item is written if the operation operates on an item, etc.
+**As the operator later stated it:** Instead of proactively printing out the filepaths of the records written after an operation, only print them if the records command is issued. However, the principal record should always be printed. The principal record is the one that is the subject of the operation, ie: an item is written if the operation operates on an item, etc.
 
 **Where the operation is about more than one record, each is a principal record, and each path takes a list item of its own**, as where two items are merged into a new one that supersedes both. A record changed by a rename is listed by its new path. Where the reply wrote records and none is the subject of its operation, as when it wrote only log entries a decision left, the reply ends with no records line.
 
@@ -34,11 +34,11 @@
 
 **`/records show` prints every record the previous reply wrote**, under the same heading, *Record:* or *Records:*, in the same form, the principal record last, after its log entries and any other record written beside it. A bare `/records` does the same. Each path is the file as it now stands, so a record renamed since is listed by its new path. Where the previous reply wrote no record, say so, and print no list. `/records show` writes nothing, so its own reply carries no records line.
 
-**As the engineer stated it:** "/records" command. It shows the records line. The base command is "/records show"
+**As the operator stated it:** "/records" command. It shows the records line. The base command is "/records show"
 
-**Why:** the engineer often wants to open the record just written, or to pass its path on. A path printed somewhere in the middle of a reply, or a name without its directory, has to be found and completed by hand. A full path on the last line is copied or opened at once.
+**Why:** the operator often wants to open the record just written, or to pass its path on. A path printed somewhere in the middle of a reply, or a name without its directory, has to be found and completed by hand. A full path on the last line is copied or opened at once.
 
-**How to apply:** before sending a reply, check whether it wrote a record. Where it did, end the reply with the full path of its principal record. Print the other records it wrote only when the engineer types `/records show`.
+**How to apply:** before sending a reply, check whether it wrote a record. Where it did, end the reply with the full path of its principal record. Print the other records it wrote only when the operator types `/records show`.
 
 ## Compressed
 
@@ -115,3 +115,4 @@ Changed by Scott Bellware on Sat Nov 14 2026 at 20:27:34 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 20:51:48 PT
 Changed by Scott Bellware on Mon Nov 16 2026 at 18:36:15 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:43 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

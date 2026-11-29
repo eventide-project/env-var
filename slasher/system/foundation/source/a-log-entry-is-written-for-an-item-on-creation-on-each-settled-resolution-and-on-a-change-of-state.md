@@ -18,7 +18,7 @@ An **item** in `slasher/local/items/` pairs with a one-line entry in `slasher/lo
 
 **The entry names the record and what happened to it.** That is the record being written, or its `**State:**` line reaching a word. What the record settles may follow, attributed to the record rather than stated as the system's behavior.
 
-**An entry never states an unbuilt direction in the indicative mood.** An item settles a direction and builds nothing. *The check runs at the engineer's first prompt* says the system does that, and while the record is `Open` or `Active` the system does not.
+**An entry never states an unbuilt direction in the indicative mood.** An item settles a direction and builds nothing. *The check runs at the operator's first prompt* says the system does that, and while the record is `Open` or `Active` the system does not.
 
 **The pull comes from the commit conventions, and they are right about commits.** The `git` package's write-subject-first-commit-messages rule asks for the changed thing and its new state, in passive voice and indicative mood. Its a-commit-message-states-that-a-task-is-done-never-that-it-is-marked-done rule asks for the fact rather than the clerical gesture. Each is written for a change to the software.
 
@@ -71,7 +71,7 @@ Name the record in the entry, and say what happened to it. State what the record
 13. The entry names the record and what happened to it: the record was written, or its state reached a word.
 14. What the record settles may follow, attributed to the record.
 15. Never state an unbuilt direction in the indicative mood.
-16. *The check runs at the engineer's first prompt* says the system does that. While the item is `Open` or `Active`, it does not.
+16. *The check runs at the operator's first prompt* says the system does that. While the item is `Open` or `Active`, it does not.
 17. The `git` package's commit-message rules ask for the changed thing in its new state. That form is right for a change to the software.
 18. An item is not a change to the software, so do not use that form for it.
 19. The fact about an item is that it was recorded, or that its state moved.
@@ -187,3 +187,4 @@ Changed by Scott Bellware on Mon Nov 9 2026 at 21:00:03 PT
 Changed by Scott Bellware on Mon Nov 9 2026 at 21:33:14 PT
 Changed by Scott Bellware on Wed Nov 11 2026 at 10:44:56 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 16:02:34 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

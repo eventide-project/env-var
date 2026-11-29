@@ -1,10 +1,10 @@
 # The open command opens a named record in its default application
 
-**Trigger:** When the engineer types `/open`, or asks for a record they name to be opened
+**Trigger:** When the operator types `/open`, or asks for a record they name to be opened
 
-**As the engineer stated it:** Create an "/open" command. It receives a record descriptor, and opens its file in the default application.
+**As the operator stated it:** Create an "/open" command. It receives a record descriptor, and opens its file in the default application.
 
-**`/open <record>` opens the record the words name, in the default application for its kind of file**, by its full, absolute path. Open it with `open` on macOS, and `xdg-open` on Linux. Where no such command is found, say so, and print the path so the engineer can open it by hand. A record is any record the agent writes under `slasher/local/`: an item, a progression record, a rule, a log entry, a journal entry, a work session record, a loop record, or a migration record.
+**`/open <record>` opens the record the words name, in the default application for its kind of file**, by its full, absolute path. Open it with `open` on macOS, and `xdg-open` on Linux. Where no such command is found, say so, and print the path so the operator can open it by hand. A record is any record the agent writes under `slasher/local/`: an item, a progression record, a rule, a log entry, a journal entry, a work session record, a loop record, or a migration record.
 
 **The words name a record in one of four ways.**
 
@@ -19,9 +19,9 @@
 
 **Where the words match no record, say so, and open nothing.** Where an ordinal is given and no list of records was printed in the session, say so, and open nothing.
 
-**As the engineer later stated it:** For #2 and #3, they should act on either the last record or the last text that was generated and being worked on.
+**As the operator later stated it:** For #2 and #3, they should act on either the last record or the last text that was generated and being worked on.
 
-**Where no words were typed, open the last thing worked on: the more recent of the most recent principal record and the last text the agent generated that the engineer is working on.** The principal record is the one the a-reply-that-writes-a-record-ends-with-the-records-path rule names, and `/record open` opens the same one. The text is a piece the agent wrote in the chat and the engineer is working on, such as a draft under review. It is not every reply.
+**Where no words were typed, open the last thing worked on: the more recent of the most recent principal record and the last text the agent generated that the operator is working on.** The principal record is the one the a-reply-that-writes-a-record-ends-with-the-records-path rule names, and `/record open` opens the same one. The text is a piece the agent wrote in the chat and the operator is working on, such as a draft under review. It is not every reply.
 
 1. Where the more recent is the record, open it as `/record open` does.
 2. Where the more recent is text already in a file, open that file.
@@ -32,7 +32,7 @@ After the open, say what was opened, in one line, with its path: from the projec
 
 **`/open` is in the RECORD command domain.** `/record help` prints its help. `/open help` says that this command takes no `help`, names `/record help`, and does nothing more.
 
-**Why:** the engineer often wants to read or edit a record that is not the one just written, such as one a list just showed. `/record open` opens only the most recent principal record, and finding any other record takes a search. A bare `/open` most often means the thing just worked on, which can be a draft that is not a record.
+**Why:** the operator often wants to read or edit a record that is not the one just written, such as one a list just showed. `/record open` opens only the most recent principal record, and finding any other record takes a search. A bare `/open` most often means the thing just worked on, which can be a draft that is not a record.
 
 **How to apply:** on `/open`, find the record the words name, and open it with the platform's command. Where the words name none, or more than one, say so or ask, as above. With no words, open the more recent of the last principal record and the last text being worked on.
 
@@ -70,3 +70,4 @@ Changed by Scott Bellware on Sat Nov 21 2026 at 14:26:02 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 14:14:05 PT
 Changed by Scott Bellware on Mon Nov 23 2026 at 22:58:30 PT
 Changed by Scott Bellware on Sat Nov 28 2026 at 11:30:40 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

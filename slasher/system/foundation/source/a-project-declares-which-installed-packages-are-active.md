@@ -20,7 +20,7 @@
 - **Inactive:** design-by-efferent, testing
 ```
 
-**`**Package set:**` is what the engineer declared** — a set name, a list of package names, or a mixture. A name is a package set or a package, which is the grammar `install` takes.
+**`**Package set:**` is what the operator declared** — a set name, a list of package names, or a mixture. A name is a package set or a package, which is the grammar `install` takes.
 
 **`**Packages:**` is what that resolved to**, recorded at the moment of declaration rather than computed at every session start. The resolution is captured in the record for the same reason every other dated record here captures its moment: nothing outside the file has to be consulted to know what the project decided.
 
@@ -34,7 +34,7 @@
 
 **A deactivated package's rules are not printed at session start.** The loader prints the package's name in a `DEACTIVATED` section, with the command that loads it: `slasher/system/foundation/load-rules.sh --package <name>`. The read is still unconditional, and the declaration decides what it holds.
 
-**So the read costs less by the deactivated packages' share.** A rule never read cannot be cited or weighed, so the listing keeps each deactivated package one command away. Where the engineer reactivates one during the session, run its command and follow its rules from then on.
+**So the read costs less by the deactivated packages' share.** A rule never read cannot be cited or weighed, so the listing keeps each deactivated package one command away. Where the operator reactivates one during the session, run its command and follow its rules from then on.
 
 **`update-packages.sh` refreshes a deactivated package like any other.** The set decides what is applied rather than what is on disk, and a package that may be loaded must not be stale.
 
@@ -58,7 +58,7 @@
 
 **Why:** a project does not need every convention the system carries. A content project has no use for a design method meant for a unit of code, and until this existed the only remedy was to not install the package or to write a local rule saying it does not apply. The first cannot be undone in a session and the second is a hand-built stand-in for a mechanism. A declaration is a recorded project decision — committed, dated, and reviewable — which is what distinguishes it from an agent's in-the-moment judgment about what to bother with.
 
-**How to apply:** at session start, read the most recent `*-package-set.md` under `slasher/local/`. Run the loader as always: it prints the active packages' rules and lists each deactivated one with the command that loads it. Follow only the active ones. Print the packages at the head of the response that carries the read, active bold and deactivated italic, then the set's name, then the count line. Where the engineer declares a set during a session, write the record, then say that a restart is needed before the deactivated rules stop applying. Where the engineer reactivates a package during a session, load it with its listed command and follow its rules from then on.
+**How to apply:** at session start, read the most recent `*-package-set.md` under `slasher/local/`. Run the loader as always: it prints the active packages' rules and lists each deactivated one with the command that loads it. Follow only the active ones. Print the packages at the head of the response that carries the read, active bold and deactivated italic, then the set's name, then the count line. Where the operator declares a set during a session, write the record, then say that a restart is needed before the deactivated rules stop applying. Where the operator reactivates a package during a session, load it with its listed command and follow its rules from then on.
 
 ## Activating or deactivating one package
 
@@ -91,7 +91,7 @@
 - **Inactive:** design-by-efferent, testing
 ```
 
-2. `**Package set:**` is what the engineer declared: a set name, package names, or both, in the grammar `install` takes.
+2. `**Package set:**` is what the operator declared: a set name, package names, or both, in the grammar `install` takes.
 3. `**Packages:**` is what that resolved to, recorded when declared rather than computed at session start.
 4. `**Packages:**` is authoritative.
 5. A package installed later is in neither line, so it stays inactive until a new declaration takes it up.
@@ -109,7 +109,7 @@
 2. It prints the package's name in a `DEACTIVATED` section, with the command that loads it: `slasher/system/foundation/load-rules.sh --package <name>`.
 3. The read is still unconditional. The declaration decides what it holds.
    Follow only the active packages' rules.
-4. Where the engineer reactivates a package during the session, run its command and follow its rules from then on. No restart is needed.
+4. Where the operator reactivates a package during the session, run its command and follow its rules from then on. No restart is needed.
 5. `update-packages.sh` refreshes a deactivated package like any other, so nothing loaded is stale.
 
 ## What is printed
@@ -132,7 +132,7 @@
 
 1. A set declared during a session takes effect at the next session.
 2. A declaration does not unload rules already read.
-3. When the engineer declares a set, write the record.
+3. When the operator declares a set, write the record.
 4. Then say that the deactivated packages' rules stay in force for this session.
 5. Also say that Claude must be restarted for those rules to stop applying.
 
@@ -195,3 +195,4 @@ Changed by Scott Bellware on Tue Nov 3 2026 at 10:38:55 PT
 Changed by Scott Bellware on Wed Nov 4 2026 at 11:37:47 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
 Changed by Scott Bellware on Tue Nov 17 2026 at 11:43:35 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

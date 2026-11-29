@@ -16,7 +16,7 @@ PROGRESSIONS
                                    where there is a forecast
   /progression affirm, refute, inconclusive
                                    -> the verdict (affirm is the
-                                   engineer's declaration only)
+                                   operator's declaration only)
   /progression defer, suspend, discontinue, obsolete, supersede, abandon
                                    -> that state
   /progression resume              Any state but Open or Active -> Active

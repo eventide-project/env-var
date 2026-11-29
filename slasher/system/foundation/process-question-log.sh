@@ -5,7 +5,7 @@
 #
 # Reads a PostToolUse event for AskUserQuestion on standard input. Where the agent marked the
 # selection as a process question, by setting metadata.source to "decision", writes one log entry
-# to <log-directory> for each question it asked, with the engineer's answer. A selection without
+# to <log-directory> for each question it asked, with the operator's answer. A selection without
 # that marker is a mechanical question, and nothing is written for it.
 #
 # Where <unrecorded-sessions-directory> holds a state file for the event's session, the session
@@ -57,7 +57,7 @@ for question in questions:
         path = os.path.join(directory, prefix + "-" + slug + "-" + str(number) + ".md")
         number += 1
 
-    lines = ["# " + first_line + " — " + answer + ", selected by the engineer", "", "**Tags:** [decision]", ""]
+    lines = ["# " + first_line + " — " + answer + ", selected by the operator", "", "**Tags:** [decision]", ""]
     lines.append("The question, put through the selection interface:")
     lines.append("")
     lines += [("> " + line).rstrip() for line in text.splitlines()]
@@ -67,11 +67,11 @@ for question in questions:
     for option in question.get("options", []):
         lines.append("- **" + option.get("label", "") + "** — " + option.get("description", ""))
     lines.append("")
-    lines.append("The engineer" + apostrophe + "s answer: **" + answer + "**")
+    lines.append("The operator" + apostrophe + "s answer: **" + answer + "**")
     notes = (annotations.get(text) or {}).get("notes")
     if notes:
         lines.append("")
-        lines.append("The engineer" + apostrophe + "s notes: " + notes)
+        lines.append("The operator" + apostrophe + "s notes: " + notes)
 
     with open(path, "w") as entry:
         entry.write("\n".join(lines) + "\n")

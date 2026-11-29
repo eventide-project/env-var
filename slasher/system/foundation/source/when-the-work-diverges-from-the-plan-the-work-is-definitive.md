@@ -10,13 +10,13 @@ When the work diverges from the plan, it is the work that is definitive. The pla
 
 **A plan that is wrong about direction.** Where the work has shown the plan's intent to be mistaken rather than merely incomplete, that is a real correction and it is made. The test is whether the plan still says what the work should be, not whether it says what the work turned out to be.
 
-**The engineer's own decision to amend.** They may amend a plan for their own reasons at any time, by dated addition. This rule removes an obligation rather than a permission.
+**The operator's own decision to amend.** They may amend a plan for their own reasons at any time, by dated addition. This rule removes an obligation rather than a permission.
 
-**Which side is stale.** Either side may be stale. A design can be right about a direction the work drifted from, and only the engineer can say which. This rule settles the ordinary case and leaves that judgment with the engineer.
+**Which side is stale.** Either side may be stale. A design can be right about a direction the work drifted from, and only the operator can say which. This rule settles the ordinary case and leaves that judgment with the operator.
 
 **Why:** a plan edited to match the work stops being a plan. It becomes a second record of what was built, beside the records that already carry that, and its value as a statement of intent is spent. It also becomes unfalsifiable — a plan that always agrees with the work can never be found to have been wrong, so nothing is learned from having written it.
 
-**How to apply:** when the work has gone past what the plan describes, leave the plan as written. Do not list the divergence as a reconciliation, and do not offer to bring the plan into line. Correct a plan where its direction is wrong, and amend one by dated addition where the engineer asks.
+**How to apply:** when the work has gone past what the plan describes, leave the plan as written. Do not list the divergence as a reconciliation, and do not offer to bring the plan into line. Correct a plan where its direction is wrong, and amend one by dated addition where the operator asks.
 
 ## Compressed
 
@@ -33,10 +33,10 @@ When the work diverges from the plan, it is the work that is definitive. The pla
 
 1. Where the work shows the plan's intent is mistaken, not merely incomplete, correct the plan.
 2. The test of whether the plan's direction is wrong is whether the plan still says what the work should be. It is not whether the plan says what the work turned out to be.
-3. The engineer may amend a plan for their own reasons at any time. Amend it where the engineer asks. Every amendment, including a correction, is a dated addition.
+3. The operator may amend a plan for their own reasons at any time. Amend it where the operator asks. Every amendment, including a correction, is a dated addition.
 4. This rule removes an obligation, not a permission.
-5. Either side may be stale, and only the engineer can say which. A design may be right about a direction the work drifted from.
-6. This rule settles the ordinary case and leaves that judgment with the engineer.
+5. Either side may be stale, and only the operator can say which. A design may be right about a direction the work drifted from.
+6. This rule settles the ordinary case and leaves that judgment with the operator.
 
 ## Compression
 
@@ -67,3 +67,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 15:38:10 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Sat Nov 7 2026 at 02:26:24 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

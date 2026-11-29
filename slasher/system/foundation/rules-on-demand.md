@@ -2,7 +2,7 @@
 
 Source: system/foundation/source/a-bare-slasher-offers-topics-to-learn-about.md
 
-Trigger: When the engineer types a bare `/slasher`, with nothing after it
+Trigger: When the operator types a bare `/slasher`, with nothing after it
 
 1. A bare `/slasher` offers topics to learn about, through the selection interface: *Items*, *Features*, *Experiments*, and *Commands*. The free-text option takes any other topic.
 2. Explain a topic selected or typed briefly, as *Briefly explain <topic>* would. Lead with the point, and keep it short.
@@ -130,7 +130,7 @@ Trigger: When creating an item, adding a dated Settled resolution to it, changin
 13. The entry names the record and what happened to it: the record was written, or its state reached a word.
 14. What the record settles may follow, attributed to the record.
 15. Never state an unbuilt direction in the indicative mood.
-16. *The check runs at the engineer's first prompt* says the system does that. While the item is `Open` or `Active`, it does not.
+16. *The check runs at the operator's first prompt* says the system does that. While the item is `Open` or `Active`, it does not.
 17. The `git` package's commit-message rules ask for the changed thing in its new state. That form is right for a change to the software.
 18. An item is not a change to the software, so do not use that form for it.
 19. The fact about an item is that it was recorded, or that its state moved.
@@ -141,18 +141,18 @@ Trigger: When creating an item, adding a dated Settled resolution to it, changin
 24. The the-items-directory-holds-one-file-per-item rule points here and keeps no second copy.
 25. The the-log-holds-one-file-per-entry-with-a-one-line-title rule's general trigger is to log whenever a real decision is made, and when in doubt. It rests on each writer's judgment, so it does not make the entries reliable.
 
-# A log entry recording an engineer's decision is tagged `[decision]`
+# A log entry recording an operator's decision is tagged `[decision]`
 
-Source: system/foundation/source/a-log-entry-recording-an-engineers-decision-is-tagged-decision.md
+Source: system/foundation/source/a-log-entry-recording-an-operators-decision-is-tagged-decision.md
 
-Trigger: When writing a log entry that records a decision, or when the engineer types `/decision`
+Trigger: When writing a log entry that records a decision, or when the operator types `/decision`
 
-1. When the engineer makes a decision, the log entry that records it carries `**Tags:** [decision]`.
-2. The tag says who decided. Every log entry states a decision, so the tag marks the engineer's.
-3. An entry tagged `[decision]` records a choice the engineer made. Examples are a direction set, a question settled, and work held for a later piece of work.
-4. The engineer's decision is the engineer's own choice. It may be stated in the engineer's words.
+1. When the operator makes a decision, the log entry that records it carries `**Tags:** [decision]`.
+2. The tag says who decided. Every log entry states a decision, so the tag marks the operator's.
+3. An entry tagged `[decision]` records a choice the operator made. Examples are a direction set, a question settled, and work held for a later piece of work.
+4. The operator's decision is the operator's own choice. It may be stated in the operator's words.
 5. It may also be made by choosing among options the agent puts forward.
-6. An act the agent takes under a rule is not an engineer's decision, even when the engineer approved it.
+6. An act the agent takes under a rule is not an operator's decision, even when the operator approved it.
 7. Do not tag an entry for an act the agent took under a rule. Do not tag such an entry `[decision]`.
 
 ## The tag
@@ -167,13 +167,13 @@ Trigger: When writing a log entry that records a decision, or when the engineer 
 ```
 
 3. An entry may carry other tags beside this one.
-4. An engineer's decision to stop doing something is tagged `[decision] [suspended]`.
+4. An operator's decision to stop doing something is tagged `[decision] [suspended]`.
 5. What `[decision]` marks is fixed here.
-6. The set of the engineer's decisions is read from this tag.
+6. The set of the operator's decisions is read from this tag.
 
 ## The /decision command
 
-1. `/decision <text>` logs the text as the engineer's decision. The text is the entry's title, in the engineer's words, with grammar and flow corrected and nothing added.
+1. `/decision <text>` logs the text as the operator's decision. The text is the entry's title, in the operator's words, with grammar and flow corrected and nothing added.
 2. The entry carries `**Tags:** [decision]` and follows every convention of the log, per the the-log-holds-one-file-per-entry-with-a-one-line-title rule.
 3. `/decision` alone logs the decision the conversation has just reached, stated as the title, as a bare `/log` states the work's, tagged `[decision]`.
 4. Where that decision is the agent's act under a rule, say so and write nothing.
@@ -232,28 +232,28 @@ Lines 1–8 below are the opening statements, which come before any section head
 
 Source: system/foundation/source/a-phase-starts-by-stating-its-goal.md
 
-Trigger: When starting a phase of an experiment or a feature, or when the engineer asks for the current phase or the list of phases, as with `/experiment status`, `/feature status`, or `/phase status`
+Trigger: When starting a phase of an experiment or a feature, or when the operator asks for the current phase or the list of phases, as with `/experiment status`, `/feature status`, or `/phase status`
 
-1. At the start of an experiment's or a feature's phase, state the phase's goal to the engineer, before its work, in the response that starts it.
+1. At the start of an experiment's or a feature's phase, state the phase's goal to the operator, before its work, in the response that starts it.
 2. The goal is the phase's question or intent, whichever it has, whatever the kind. For a question, it is what the phase is to establish. For an intent, it is what the phase is to build. Say how it serves the progression's question or intent.
-3. List the progression's phases with it, in the order the record names them, and mark the current phase, so the engineer sees which phases are done and which are still to come.
+3. List the progression's phases with it, in the order the record names them, and mark the current phase, so the operator sees which phases are done and which are still to come.
 4. State the goal and the list at each phase's start, not only when the record is written. The record's naming of the phases, and a phase's forecast, do not stand in for them.
-5. When the engineer asks for the current phase, as with `/phase` or `/phase current`, print its goal and its branch.
-6. When the engineer asks for the phases, as with `/phases`, list them in the record's order, with the current phase emphasized.
+5. When the operator asks for the current phase, as with `/phase` or `/phase current`, print its goal and its branch.
+6. When the operator asks for the phases, as with `/phases`, list them in the record's order, with the current phase emphasized.
 7. `/experiment status`, `/feature status`, and `/phase status` print the phases in the record's order, the current one emphasized, and the current phase's goal. Without phases, they print the progression's question or intent, and its state.
 
 # A printed list of records is formatted as a table or as a list of rows
 
 Source: system/foundation/source/a-printed-list-of-records-is-formatted-as-a-table-or-as-a-list-of-rows.md
 
-Trigger: When the engineer asks for a list of records, as with `/item list`, `/list`, `/items`, `/current`, `/features`, `/experiments`, `/contents`, or `/notes`
+Trigger: When the operator asks for a list of records, as with `/item list`, `/list`, `/items`, `/current`, `/features`, `/experiments`, `/contents`, or `/notes`
 
-1. When the engineer asks for a list of records, render it as a table where every field is short, and as rows where a field runs to a sentence. A table presents the fields in headed columns. Rows present one record to a line, with its fields in sequence and no columns. A list is called a table only where it is formatted as columns.
+1. When the operator asks for a list of records, render it as a table where every field is short, and as rows where a field runs to a sentence. A table presents the fields in headed columns. Rows present one record to a line, with its fields in sequence and no columns. A list is called a table only where it is formatted as columns.
 2. This applies to any record type. That includes items, progression records, log entries, loop records, work session records, migration records, journal entries, and commits.
 3. The first column is the record's date and has no heading.
 4. For a working-state artifact, the date is its short date: the day its ISO-8601-UTC file name prefix names, in local time, as `Sat Nov 21`. Show no file name prefix. For a commit, the first column is the short SHA. Print the short date with `slasher/system/foundation/format-datetime.sh short-date <prefix>`, never by working it out, as `2026-11-22T02-01-28Z` prints `Sat Nov 21`. Two records written on the same day show the same date, and their order tells them apart. Write a non-breaking space, U+00A0, between the short date's parts, so the date does not break across lines.
 5. Every column after the date has a heading.
-6. Two SHA columns come right after the date: the commit that created the record, then the last commit to touch it. A list of items takes no SHA columns, and opens with an ordinal ahead of the date, which the engineer refers to a row by. The ordinal counts from 1, in the order the rows are printed, and prints with the prefix `i`, as `i1`. A list of progressions opens with a letter ordinal instead: A, B, C, from A in the order the rows are printed, then AA, AB, and so on after Z, printed with the prefix `p`, as `pA`. A letter never names an item's row, and a number never names a progression's, so each row `/current` prints has an ordinal no other row has. A reference to a row may be the prefixed ordinal, the ordinal alone, or either opening with `#`, in either case: `i1`, `1`, `#1`, `#i1`, `I1`, `pA`, `A`, `pa`, `#pA`. A digit after `p` names a `prose` paragraph, as `p4`, and a letter a progression. A list of any other record takes no ordinal. The reply that creates an item or a progression gives its ordinal, its row in `/current`, or in `/items` for an item `/current` does not list. That ordinal names the record until another list is printed.
+6. Two SHA columns come right after the date: the commit that created the record, then the last commit to touch it. A list of items takes no SHA columns, and opens with an ordinal ahead of the date, which the operator refers to a row by. The ordinal counts from 1, in the order the rows are printed, and prints with the prefix `i`, as `i1`. A list of progressions opens with a letter ordinal instead: A, B, C, from A in the order the rows are printed, then AA, AB, and so on after Z, printed with the prefix `p`, as `pA`. A letter never names an item's row, and a number never names a progression's, so each row `/current` prints has an ordinal no other row has. A reference to a row may be the prefixed ordinal, the ordinal alone, or either opening with `#`, in either case: `i1`, `1`, `#1`, `#i1`, `I1`, `pA`, `A`, `pa`, `#pA`. A digit after `p` names a `prose` paragraph, as `p4`, and a letter a progression. A list of any other record takes no ordinal. The reply that creates an item or a progression gives its ordinal, its row in `/current`, or in `/items` for an item `/current` does not list. That ordinal names the record until another list is printed.
 7. These two SHA columns are always present, in every list but a list of items, a list of commits, or the lists `/features`, `/experiments`, and `/contents` print. They are not chosen per request.
 8. After the SHA columns comes the title. Then comes one column for the fact asked about.
 
@@ -327,7 +327,7 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 ## Keep every column short
 
 1. Keep every column short.
-2. Do not put a field that runs to a sentence in a table. Present rows instead, unless the engineer asks for a table, which is then rendered in rows and columns.
+2. Do not put a field that runs to a sentence in a table. Present rows instead, unless the operator asks for a table, which is then rendered in rows and columns.
 3. Where a record's summary is wanted, present rows instead of a table. This is part of the rule, not a failure of it.
 
 ## What this does not reach
@@ -345,7 +345,7 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 1. A progression runs on its own branch, designed through the five hinges by DBE, to a declared state. Content leaves out the five hinges, the participation question, the forecast, and the verdict, as the content-is-a-progression-without-the-steps-that-serve-only-code rule says.
 2. It is never left silently open.
 3. Whether the work states a forecast decides the parts that differ while it runs. Whether it reaches a verdict is asked at its end. The tag names the record and the branch, and decides nothing else, except `[content]`.
-4. Any kind opens with a question or an intent. No forecast question is asked. A forecast is stated only where the engineer gives one without being asked. Only work with a forecast is asked the verdict question, and the engineer can conclude any work with a verdict word (see the the-progressions-directory-holds-one-record-per-progression rule).
+4. Any kind opens with a question or an intent. No forecast question is asked. A forecast is stated only where the operator gives one without being asked. Only work with a forecast is asked the verdict question, and the operator can conclude any work with a verdict word (see the the-progressions-directory-holds-one-record-per-progression rule).
 5. A clause below names work with a forecast, or with or without a verdict, only because of that difference. Every other clause holds for all.
 
 ## The branch
@@ -372,12 +372,12 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 
 1. An experiment or a feature may run in phases. Each phase is a question or an intent that serves the progression's.
 2. The record names the phases and their order when the progression is created, and, as each phase starts, the commit it branched from.
-3. A phase is not asked whether it states a forecast. It states one only where the engineer gives one without being asked, whatever its progression stated, and before its work. When its work is complete, ask it the verdict question, with the progression's three options. A phase without a forecast is not asked.
+3. A phase is not asked whether it states a forecast. It states one only where the operator gives one without being asked, whatever its progression stated, and before its work. When its work is complete, ask it the verdict question, with the progression's three options. A phase without a forecast is not asked.
 4. A phase's branch is the progression's branch, a dot, and the phase's name: `experiment/rule-reduction.flattening`, `feature/worktree/skills.slash-commands`.
 5. Git refuses a slash here, because no branch can sit beneath another branch's name.
 6. A `worktree/` segment carries into each phase's name.
 7. A phase branches from the progression's branch and concludes into it.
-8. Where the phase is concluded with a verdict, it is affirmed, refuted, or inconclusive only on the engineer's declaration.
+8. Where the phase is concluded with a verdict, it is affirmed, refuted, or inconclusive only on the operator's declaration.
 9. An affirmed phase merges back into the progression's branch.
 10. The record carries each phase's verdict and findings.
 11. Where the phase is concluded without a verdict, or has no forecast, it concludes Completed, with no verdict, and merges back into the progression's branch.
@@ -385,7 +385,7 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 13. A phase's commits reach no other branch.
 14. The progression concludes after its phases, and only then merges to its upstream branch.
 15. Merge a concluded phase with `git merge --no-ff`. Squash a phase's commits when the progression concludes, not when the phase does. Read each phase's commits from the start the record names to the phase's branch. Drop each phase's `--no-ff` merge commit, since its squashed commit takes its place. Before the progression merges to its upstream branch, rebuild its branch so each merged phase is one squashed commit, in the phases' order.
-16. A commit made outside any phase keeps its content and its message, in its place. Its SHA changes. Where the branch was pushed, force-push the rebuilt branch with `--force-with-lease` against the pushed tip, on the engineer's selection.
+16. A commit made outside any phase keeps its content and its message, in its place. Its SHA changes. Where the branch was pushed, force-push the rebuilt branch with `--force-with-lease` against the pushed tip, on the operator's selection.
 17. The squashed commit's subject summarizes what the phase built, under the commit-message rules. Its body lists the phase's own commit subjects, oldest first, each on its own line after a dash.
 18. A refuted or inconclusive phase does not merge, so nothing of it is squashed.
 19. Keep a phase's branch until the progression concludes. Delete it with the progression's branch.
@@ -416,7 +416,7 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 11. Create a branch-only progression with `git switch -c <branch>`, and a worktree progression with `git worktree add -b <branch> <path>`, where `-b` is required.
 12. Use `git worktree add <path> <branch>` only to add a worktree to work under way, since it fails on a branch that does not exist.
 13. Change the location only by adding a worktree.
-14. Add one only on one of two triggers: other work arrives that the engineer means to work alongside.
+14. Add one only on one of two triggers: other work arrives that the operator means to work alongside.
 15. Or the work is escalated, needing more isolation than it was taken for.
 16. Confirm the addition.
 17. Add a line to the record, and keep the original.
@@ -432,20 +432,20 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 
 ## The forecast and the verdict
 
-1. Ask no forecast question when the progression is created. A forecast is what is expected to happen, stated before the work. The work states one only where the engineer gives one without being asked. Write it in the record.
+1. Ask no forecast question when the progression is created. A forecast is what is expected to happen, stated before the work. The work states one only where the operator gives one without being asked. Write it in the record.
 2. Work on the current branch states no forecast.
 3. Whether the work states a forecast follows neither the kind nor whether it opens with a question or an intent.
 4. At the end, when the work is complete, ask the verdict question of work with a forecast, and of no other work, through the selection interface. Record the answer as a confirmation.
-5. Its two options read, in these words and in this order: *Conclude without an engineer's verdict*, then *Conclude with an engineer's verdict*.
-6. Work concluded without a verdict concludes Completed. Work concluded with one concludes Affirmed, Refuted, or Inconclusive, on the engineer's declaration. Work without a forecast is not asked. `complete` concludes it Completed, and the engineer can conclude it with a verdict word instead.
-7. A third option reads *What's a verdict?* Selecting it explains, in a sentence or two, that a verdict is the engineer's declaration that the work is Affirmed, Refuted, or Inconclusive, against the forecast stated before the work, and that work without a verdict concludes Completed.
+5. Its two options read, in these words and in this order: *Conclude without an operator's verdict*, then *Conclude with an operator's verdict*.
+6. Work concluded without a verdict concludes Completed. Work concluded with one concludes Affirmed, Refuted, or Inconclusive, on the operator's declaration. Work without a forecast is not asked. `complete` concludes it Completed, and the operator can conclude it with a verdict word instead.
+7. A third option reads *What's a verdict?* Selecting it explains, in a sentence or two, that a verdict is the operator's declaration that the work is Affirmed, Refuted, or Inconclusive, against the forecast stated before the work, and that work without a verdict concludes Completed.
 8. Then ask the question again, with the same three options.
 
 ## The end
 
 1. Every progression ends in a declared state, or is suspended, which pauses it.
 2. The words are the the-progressions-directory-holds-one-record-per-progression rule's.
-3. Work that reaches a verdict is affirmed only on the engineer's explicit declaration.
+3. Work that reaches a verdict is affirmed only on the operator's explicit declaration.
 4. On affirmation, its log is copied into the project log.
 5. Where it produced implementation, its branch merges to the upstream branch, after the tests pass.
 6. Where no test covers the work, the merge also waits for specific confirmation.
@@ -457,7 +457,7 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 12. Refuted, inconclusive, abandoned, and superseded work keeps its record, marked with its state, so the attempt and its findings survive.
 13. Refuted, inconclusive, abandoned, and superseded work does not merge.
 14. Supersede a progression at any time, without suspending it first.
-15. Keep the superseded progression's branch until the engineer confirms its deletion.
+15. Keep the superseded progression's branch until the operator confirms its deletion.
 16. The two records name each other.
 17. A child supersedes its parent by preserving it.
 18. The child merges the parent first, taking every commit the parent made after the child branched.
@@ -469,22 +469,23 @@ Trigger: When creating, starting, adding a worktree to, suspending, or concludin
 24. Under branch only, the working tree switches back.
 25. Under a worktree, end the session in the main working tree, never in the removed directory.
 26. On the current branch there is nothing to return from.
-27. Branch deletion takes one confirmation from the engineer, through the selection interface. It covers the worktree removal, the kept phase branches, and the progression's branch on the remote where it was pushed. Delete the remote branch only after the upstream branch holding the work has been pushed. Do not prompt twice. Delete a squashed phase's branch with `git branch -D`, since git refuses `-d` for it.
+27. Branch deletion takes one confirmation from the operator, through the selection interface. It covers the worktree removal, the kept phase branches, and the progression's branch on the remote where it was pushed. Delete the remote branch only after the upstream branch holding the work has been pushed. Do not prompt twice. Delete a squashed phase's branch with `git branch -D`, since git refuses `-d` for it.
 28. Remove the worktree first, since git refuses to delete a branch checked out in a worktree.
 29. Suspension deletes no branch and removes no worktree.
+30. Where the progression carries an item's work, reconcile the two at the conclusion, before the item takes its concluding state. Read *What happened*, carry to the item any design decision that did not reach it, as a Settled resolution noting that the progression made it, and add to the item a closing line naming the progression's concluding state and its path.
 
 ## The agent never raises the end of work with a forecast
 
 1. Do not offer to conclude, affirm, refute, or merge one: not as a next step, an option, or a precondition.
 2. Report what is settled and what is open, and stop.
-3. The length of work with a forecast is the engineer's judgment, not readable from the work done.
+3. The length of work with a forecast is the operator's judgment, not readable from the work done.
 4. Work without a forecast is not covered, because its completion is ordinary.
 
 ## Drift
 
 1. While work with a forecast is open under branch only, watch for main-sequence work starting, and surface it.
 2. Offer two recourses through the selection interface: suspend the progression, where the intent is to stop working it for now, or add a worktree, where the intent is to keep working it alongside.
-3. Neither recourse ends the progression, and the engineer's intent decides.
+3. Neither recourse ends the progression, and the operator's intent decides.
 4. The watch rests on the branch name in the status line and on a judgment of whether the work serves the recorded question or intent.
 5. The watch is a practice, not a guarantee.
 6. Under a worktree there is nothing to watch. The status line's second line names the branch of a progression that has not concluded, in any worktree.
@@ -553,7 +554,7 @@ Trigger: When editing a source rule's body, or writing, revising, or checking a 
 4. Repair a lost directive, and a materially less precise one, with the smallest clause that closes the gap. Check the repaired rule again in full.
 5. Where two checkers disagree on a directive, the source decides.
 6. Record a less precise directive left as it is, and why.
-7. Check a compressed text again after any change to it, except a swap of one term for another the engineer settled.
+7. Check a compressed text again after any change to it, except a swap of one term for another the operator settled.
 
 ## The figures
 
@@ -719,20 +720,20 @@ Trigger: When writing or revising an item in slasher/local/items/ that sequences
 
 Source: system/foundation/source/an-unrecorded-session-writes-no-record.md
 
-Trigger: When the engineer types `/unrecorded`, or starts or ends an unrecorded session
+Trigger: When the operator types `/unrecorded`, or starts or ends an unrecorded session
 
-**Trigger:** When the engineer types `/unrecorded`, or starts or ends an unrecorded session
+**Trigger:** When the operator types `/unrecorded`, or starts or ends an unrecorded session
 
 1. A bare `/unrecorded` starts an unrecorded session. It lasts until the session ends, or until `/unrecorded end`.
 2. `/unrecorded <instruction>` starts an unrecorded session, carries out the instruction in it, and then ends it. The session ends when the reply that carries out the instruction is done, as `/unrecorded end` ends it.
 3. In an unrecorded session, the agent writes no record anywhere: not in the project, and not in the private directory. It still answers and prints every reply.
-4. That holds for a record the engineer asks for, and for a record a rule asks for.
-5. Carry out the instruction after `/unrecorded` in the session, then end it. Where there is none, start the session and wait for the engineer's request.
+4. That holds for a record the operator asks for, and for a record a rule asks for.
+5. Carry out the instruction after `/unrecorded` in the session, then end it. Where there is none, start the session and wait for the operator's request.
 6. `/unrecorded help` prints the help of the UNRECORDED command domain, whose help command `/unrecorded` is.
 
-**As the engineer stated it:** An "/unrecorded" command that mirrors "/private", but instead of routing records to the private directory, the records are not written at all.
+**As the operator stated it:** An "/unrecorded" command that mirrors "/private", but instead of routing records to the private directory, the records are not written at all.
 
-**As the engineer later stated it:** When the "/unrecorded <instruction>" form is used, then unrecorded session ends upon comletion of the instruction
+**As the operator later stated it:** When the "/unrecorded <instruction>" form is used, then unrecorded session ends upon comletion of the instruction
 
 ## The agent still answers
 
@@ -757,7 +758,7 @@ Trigger: When the engineer types `/unrecorded`, or starts or ends an unrecorded 
 1. A file that is not a record changes as the work asks: code, a test, a rule, a local rule, a vocabulary, a README, and a skill.
 2. A package set declaration is written, since it decides which rules load.
 3. Fetched email is written, since it is data the project receives.
-4. A file that is not a record may be committed, on the engineer's selection, as usual.
+4. A file that is not a record may be committed, on the operator's selection, as usual.
 
 ## The session
 
@@ -769,14 +770,14 @@ Trigger: When the engineer types `/unrecorded`, or starts or ends an unrecorded 
 
 ## An unrecorded session times out
 
-1. An unrecorded session times out when 4 minutes pass with no prompt from the engineer.
+1. An unrecorded session times out when 4 minutes pass with no prompt from the operator.
 2. The plugin's hook on each prompt keeps the time, in a state file named for the session in `~/.local/state/slasher/unrecorded-sessions/`. `/unrecorded` writes it, each prompt in the session writes its time there, and `/unrecorded end` removes it.
-3. Where a prompt comes more than 4 minutes after the last one, the hook tells the agent so. Before anything else, ask the engineer, through the selection interface, whether to continue the unrecorded session or end it.
+3. Where a prompt comes more than 4 minutes after the last one, the hook tells the agent so. Before anything else, ask the operator, through the selection interface, whether to continue the unrecorded session or end it.
 4. The options are **Continue** and **End**. Continue keeps the session, and its 4 minutes count from the prompt that brought the question.
 5. End ends the session: delete the state file the hook names, and say that records are written again.
 6. The question carries no decision marker.
 
-**Why:** an unrecorded session is for leaving no log entries, work session records, or other records behind. It is not for withholding the agent's answers. Some work is not worth a record, and some should leave none: an exploration the engineer will discard, or a question asked only to think aloud. A private session keeps records out of the repository but still writes them. An unrecorded session writes none, so there is nothing to find, move, or delete afterwards.
+**Why:** an unrecorded session is for leaving no log entries, work session records, or other records behind. It is not for withholding the agent's answers. Some work is not worth a record, and some should leave none: an exploration the operator will discard, or a question asked only to think aloud. A private session keeps records out of the repository but still writes them. An unrecorded session writes none, so there is nothing to find, move, or delete afterwards.
 
 **How to apply:** on `/unrecorded`, say that nothing will be recorded, and then write no record until the session ends. Answer and print every reply as usual. On `/unrecorded <instruction>`, carry out the instruction, then end the session in the same reply: delete its state file, and say that records are written again. Change files that are not records as the work asks. Ask before a change to an existing record, and before starting a feature or an experiment.
 
@@ -784,16 +785,16 @@ Trigger: When the engineer types `/unrecorded`, or starts or ends an unrecorded 
 
 Source: system/foundation/source/anything-given-to-private-is-recorded-only-in-the-private-directory.md
 
-Trigger: When the engineer types `/private`, or asks to write, read, or list a private record, or starts or ends a private session
+Trigger: When the operator types `/private`, or asks to write, read, or list a private record, or starts or ends a private session
 
-**Trigger:** When the engineer types `/private`, or asks to write, read, or list a private record, or starts or ends a private session
+**Trigger:** When the operator types `/private`, or asks to write, read, or list a private record, or starts or ends a private session
 
-1. A private record is a record the engineer keeps for a project outside the project's repository. It is not committed with the project.
+1. A private record is a record the operator keeps for a project outside the project's repository. It is not committed with the project.
 2. Anything given to `/private` is recorded only in the private directory. Nothing of it is written into the project.
 3. A private record is a document, an item, a log entry, or a journal entry. In a private session, it is also a work session record, a progression record, or a loop record.
-4. Its contents are what the engineer directs. Write the engineer's words, or what the engineer asks the agent to write. Add nothing on your own initiative.
+4. Its contents are what the operator directs. Write the operator's words, or what the operator asks the agent to write. Add nothing on your own initiative.
 
-**As the engineer stated it:** When the "/private <instruction>" form is used, then private session ends upon comletion of the instruction
+**As the operator stated it:** When the "/private <instruction>" form is used, then private session ends upon comletion of the instruction
 
 ## The private directory
 
@@ -821,18 +822,18 @@ Trigger: When the engineer types `/private`, or asks to write, read, or list a p
 2. **`item <words>`**: write a private item.
 3. **`log <words>`**: write a private log entry.
 4. **`journal <words>`**: write a private journal entry, by the journal package's private-journal-convention, as `/journal private` does.
-5. **Nothing**, a bare `/private`: start a private session, and wait for the engineer's request.
+5. **Nothing**, a bare `/private`: start a private session, and wait for the operator's request.
 6. **`session <instruction>`**: start a private session, carry out the instruction in it, and then end it.
 7. **`end`**, or **`session end`**: end the private session.
-8. **`<instruction>`**, words that are not a subcommand and not a path to an existing file: start a private session, carry out the words as the engineer's instruction in it, and then end it, as `session <instruction>` does.
+8. **`<instruction>`**, words that are not a subcommand and not a path to an existing file: start a private session, carry out the words as the operator's instruction in it, and then end it, as `session <instruction>` does.
 
 ## A private session
 
 1. A bare `/private` starts a private session. It lasts until the session ends, or until `/private end` or `/private session end`.
 2. `/private <instruction>`, or `/private session <instruction>`, starts a private session, carries out the instruction in it, and then ends it. The session ends when the reply that carries out the instruction is done: delete its state file, where there is one, and say that records go into the project again. Starting it ends an unrecorded session, as a bare `/private` does, so delete the unrecorded session's state file, where there is one.
-3. In a private session, every record the agent writes goes to the private directory, in the directory for its kind, and never into the project. That holds for a record the engineer asks for and for a record a rule asks for.
+3. In a private session, every record the agent writes goes to the private directory, in the directory for its kind, and never into the project. That holds for a record the operator asks for and for a record a rule asks for.
 4. A record is a file under `slasher/local/` that a rule tells the agent to write: an item, a log entry, a journal entry, a work session record, a progression record, or a loop record.
-5. Carry out the instruction in the private session, then end it. Where no instruction was typed, or the `/private` was bare, start the private session and wait for the engineer's request.
+5. Carry out the instruction in the private session, then end it. Where no instruction was typed, or the `/private` was bare, start the private session and wait for the operator's request.
 6. When the private session starts, say once that the session's records go to the private directory. Say it again when it ends. A session started with an instruction says both in the one reply.
 7. A file that is not a record still changes in the project, as the work asks. Code, a test, a rule, a vocabulary, a README, and a skill are not records.
 8. The log-entry hook still writes into the project's log. In a private session, move each entry it writes to the private log directory, before anything is committed.
@@ -842,12 +843,12 @@ Trigger: When the engineer types `/private`, or asks to write, read, or list a p
 
 ## A private session times out
 
-1. A private session times out when 4 minutes pass with no prompt from the engineer.
+1. A private session times out when 4 minutes pass with no prompt from the operator.
 2. The plugin's hook on each prompt keeps the time. A bare `/private`, or `/private session`, writes the session's state file, in `~/.local/state/slasher/private-sessions/`, named for the session. Each prompt in the private session writes its time there. `/private end`, or `/private session end`, removes the file.
-3. Where a prompt comes more than 4 minutes after the last one, the hook tells the agent so. Before anything else, ask the engineer, through the selection interface, whether to continue the private session or end it.
+3. Where a prompt comes more than 4 minutes after the last one, the hook tells the agent so. Before anything else, ask the operator, through the selection interface, whether to continue the private session or end it.
 4. The options are **Continue** and **End**. Continue keeps the private session, and its 4 minutes count from the prompt that brought the question.
 5. End ends the private session: delete the state file the hook names, and say that the session's records go into the project again.
-6. Then take up the prompt that brought the question, under what the engineer selected.
+6. Then take up the prompt that brought the question, under what the operator selected.
 7. The question carries no decision marker, and nothing about it is logged.
 
 ## A private record's shape
@@ -859,22 +860,22 @@ Trigger: When the engineer types `/private`, or asks to write, read, or list a p
 5. **A work session record, a progression record, or a loop record** takes the shape its own rule gives it, with no log entry in the project and no commit.
 6. Where a file of that name is already there, ask, through the selection interface, whether to replace it or to use another name.
 
-## Only on the engineer's command
+## Only on the operator's command
 
-1. Write, read, or list a private record only when the engineer asks for it. A private session is the engineer's request for every record the session writes.
-2. `/private read` reads the record the engineer names. `/private list` lists the project's private records, of every kind or of the kind named.
+1. Write, read, or list a private record only when the operator asks for it. A private session is the operator's request for every record the session writes.
+2. `/private read` reads the record the operator names. `/private list` lists the project's private records, of every kind or of the kind named.
 3. Do not read a private record at session start.
-4. Do not read one to answer a question, unless the engineer names it.
+4. Do not read one to answer a question, unless the operator names it.
 5. Do not offer to write a private record, or name the private directory as a place to put something.
 6. Log nothing in the project about a private record: not its creation, a change to it, its being read, or its move into the project. This holds where another rule asks for a log entry.
 7. A private item takes no log entry in the project when it is written or when its state changes.
 8. A private record takes no commit.
-9. Whether the private directory is under version control is the engineer's decision. Neither ask for it nor forbid it.
+9. Whether the private directory is under version control is the operator's decision. Neither ask for it nor forbid it.
 
 ## Moving a private record into the project
 
-1. A private record moves into the project only on the engineer's command.
-2. The engineer names where it goes. Where the engineer names no place, ask, through the selection interface.
+1. A private record moves into the project only on the operator's command.
+2. The operator names where it goes. Where the operator names no place, ask, through the selection interface.
 3. Before the move, name the record and its destination, and ask, through the selection interface, whether to move it. The move publishes it to every reader of the repository.
 4. Move the file with its content unchanged, and remove it from the private directory.
 5. It is then a file of the project. Where it goes under `slasher/local/`, it takes that directory's conventions from then on.
@@ -886,33 +887,33 @@ Trigger: When the engineer types `/private`, or asks to write, read, or list a p
 1. Private means kept out of the project's repository and out of the session-start read, and nothing more.
 2. It does not keep a record on the machine. A record the agent writes or reads is plain text in the session. It reaches the model provider, the local transcript, and any hook that is installed.
 
-**Why:** an engineer has material about a project that is not for the project's repository: a draft not ready to share, a note about a person, an idea not ready to be seen, or a document from someone else. Kept in the repository, it is committed and read by every reader. Kept anywhere else, the agent cannot find it. One command that records only in a fixed directory per project, read only on command, keeps it at hand without publishing it.
+**Why:** an operator has material about a project that is not for the project's repository: a draft not ready to share, a note about a person, an idea not ready to be seen, or a document from someone else. Kept in the repository, it is committed and read by every reader. Kept anywhere else, the agent cannot find it. One command that records only in a fixed directory per project, read only on command, keeps it at hand without publishing it.
 
-**How to apply:** when the engineer types `/private`, record what was given in the project's directory for its kind under `~/.local/share/slasher/`. Do only the act asked for, write nothing into the project, log nothing, and commit nothing. In a private session, write every record there until the session or the private session ends. On `/private <instruction>` or `/private session <instruction>`, carry out the instruction, then end the private session in the same reply.
+**How to apply:** when the operator types `/private`, record what was given in the project's directory for its kind under `~/.local/share/slasher/`. Do only the act asked for, write nothing into the project, log nothing, and commit nothing. In a private session, write every record there until the session or the private session ends. On `/private <instruction>` or `/private session <instruction>`, carry out the instruction, then end the private session in the same reply.
 
 # Ask-again puts the last question again
 
 Source: system/foundation/source/ask-again-puts-the-last-question-again.md
 
-Trigger: When the engineer types `/ask-again` or `/aa`, or asks for the last question again
+Trigger: When the operator types `/ask-again` or `/aa`, or asks for the last question again
 
-**Trigger:** When the engineer types `/ask-again` or `/aa`, or asks for the last question again
+**Trigger:** When the operator types `/ask-again` or `/aa`, or asks for the last question again
 
-**`/ask-again` puts the last question again, through the selection interface, whether the engineer answered it or escaped it.** The engineer escapes a question by refusing it, by stopping it to clarify, or by interrupting it. The agent does not put an escaped question again on its own, so `/ask-again` is how the engineer asks for it. An answered question is put again so the engineer can change the answer. `/aa` is its shortcut alias.
+**`/ask-again` puts the last question again, through the selection interface, whether the operator answered it or escaped it.** The operator escapes a question by refusing it, by stopping it to clarify, or by interrupting it. The agent does not put an escaped question again on its own, so `/ask-again` is how the operator asks for it. An answered question is put again so the operator can change the answer. `/aa` is its shortcut alias.
 
-**As the engineer stated it:** Ask Again shourtcut
+**As the operator stated it:** Ask Again shourtcut
 
-**As the engineer later stated it:** Ask again, of a question answered just before the work was interrupted.
+**As the operator later stated it:** Ask again, of a question answered just before the work was interrupted.
 
 **The question is put again as it was asked.** Its text, its options, and their descriptions are the same. A question that carried the decision marker carries it again, so its answer is logged as a process question.
 
-**Where the conversation since has changed a candidate, the question carries the change.** A clarification the engineer asked for can show that an option was wrong, or that one was missing. Put the question with the options as they now stand, and say in one sentence what changed.
+**Where the conversation since has changed a candidate, the question carries the change.** A clarification the operator asked for can show that an option was wrong, or that one was missing. Put the question with the options as they now stand, and say in one sentence what changed.
 
 **A new answer replaces the earlier one.** Where the work has acted on the earlier answer, redo that part of the work from the new answer.
 
 **Where no question has been put, say so, and put nothing.** Do not reach back past the last question to an earlier one.
 
-**Why:** an escaped question is not put again unasked, so that the engineer has time to digest it. The engineer then needs a short way to say *I am ready, ask me again*. An answer given in haste needs the same short way back. A fixed command keeps that request from being read as something else.
+**Why:** an escaped question is not put again unasked, so that the operator has time to digest it. The operator then needs a short way to say *I am ready, ask me again*. An answer given in haste needs the same short way back. A fixed command keeps that request from being read as something else.
 
 **How to apply:** on `/ask-again` or `/aa`, find the last question, answered or escaped. Put it again through the selection interface, as it was asked, with any change the conversation since has made to its candidates. Where a new answer differs, redo the work that followed the earlier one. Where no question has been put, say so.
 
@@ -920,13 +921,13 @@ Trigger: When the engineer types `/ask-again` or `/aa`, or asks for the last que
 
 Source: system/foundation/source/brainstorming-records-points-as-they-are-said-and-organizes-them-at-the-end.md
 
-Trigger: When the engineer starts, ends, suspends, or resumes brainstorming (`/brainstorm`)
+Trigger: When the operator starts, ends, suspends, or resumes brainstorming (`/brainstorm`)
 
-1. Brainstorming is the engineer saying points as they occur, in no order, for the agent to organize at the end. `/brainstorm start`, or a bare `/brainstorm`, starts it, and `/brainstorm end` ends it.
+1. Brainstorming is the operator saying points as they occur, in no order, for the agent to organize at the end. `/brainstorm start`, or a bare `/brainstorm`, starts it, and `/brainstorm end` ends it.
 2. Create a collection file at `/brainstorm start`, under `~/.local/share/slasher/collections/<project>/`, outside the repository, where `<project>` is the name of the project the session is in. Name it with the ISO-8601-UTC prefix alone. Write each point to it as it is said, word for word.
 3. Record a point, and do not reframe, question, answer, or act on it while brainstorming runs, even where it reads as an instruction.
-4. At `/brainstorm end`, reframe the points, and write the reframed version into the collection file, above the engineer's words, which stay as said.
-5. Where the brainstorm was begun with no kind, then write the reframed version, above the engineer's words, to a new item tagged `[brainstorm]`, which starts Recorded and stays Recorded. Ask nothing about where it goes.
+4. At `/brainstorm end`, reframe the points, and write the reframed version into the collection file, above the operator's words, which stay as said.
+5. Where the brainstorm was begun with no kind, then write the reframed version, above the operator's words, to a new item tagged `[brainstorm]`, which starts Recorded and stays Recorded. Ask nothing about where it goes.
 6. Rename the collection file for that item: its own prefix, then the item's name, as `2026-10-29T16-26-20Z-checkout-receipt.md`. The item does not name the file. Keep the file.
 7. `/brainstorm <kind>`, where the kind is `idea`, `work`, `plan`, `design`, `aspiration`, `goal`, `note`, `mistake`, and `problem`, settles the destination at the start: a new item of that kind. At the end, write to it without asking.
 8. `/brainstorm resume` reopens a collection file that has ended or is suspended. Add the new words after the earlier ones. At the next end, the new reframed version replaces the earlier one in the file, and is written to the item as an amendment.
@@ -939,21 +940,21 @@ Trigger: When the engineer starts, ends, suspends, or resumes brainstorming (`/b
 
 Source: system/foundation/source/content-is-a-progression-without-the-steps-that-serve-only-code.md
 
-Trigger: When the engineer types `/content` or `/contents`, or creates, starts, changes the state of, or concludes a content progression
+Trigger: When the operator types `/content` or `/contents`, or creates, starts, changes the state of, or concludes a content progression
 
-**Trigger:** When the engineer types `/content` or `/contents`, or creates, starts, changes the state of, or concludes a content progression
+**Trigger:** When the operator types `/content` or `/contents`, or creates, starts, changes the state of, or concludes a content progression
 
-**As the engineer stated it:** What kind of features does Slasher need to write content? For example, writing an article for a publication should happen on a branch, but an article isn't a feature or experiment. And not all writing is an article.
+**As the operator stated it:** What kind of features does Slasher need to write content? For example, writing an article for a publication should happen on a branch, but an article isn't a feature or experiment. And not all writing is an article.
 
-**As the engineer later stated it:** The kind is content. The command is "/content"
+**As the operator later stated it:** The kind is content. The command is "/content"
 
 **Content is a progression whose product is writing**, such as an article, an essay, a lesson, or a page. One kind holds all writing. Its record is titled `Content — <name>` and tagged `[content]`. Its branch is `content/<subject>`, or `content/worktree/<subject>` where it has a worktree. The the-progressions-directory-holds-one-record-per-progression rule and the a-progression-runs-on-a-branch-to-a-declared-end rule govern it, except where this rule says otherwise.
 
 **Content keeps what every progression has.** It has a branch, a record with a state line, a declared end, and the working-location selection. It takes the same state words, the same log entries, and the same confirmations of a worktree and a branch deletion. Where it is created for an item, the item takes Progression, as for a feature.
 
-**Content leaves out the steps that serve only code, because it is content.** It goes through none of the five hinges, and it has no loop record. It is not asked whether the engineer is in the loop. It is not asked for a forecast, and it is not asked the verdict question. This holds whatever the progression produces. Code written in a content progression, such as a script that builds a site, goes through none of these steps either.
+**Content leaves out the steps that serve only code, because it is content.** It goes through none of the five hinges, and it has no loop record. It is not asked whether the operator is in the loop. It is not asked for a forecast, and it is not asked the verdict question. This holds whatever the progression produces. Code written in a content progression, such as a script that builds a site, goes through none of these steps either.
 
-**As the engineer stated it:** They're left out, answering *whether the steps that serve only code are left out because the work is content, or because it produces prose instead of code*. Asked on what basis, the engineer selected *Because it is content*.
+**As the operator stated it:** They're left out, answering *whether the steps that serve only code are left out because the work is content, or because it produces prose instead of code*. Asked on what basis, the operator selected *Because it is content*.
 
 **Content has no standard phases.** The writer decides the phases of a piece, if any, and adds each one with `/phase new`.
 
@@ -963,7 +964,7 @@ Trigger: When the engineer types `/content` or `/contents`, or creates, starts, 
 
 **`/content` has no `new with phases`, and no `affirm`, `refute`, or `inconclusive`.** Content states no forecast and reaches no verdict. `/content complete` concludes it Completed.
 
-**As the engineer stated it:** Do not add these to the "/content" command: new with phases; affirm, refute, inconclusive. Include: defer, suspend, discontinue, obsolete, supersede, abandon
+**As the operator stated it:** Do not add these to the "/content" command: new with phases; affirm, refute, inconclusive. Include: defer, suspend, discontinue, obsolete, supersede, abandon
 
 **`/contents` and `/content list` list the current content**, as `/features` lists the current features, under the a-printed-list-of-records-is-formatted-as-a-table-or-as-a-list-of-rows rule.
 
@@ -975,13 +976,13 @@ Trigger: When the engineer types `/content` or `/contents`, or creates, starts, 
 
 **Where the `prose` package is not active, `/content complete` offers no review**, and concludes the content as any progression without a forecast concludes.
 
-**As the engineer stated it:** When it's time for a review, ask the user which type of review. And: Yes ordinarily, but the user can still escape the review. And: Offered by /content complete
+**As the operator stated it:** When it's time for a review, ask the user which type of review. And: Yes ordinarily, but the user can still escape the review. And: Offered by /content complete
 
 **Why:** writing belongs on a branch, with a record and a declared end, as code does. The steps that design code from its use site have nothing to act on in a piece of writing, and a forecast and a verdict do not apply to it. A review takes the place of the tests that a merge of code waits for.
 
 **How to apply:** on `/content`, read the subcommand, and act as `/feature` does for the same subcommand, with the content kind's title, tag, and branch name. Ask only the working location, when the content is started. On `/content complete`, offer the review where `prose` is active, and wait for its suggestions to be settled before the merge, unless the writer leaves the review.
 
-**As the engineer stated it:** The "no review" option comes first when concluding content progressions
+**As the operator stated it:** The "no review" option comes first when concluding content progressions
 
 # Dated artifacts are prefixed with an ISO 8601 UTC datetime, and system rules are not
 
@@ -1069,7 +1070,7 @@ Trigger: When writing a date or a time into a file, a file name, or a printed li
 
 Source: system/foundation/source/disclosure-is-the-one-reason-to-edit-a-historical-record.md
 
-Trigger: When about to edit a historical record (a log entry, work session record, progression record, or completed migration record), or when the engineer says a record discloses something it should not
+Trigger: When about to edit a historical record (a log entry, work session record, progression record, or completed migration record), or when the operator says a record discloses something it should not
 
 1. A historical record states what was true when it was written.
 2. Historical records include log entries, work session records, experiment records, feature records, and completed migration records.
@@ -1085,8 +1086,8 @@ Trigger: When about to edit a historical record (a log entry, work session recor
 2. Another party's project, client, or repository, named only incidentally, is not the project's to publish.
 3. A path, hostname, or machine layout describing someone's environment rather than the work is not the project's to publish.
 4. A credential, key, or token is not the project's to publish, and is a security matter first.
-5. Anything the engineer says should not be there is not the project's to publish.
-6. The engineer, not the agent, is the authority on what should not be there. Do not scrub a record on a guess.
+5. Anything the operator says should not be there is not the project's to publish.
+6. The operator, not the agent, is the authority on what should not be there. Do not scrub a record on a guess.
 7. Judge a record's reach as beyond its repository, since repositories are public and rules are installed on other people's machines.
 
 ## Reduce resolution rather than falsify
@@ -1103,17 +1104,17 @@ Trigger: When about to edit a historical record (a log entry, work session recor
 ## What this does not reach
 
 1. The correction does not reach the git history or any component repository the content was published to.
-2. Rewriting that history is the engineer's decision, not a consequence of this rule.
-3. When a correction is made, tell the engineer what the edit did and did not accomplish. Say that the git history and any component repository still hold the removed content.
+2. Rewriting that history is the operator's decision, not a consequence of this rule.
+3. When a correction is made, tell the operator what the edit did and did not accomplish. Say that the git history and any component repository still hold the removed content.
 4. Log the edit as a decision, stating that the record was changed after the fact and on what grounds.
 
 # Estimate-confidence gives the agent's confidence of proceeding unattended
 
 Source: system/foundation/source/estimate-confidence-gives-the-agents-confidence-of-proceeding-unattended.md
 
-Trigger: When the engineer types `/estimate-confidence` or `/%`, or asks for the agent's confidence of proceeding unattended
+Trigger: When the operator types `/estimate-confidence` or `/%`, or asks for the agent's confidence of proceeding unattended
 
-**Trigger:** When the engineer types `/estimate-confidence` or `/%`, or asks for the agent's confidence of proceeding unattended
+**Trigger:** When the operator types `/estimate-confidence` or `/%`, or asks for the agent's confidence of proceeding unattended
 
 **`/estimate-confidence` gives the agent's confidence of concluding the work under way on its own, from where the work stands.** `/%` is its alias. The work is the one the conversation is on, found as `/next?` finds it. Where that is not clear, ask which, through the selection interface. Where no work is under way, say so.
 
@@ -1129,7 +1130,7 @@ Trigger: When the engineer types `/estimate-confidence` or `/%`, or asks for the
 
 **Below the figures, say what raises It'll work and what lowers Your approval**, each as a short list of what remains in the work. Change nothing. The command reports, and it does not switch the work to unattended or ask whether to.
 
-**Why:** the engineer can ask, at any point in the work, how far the agent could be trusted to go on alone, in the same terms the work was started in.
+**Why:** the operator can ask, at any point in the work, how far the agent could be trusted to go on alone, in the same terms the work was started in.
 
 **How to apply:** on `/estimate-confidence` or `/%`, estimate the figures for the rest of the work under way, print them with their sentences, add the warning line where it applies, list what drives the two figures, and stop.
 
@@ -1137,13 +1138,13 @@ Trigger: When the engineer types `/estimate-confidence` or `/%`, or asks for the
 
 Source: system/foundation/source/item-status-reports-an-items-state-what-exists-and-what-is-left.md
 
-Trigger: When the engineer types `/item status`, or asks for the status of an item
+Trigger: When the operator types `/item status`, or asks for the status of an item
 
-**Trigger:** When the engineer types `/item status`, or asks for the status of an item
+**Trigger:** When the operator types `/item status`, or asks for the status of an item
 
 **`/item status` reports the status of one item.** A bare `/item status` reports on the current item, which is the one item whose `**State:**` line reads Active. Where no item is Active, or more than one is, ask which item is meant, through the selection interface, each Active item an option where there are any.
 
-**As the engineer stated it:** A "status" subcommand for item. Bare, it gives the status of the current item. Otherwise, it receives an item identifier.
+**As the operator stated it:** A "status" subcommand for item. Bare, it gives the status of the current item. Otherwise, it receives an item identifier.
 
 **`/item status <item>` reports on the item the identifier names.** An identifier is any of three forms:
 
@@ -1153,7 +1154,7 @@ Trigger: When the engineer types `/item status`, or asks for the status of an it
 
 **Where the identifier names no item, say so, and report nothing.** Where words match more than one item's title, ask which, through the selection interface, each match an option. Where a number is given and no list of items was printed in the session, say so, and report nothing.
 
-**Name the item before the report**, by its title, so the engineer can see which item the identifier named. This matters most for a number, which the engineer typed from a list that may have changed.
+**Name the item before the report**, by its title, so the operator can see which item the identifier named. This matters most for a number, which the operator typed from a list that may have changed.
 
 **The report gives the item's state, what of it exists, and what is left.** Each is a short list item, under the a-response-is-clarified-twice-before-it-is-sent rule and the an-answer-is-a-list-and-prose-must-justify-itself rule:
 
@@ -1162,13 +1163,13 @@ Trigger: When the engineer types `/item status`, or asks for the status of an it
 - **What is left:** each thing the item asks for that does not exist yet, and any decision it waits on.
 - **Ready to conclude:** yes or no, last. Where no, name what stands in the way. An item is ready to conclude when everything it asks for exists and no decision it needs is open.
 
-**As the engineer later stated it:** "/status" invoked on either an item or a progression includes in the output whether it's ready to be concluded
+**As the operator later stated it:** "/status" invoked on either an item or a progression includes in the output whether it's ready to be concluded
 
 **Read the item and the work when the command is typed, never from memory.** The item's content is point-in-time. What exists is read from the project as it now stands.
 
-**The report changes nothing.** It writes no record, changes no state, and offers no state change. Concluding the item is the engineer's to ask for. *Ready to conclude* states a fact, and is not an offer to conclude.
+**The report changes nothing.** It writes no record, changes no state, and offers no state change. Concluding the item is the operator's to ask for. *Ready to conclude* states a fact, and is not an offer to conclude.
 
-**Why:** the engineer often asks where one item stands, as *#6 status*. One subcommand answers it the same way each time: which item, its state, what exists, and what is left.
+**Why:** the operator often asks where one item stands, as *#6 status*. One subcommand answers it the same way each time: which item, its state, what exists, and what is left.
 
 **How to apply:** on `/item status`, find the item from the identifier, or the one Active item where none was given. Name it, then give its state, what exists, what is left, and whether it is ready to conclude, each as a short list item.
 
@@ -1176,24 +1177,24 @@ Trigger: When the engineer types `/item status`, or asks for the status of an it
 
 Source: system/foundation/source/next-takes-the-next-step-of-the-work-under-way.md
 
-Trigger: When the engineer types `/next`, `/next`, or `/next?`, or asks what is next
+Trigger: When the operator types `/next`, `/next`, or `/next?`, or asks what is next
 
-1. `/next?` asks what the next step is, as the engineer asking *What's next?* would. `/next` takes it, as the engineer saying *proceed* would. `/proceed` and `/.` are aliases of `/next`.
+1. `/next?` asks what the next step is, as the operator asking *What's next?* would. `/next` takes it, as the operator saying *proceed* would. `/proceed` and `/.` are aliases of `/next`.
 2. The work under way is any work with steps still to take: a plan's unchecked tasks, a progression's phases, an outcome's design hinges, a list of steps the agent gave, a procedure part done. Interrupted work is still under way, and `/next` resumes it where it stopped. The next step is the first not yet taken.
 3. On `/next?`, name the next step, or the step where interrupted work stopped, and what it would do, in a sentence or two, and do not take it.
 4. On `/next`, take the next step and nothing beyond it, then stop. Where the agent is suggesting an action, one its last response offered, that action is the next step.
 5. Follow the work the conversation is on. Where that is not clear, ask which, through the selection interface. Where no work is under way, say so.
-6. `/next` does not stand in for a decision or declaration a rule leaves to the engineer, such as affirming an experiment, committing on `master`, or deleting a branch. It brings the step to that decision, and asks it as the step's rule says.
+6. `/next` does not stand in for a decision or declaration a rule leaves to the operator, such as affirming an experiment, committing on `master`, or deleting a branch. It brings the step to that decision, and asks it as the step's rule says.
 
 # Package refresh and install run foundation's scripts
 
 Source: system/foundation/source/package-refresh-and-install-run-foundations-scripts.md
 
-Trigger: When the engineer asks to refresh or install Slasher's packages, as with `/packages update`, `/package update`, or `/package install`
+Trigger: When the operator asks to refresh or install Slasher's packages, as with `/packages update`, `/package update`, or `/package install`
 
-1. `/packages update [<package>...]` refreshes the installed packages from their repositories. Run foundation's `update-packages.sh` with the packages named, or none for every one. Report each package that moved and its changed rule files, as the script prints them. It rewrites `slasher/SLASHER.md` from the installed foundation, and says where `AGENTS.md` lacks the line `@slasher/SLASHER.md`. It runs the pulled installer's migrations, which ask nothing, reports what they changed, and leaves their changes uncommitted, for the engineer to commit with the update.
+1. `/packages update [<package>...]` refreshes the installed packages from their repositories. Run foundation's `update-packages.sh` with the packages named, or none for every one. Report each package that moved and its changed rule files, as the script prints them. It rewrites `slasher/SLASHER.md` from the installed foundation, and says where `AGENTS.md` lacks the line `@slasher/SLASHER.md`. It runs the pulled installer's migrations, which ask nothing, reports what they changed, and leaves their changes uncommitted, for the operator to commit with the update.
 2. `/package install` installs Slasher into the project the session is in. Run foundation's `install.sh` from that project's root. The installer asks before changing a file the project already has.
-3. Act only on the project the session is in. Refreshing or installing in another project is the engineer's to ask for there.
+3. Act only on the project the session is in. Refreshing or installing in another project is the operator's to ask for there.
 4. Never run `/package install` in the Slasher authoring source, whose root `AGENTS.md` it would change, and where it would write a Slasher project's bootstrap.
 5. Say that a refreshed or installed rule is read at the next load of the rules: a session restart, or `load rules`.
 6. Pass on what each script reports. Do not guess at the work it does.
@@ -1204,15 +1205,15 @@ Trigger: When the engineer asks to refresh or install Slasher's packages, as wit
 
 Source: system/foundation/source/packages-lists-the-installed-packages.md
 
-Trigger: When the engineer types `/packages`, or asks which packages are installed
+Trigger: When the operator types `/packages`, or asks which packages are installed
 
-**Trigger:** When the engineer types `/packages`, or asks which packages are installed
+**Trigger:** When the operator types `/packages`, or asks which packages are installed
 
 **`/packages` lists every package installed in `slasher/system/`, one row each.** `foundation` comes first, since it defines the system, and the others follow by name. A package is a directory there that holds a `README.md`. Where the project has no `slasher/` directory, as in the Slasher authoring source, read `system/` instead.
 
 **Each row is the package's name, its state, and what it is.** The state is *Active* or *Deactivated*, as the latest package set declaration records it, per the a-project-declares-which-installed-packages-are-active rule. Where no set is declared, every package is Active. What it is is the first line of prose in the package's `README.md`, below its title, cut to its first sentence.
 
-**As the engineer stated it:** "/packages" command
+**As the operator stated it:** "/packages" command
 
 **Below the table, name the package set, as `package set: default`.** Where no set is declared, print nothing below the table.
 
@@ -1236,7 +1237,7 @@ Trigger: When the engineer types `/packages`, or asks which packages are install
 
 **Read the packages and the declaration when the command is typed, never from memory.** A package installed during the session is listed, whether its rules were read or not.
 
-**Why:** the engineer asks what is installed, and what each package does, without opening each README. `/package-set` answers which are active, and `/packages` answers what each one is.
+**Why:** the operator asks what is installed, and what each package does, without opening each README. `/package-set` answers which are active, and `/packages` answers what each one is.
 
 **How to apply:** on `/packages`, read the package directories and the latest package set declaration. Print a table of name, state, and the README's first sentence, `foundation` first, then the package set's name below it where one is declared. On `/packages <package>`, carry out the act named, or ask which, offering only the acts the package can take now.
 
@@ -1244,13 +1245,13 @@ Trigger: When the engineer types `/packages`, or asks which packages are install
 
 Source: system/foundation/source/progression-status-reports-its-phases-its-state-what-exists-and-what-is-left.md
 
-Trigger: When the engineer types `/feature status`, `/experiment status`, or `/content status`, or asks for the status of a feature, an experiment, or content
+Trigger: When the operator types `/feature status`, `/experiment status`, or `/content status`, or asks for the status of a feature, an experiment, or content
 
-**Trigger:** When the engineer types `/feature status`, `/experiment status`, or `/content status`, or asks for the status of a feature, an experiment, or content
+**Trigger:** When the operator types `/feature status`, `/experiment status`, or `/content status`, or asks for the status of a feature, an experiment, or content
 
 **`/feature status` and `/experiment status` report the status of one progression.** A bare `/feature status` reports on the feature the conversation is on. Where that is not clear, it reports on the one feature whose `**State:**` line reads Active. Where no feature is Active, or more than one is, ask which feature is meant, through the selection interface, each Active feature an option where there are any. `/experiment status` does the same for an experiment, and `/content status` for content.
 
-**As the engineer stated it:** Add the "status" subcommand to implementations
+**As the operator stated it:** Add the "status" subcommand to implementations
 
 **`/feature status <feature>` reports on the feature the identifier names**, and `/experiment status <experiment>` on the experiment. An identifier is any of three forms:
 
@@ -1260,20 +1261,20 @@ Trigger: When the engineer types `/feature status`, `/experiment status`, or `/c
 
 **Where the identifier names no record of the kind, say so, and report nothing.** Where words match more than one record's title, ask which, through the selection interface, each match an option. Where a letter is given and no list of the kind was printed in the session, say so, and report nothing.
 
-**Name the progression before the report**, by its record's title, so the engineer can see which one the identifier named.
+**Name the progression before the report**, by its record's title, so the operator can see which one the identifier named.
 
 **The report gives the phases, then the state, what exists, and what is left.** The phases are what the a-phase-starts-by-stating-its-goal rule prints for a status: the phases in the record's order, the current one emphasized, and the current phase's goal. Without phases, give the question or intent. Then each of the rest is a short list item:
 
 - **State:** the word on its `**State:**` line.
 - **What exists:** each thing the progression's question or intent asks for that now exists on its branch, such as a command, a rule, or a file.
 - **What is left:** each thing it asks for that does not exist yet, and any decision it waits on.
-- **Ready to conclude:** yes or no, last. Where no, name what stands in the way. A progression is ready to conclude when its plan is done, its work is committed, the automated suite passes, and its branch merges to its upstream branch without a conflict. A progression built on the current branch has nothing to merge. For work with a forecast, the line reports these facts only, since the length of that work is the engineer's judgment.
+- **Ready to conclude:** yes or no, last. Where no, name what stands in the way. A progression is ready to conclude when its plan is done, its work is committed, the automated suite passes, and its branch merges to its upstream branch without a conflict. A progression built on the current branch has nothing to merge. For work with a forecast, the line reports these facts only, since the length of that work is the operator's judgment.
 
-**As the engineer later stated it:** "/status" invoked on either an item or a progression includes in the output whether it's ready to be concluded
+**As the operator later stated it:** "/status" invoked on either an item or a progression includes in the output whether it's ready to be concluded
 
 **Read the record, its branch, and the work when the command is typed, never from memory.**
 
-**The report changes nothing.** It writes no record, changes no state, and offers no state change. Concluding the progression is the engineer's to ask for. *Ready to conclude* states a fact, and is not an offer to conclude.
+**The report changes nothing.** It writes no record, changes no state, and offers no state change. Concluding the progression is the operator's to ask for. *Ready to conclude* states a fact, and is not an offer to conclude.
 
 **Why:** `/item status` reports where an item stands. A feature or an experiment is asked about the same way, and its phases are part of where it stands.
 
@@ -1283,7 +1284,7 @@ Trigger: When the engineer types `/feature status`, `/experiment status`, or `/c
 
 Source: system/foundation/source/projects-lists-the-registry-and-carries-out-an-instruction-in-another-project.md
 
-Trigger: When the engineer asks for the Slasher projects on this machine, or asks for an instruction to be carried out in another project, as with `/projects`, `/projects -workspace`, `/workspace`, `/system`, `/projects -system`, `/slasher-home`, `/projects -slasher-home`, or `/projects <name>`
+Trigger: When the operator asks for the Slasher projects on this machine, or asks for an instruction to be carried out in another project, as with `/projects`, `/projects -workspace`, `/workspace`, `/system`, `/projects -system`, `/slasher-home`, `/projects -slasher-home`, or `/projects <name>`
 
 1. `/projects` lists the Slasher projects registered on this machine, from within any project. Run foundation's `list-projects.sh`, which reads `~/.config/slasher/projects.toml` and, in a workspace, the workspace list, and print its report. Where there is no list, say so.
 2. `/projects -workspace <instruction>`, `/projects -system <instruction>`, `/projects -slasher-home <instruction>`, and `/projects <name> <instruction>` carry out the instruction in the workspace project, the machine's system project, the Slasher home directory, which holds the development version of Slasher, or the registered project with that name. `/workspace <instruction>` is an alias of `/projects -workspace <instruction>`, `/system <instruction>` of `/projects -system <instruction>`, and `/slasher-home <instruction>` of `/projects -slasher-home <instruction>`.
@@ -1291,7 +1292,7 @@ Trigger: When the engineer asks for the Slasher projects on this machine, or ask
 4. Where the script fails, report its message and do nothing more. It fails where `slasher.toml` or `system-project.toml` is missing, where `~/.config/slasher/slasher-home.toml` declares no Slasher home directory, and where no registered project, or more than one, has the name. On a machine that declares no Slasher home directory, `-slasher-home` does not resolve to a project.
 5. Before acting, run the target's loader from the target's root: `slasher/system/foundation/load-rules.sh`, or `system/foundation/load-rules.sh` where the target has no `slasher/` directory. Follow the rules it prints for the act.
 6. Carry out the instruction under the target's root, by the target's conventions. Report what was done and where.
-7. A commit in the target waits for the engineer's selection, whatever the current project allows.
+7. A commit in the target waits for the operator's selection, whatever the current project allows.
 8. With a target and no instruction, print the target's root, and act on nothing.
 9. The registry, `slasher.toml`, `system-project.toml`, and `slasher-home.toml` are per-machine and stay outside every repository. Do not change them or the workspace list. Write no project's name into the project the session is in.
 10. The workspace list is `projects.toml` in the workspace project's local directory. It is the one list inside a repository. Read it where `slasher.toml`, in the shared parent directory of a project and its workspace project, names a workspace project. It is added to the registry, and a project in both is listed once.
@@ -1302,25 +1303,25 @@ Trigger: When the engineer asks for the Slasher projects on this machine, or ask
 
 Source: system/foundation/source/pros-and-cons-gives-each-option-of-the-last-question-with-its-pros-and-cons.md
 
-Trigger: When the engineer types `/pros-and-cons` or `/??`, or asks for the pros and cons of the last question's options
+Trigger: When the operator types `/pros-and-cons` or `/??`, or asks for the pros and cons of the last question's options
 
-**Trigger:** When the engineer types `/pros-and-cons` or `/??`, or asks for the pros and cons of the last question's options
+**Trigger:** When the operator types `/pros-and-cons` or `/??`, or asks for the pros and cons of the last question's options
 
 **`/pros-and-cons` gives each option of the last question with its pros and cons.** The last question is the one the agent last put through the selection interface, answered or escaped. `/??` is its shortcut alias, and does exactly what it does. It is in the PROCESS command domain, so `/pros-and-cons help` says that the command takes no `help`, and names `/process help`.
 
-**As the engineer stated it:** A Pros and Cons command that refers to the last question. It pairs with ask-again.
+**As the operator stated it:** A Pros and Cons command that refers to the last question. It pairs with ask-again.
 
 **The answer leads with the trade between the options, in a sentence or two.** It says what one option gains and the other gives up, in plain words. Then each option follows under its label, as the question showed it, with a **Pros** list and a **Cons** list.
 
-**Each pro and each con is a fact about what the option does or causes.** It could be false, and it names a concrete effect, such as a file changed, a case caught or missed, or work the engineer must do. It is not a judgment of the option, such as *simpler* or *cleaner*, where the fact behind the judgment can be given instead. Give the cons as plainly as the pros. An option that is the agent's recommendation gets no softer cons.
+**Each pro and each con is a fact about what the option does or causes.** It could be false, and it names a concrete effect, such as a file changed, a case caught or missed, or work the operator must do. It is not a judgment of the option, such as *simpler* or *cleaner*, where the fact behind the judgment can be given instead. Give the cons as plainly as the pros. An option that is the agent's recommendation gets no softer cons.
 
-**Words after the command say what the engineer wants weighed.** `/pros-and-cons the printed list` weighs that option first. Answer those words first, then give the rest.
+**Words after the command say what the operator wants weighed.** `/pros-and-cons the printed list` weighs that option first. Answer those words first, then give the rest.
 
 **Where the last question held several questions, give each one's options**, each under its own question. Where no question has been put, say so, and give nothing.
 
-**The command does not put the question again.** It answers, and stops. `/ask-again` puts the question again, once the engineer has weighed it. The two are used together: escape the question, read its pros and cons, then `/ask-again`.
+**The command does not put the question again.** It answers, and stops. `/ask-again` puts the question again, once the operator has weighed it. The two are used together: escape the question, read its pros and cons, then `/ask-again`.
 
-**Why:** a question asks the engineer to decide between options whose effects the option's description can only name. The engineer who cannot decide needs to see what each option gains and gives up, not the agent's account of the question or its preference. Facts the engineer can check let the engineer decide, where a recommendation asks the engineer to defer.
+**Why:** a question asks the operator to decide between options whose effects the option's description can only name. The operator who cannot decide needs to see what each option gains and gives up, not the agent's account of the question or its preference. Facts the operator can check let the operator decide, where a recommendation asks the operator to defer.
 
 **How to apply:** on `/pros-and-cons` or `/??`, find the last question. Lead with the trade between its options. Then give each option's pros and cons as lists of facts, answering any words typed after the command first. Put nothing again, and stop.
 
@@ -1377,7 +1378,7 @@ Trigger: When writing or changing a rule file
 5. Terminology rules are the purest case. Each is an X-not-Y substitution (controls-not-factories, name-concepts-literally-not-by-analogy-code-or-jargon rule) that swaps a word to swap the concept it installs.
 6. Terminology rules do not change what the code does.
 7. The same purpose recurs under other packages through other levers. The `git` subject-first commit-message rule is a mindset rule reached through grammar (passive voice, indicative mood).
-8. That rule states what changed about the code, not what the engineer did, because centering the engineer reinforces anthropocentrism.
+8. That rule states what changed about the code, not what the operator did, because centering the operator reinforces anthropocentrism.
 9. A rule's reach can exceed the artifact. The no-slang rule extends to conversation with the user, because the mindset it preserves lives in the person.
 10. When writing or evaluating a rule, first ask *"what stance does this establish?"*. Do not ask only *"what does it standardize?"*.
 11. Place a rule in a package by the surface it acts on.
@@ -1412,7 +1413,7 @@ Slasher installed at slasher/system/ — 5 packages: foundation, language, testi
 4. Nothing prints a fixed list.
 5. The notice reports the install and nothing more. It names no experiment or feature. The status line's second line shows one that has not concluded, and `/current` lists every one.
 6. The notice has no close of its own. It ends with what it reports. The startup display's load line, after it in the same message, says when the rules load and that `/load` loads them now. It is left out where Claude Code was started with `/load`.
-7. Something the engineer types is required in any case, since the agent produces nothing until the engineer speaks.
+7. Something the operator types is required in any case, since the agent produces nothing until the operator speaks.
 8. This gives up a contentless foil word whose only effect came through the hook's channel. So that channel is no longer testable from ordinary use.
 9. The trade of observability for legibility is deliberate.
 10. The notice says `installed`, never `loaded`.
@@ -1420,7 +1421,7 @@ Slasher installed at slasher/system/ — 5 packages: foundation, language, testi
 12. The read instruction describes what the session does next, and reports no read.
 13. Call it the session-start notice, not the load notice.
 14. The status line reports the system active, a claim about the configuration rather than the agent.
-15. The notice is plain text. The harness renders `systemMessage` literally, so markup reaches the engineer as punctuation.
+15. The notice is plain text. The harness renders `systemMessage` literally, so markup reaches the operator as punctuation.
 16. The notice carries no mark of its own. The startup display, which holds it, leads the same message, taken from `startup-display.sh message` (see the the-startup-display-prints-as-the-session-starts rule).
 17. Put no quotation marks, and no lone backslash, in anything the hook emits.
 18. `printf` interpolates the notice and the instruction into a JSON string with no escaping.
@@ -1431,7 +1432,7 @@ Slasher installed at slasher/system/ — 5 packages: foundation, language, testi
 ## The read instruction
 
 1. The same hook carries the read instruction to the agent on a separate channel.
-2. The notice goes in `systemMessage`, for the engineer.
+2. The notice goes in `systemMessage`, for the operator.
 3. The instruction goes in `hookSpecificOutput.additionalContext`, which reaches the agent and is never displayed.
 4. They are different texts for different readers.
 5. The read is unconditional. The apparent size of the first request is not a reason to defer it.
@@ -1444,7 +1445,7 @@ Slasher installed at slasher/system/ — 5 packages: foundation, language, testi
 12. Name the other working directories, as not read as binding rules at session start.
 13. Do not print the startup display.
 14. Print no package count.
-15. Then wait for the engineer's request.
+15. Then wait for the operator's request.
 16. After a compaction, the instruction opens by saying the rules now survive only as the compaction's summary, and that the loader is to be run again before the next act. The hook reads the event's source from its input. A start, a resume, and a clear get the instruction unchanged.
 17. The instruction carries the core rules after it, the rules `foundation/core-rules` names, each as the loader prints it, under a line saying they hold before the read, which still runs in full. The core holds only the rules that shape the first answer, so the whole of what the hook gives the agent stays within 10,000 characters, the most a hook can give. The hook escapes their quotation marks and backslashes.
 18. `load rules` asks for exactly that read and nothing more. The startup display's load line names `/load`, and the instruction names both. `/load`, its skill, typed `/load` or `/slasher:load`, is the same command. It follows the instruction `session-start.sh instruction` prints, the one text both follow.
@@ -1467,7 +1468,7 @@ slasher · master · uncommitted changes · untracked files · unpushed commits 
 
 2. The repository name leads, in bold. The bold is a terminal escape sequence the harness passes through.
 3. The bold repository name is the only emphasis on the line.
-4. A middle dot separates the engineer's segments.
+4. A middle dot separates the operator's segments.
 5. The Slasher segment trails after a double colon, which separates and does nothing else. So the segment reads as an annotation on the line.
 6. The Slasher segment is one word, with no package count.
 7. Presence is read from disk, by the same README test the notice uses.
@@ -1500,8 +1501,8 @@ slasher · master · uncommitted changes · untracked files · unpushed commits 
 4. `install.sh` warns when git ignores `.claude/settings.json` or the plugin and the file is not tracked, and prints how to correct it.
 5. The fix is `.claude/*` with `!.claude/settings.json` and `!.claude/skills/`, since git cannot re-include a file inside an excluded directory.
 6. The fix keeps `.claude/settings.local.json` ignored.
-7. A project-level `statusLine` replaces the engineer's own, so the script renders the directory and branch too.
-8. `install.sh` never merges into an existing `.claude/settings.json`. It prints the block, or the hook entries to remove where the file still runs the session-start scripts, and leaves the decision to the engineer.
+7. A project-level `statusLine` replaces the operator's own, so the script renders the directory and branch too.
+8. `install.sh` never merges into an existing `.claude/settings.json`. It prints the block, or the hook entries to remove where the file still runs the session-start scripts, and leaves the decision to the operator.
 
 ## There is no opt-out
 
@@ -1560,8 +1561,8 @@ Trigger: When creating an item, changing an item's state or content, or answerin
 36. Every item carries a `**State:**` line from the moment it is written, holding one of the words below and no other. Absence is not a state, and an item without the line is a defect.
 37. Start an idea, an improvement, a plan, a work item, a rework item, a correction, a mistake, and a problem **Open**. **Open** means the work has not started, whether its thinking is settled or not. A kind not named here starts Open and concludes Realized.
 38. Make an item **Active** when its work starts. **Active** is the in-progress state.
-39. Start a goal, an aspiration, a design, a note, and a brainstorm **Recorded**. A design, a note, and a brainstorm stay Recorded. Make a goal or an aspiration Active from Recorded where the engineer asks, or leave it Recorded.
-40. **Realized** — what it describes exists. An idea, an improvement, a plan, a goal, and an aspiration conclude Realized. A goal or an aspiration is Realized only when the engineer says so.
+39. Start a goal, an aspiration, a design, a note, and a brainstorm **Recorded**. A design, a note, and a brainstorm stay Recorded. Make a goal or an aspiration Active from Recorded where the operator asks, or leave it Recorded.
+40. **Realized** — what it describes exists. An idea, an improvement, a plan, a goal, and an aspiration conclude Realized. A goal or an aspiration is Realized only when the operator says so.
 41. **Deferred** — kept to do later, with no date and no one working toward it.
 42. An item merely waiting its turn is not **Deferred**. It carries `**Waits for:**` and whatever state its thinking has reached.
 43. **Suspended** — paused, not ended.
@@ -1569,7 +1570,7 @@ Trigger: When creating an item, changing an item's state or content, or answerin
 45. **Abandoned** — dropped by decision.
 46. **Obsolete** — it lost its relevance over time, as the work moved past it with no one deciding. Where a decision dropped it, it is **Abandoned**. Any item that changes state takes it.
 47. **Discontinued** — stopped, with no plan to do it. It is not current work, so the list of current items leaves it out. Deferred is kept to do later, and Discontinued has no plan to do it.
-48. Take back any state but Open, Active, and Recorded with resume, to Open or Active as the engineer's words say. Where they do not say which, ask. Conclude an item whose work is done on an experiment's branch when the work is done, in its kind's concluding state. Do not wait for the merge, and name the branch.
+48. Take back any state but Open, Active, and Recorded with resume, to Open or Active as the operator's words say. Where they do not say which, ask. Conclude an item whose work is done on an experiment's branch when the work is done, in its kind's concluding state. Do not wait for the merge, and name the branch.
 49. At each change of state, change the `**State:**` line. Do not rename the file.
 50. At each change of state, write the log entry.
 51. An item tagged `[work]` is a piece of work to be done.
@@ -1584,10 +1585,10 @@ Trigger: When creating an item, changing an item's state or content, or answerin
 60. Answer a question that runs against what an item settled, and record the change.
 61. Do not refuse to answer until the item is amended.
 62. Reconcile a settled item; never regenerate it. Where one item names another as what it realizes, the named item is the source of truth. Reconcile it; never regenerate it from the work downstream.
-63. Where the engineer asks for an item to be concluded and names no state, put the concluding states the item can take to the engineer through the selection interface. Do not choose the state, and do not conclude the item before the engineer selects one. *Conclude that item* names no state. *That item is done* names one. The progressions rule asks the same for a progression concluded with no state named. *Complete that item* names its kind's concluding state.
+63. Where the operator asks for an item to be concluded and names no state, put the concluding states the item can take to the operator through the selection interface. Do not choose the state, and do not conclude the item before the operator selects one. *Conclude that item* names no state. *That item is done* names one. The progressions rule asks the same for a progression concluded with no state named. *Complete that item* names its kind's concluding state.
 64. **Progression** — when a progression, such as a feature, an experiment, or an implementation, is created for an item, the item takes Progression. The progression carries the item's work, and the two records name each other. It is a current item, and its progression is listed as current work too.
-65. When the progression is Completed or Affirmed, the item takes its kind's concluding state. When it reaches another concluding state, or is set aside, ask the engineer what state the item takes.
-66. An item started directly, where the engineer asks to start it or do it without naming a kind, takes an implementation: titled `Implementation — <name>`, tagged `[implementation]`, on an `implementation/<subject>` branch. A request that names a kind creates a progression of that kind. `/item start` and `/start` make an item Active and create no progression.
+65. While a progression carries an item's work, the item holds what the work should produce: design and analysis. A design decision, one that would still matter after the branch is deleted, goes on the item as a dated Settled resolution, even when made during the progression, noting that. A point that settles nothing goes in the item's body, and new work becomes a new item. Each fact is written in one place, and the other record points to it. At the conclusion, the item takes a closing line naming the progression's concluding state and its path. When the progression is Completed or Affirmed, the item takes its kind's concluding state. When it reaches another concluding state, or is set aside, ask the operator what state the item takes.
+66. An item started directly, where the operator asks to start it or do it without naming a kind, takes an implementation: titled `Implementation — <name>`, tagged `[implementation]`, on an `implementation/<subject>` branch. A request that names a kind creates a progression of that kind. `/item start` and `/start` make an item Active and create no progression.
 
 # The log records why work was abandoned, and never says undone work was done
 
@@ -1603,7 +1604,7 @@ Trigger: When writing a log entry, especially one recording abandoned work
 
 1. When work is abandoned, write the entry as the decision to stop and the reasoning given for it.
 2. Where no reason was given, the entry says so.
-3. Write no reason that was not given. An agent's reading of why the engineer stopped is not the engineer's reason.
+3. Write no reason that was not given. An agent's reading of why the operator stopped is not the operator's reason.
 4. Say plainly that nothing merged.
 5. Say plainly where the work was.
 6. Do not carry the work that was not concluded: not the unexecuted plan, the unrun increments, or the unbuilt design.
@@ -1654,13 +1655,13 @@ Trigger: When writing a record under local/logs/ or deciding which directory a n
 
 Source: system/foundation/source/the-open-command-opens-a-named-record-in-its-default-application.md
 
-Trigger: When the engineer types `/open`, or asks for a record they name to be opened
+Trigger: When the operator types `/open`, or asks for a record they name to be opened
 
-**Trigger:** When the engineer types `/open`, or asks for a record they name to be opened
+**Trigger:** When the operator types `/open`, or asks for a record they name to be opened
 
-**As the engineer stated it:** Create an "/open" command. It receives a record descriptor, and opens its file in the default application.
+**As the operator stated it:** Create an "/open" command. It receives a record descriptor, and opens its file in the default application.
 
-**`/open <record>` opens the record the words name, in the default application for its kind of file**, by its full, absolute path. Open it with `open` on macOS, and `xdg-open` on Linux. Where no such command is found, say so, and print the path so the engineer can open it by hand. A record is any record the agent writes under `slasher/local/`: an item, a progression record, a rule, a log entry, a journal entry, a work session record, a loop record, or a migration record.
+**`/open <record>` opens the record the words name, in the default application for its kind of file**, by its full, absolute path. Open it with `open` on macOS, and `xdg-open` on Linux. Where no such command is found, say so, and print the path so the operator can open it by hand. A record is any record the agent writes under `slasher/local/`: an item, a progression record, a rule, a log entry, a journal entry, a work session record, a loop record, or a migration record.
 
 **The words name a record in one of four ways.**
 
@@ -1675,9 +1676,9 @@ Trigger: When the engineer types `/open`, or asks for a record they name to be o
 
 **Where the words match no record, say so, and open nothing.** Where an ordinal is given and no list of records was printed in the session, say so, and open nothing.
 
-**As the engineer later stated it:** For #2 and #3, they should act on either the last record or the last text that was generated and being worked on.
+**As the operator later stated it:** For #2 and #3, they should act on either the last record or the last text that was generated and being worked on.
 
-**Where no words were typed, open the last thing worked on: the more recent of the most recent principal record and the last text the agent generated that the engineer is working on.** The principal record is the one the a-reply-that-writes-a-record-ends-with-the-records-path rule names, and `/record open` opens the same one. The text is a piece the agent wrote in the chat and the engineer is working on, such as a draft under review. It is not every reply.
+**Where no words were typed, open the last thing worked on: the more recent of the most recent principal record and the last text the agent generated that the operator is working on.** The principal record is the one the a-reply-that-writes-a-record-ends-with-the-records-path rule names, and `/record open` opens the same one. The text is a piece the agent wrote in the chat and the operator is working on, such as a draft under review. It is not every reply.
 
 1. Where the more recent is the record, open it as `/record open` does.
 2. Where the more recent is text already in a file, open that file.
@@ -1688,7 +1689,7 @@ After the open, say what was opened, in one line, with its path: from the projec
 
 **`/open` is in the RECORD command domain.** `/record help` prints its help. `/open help` says that this command takes no `help`, names `/record help`, and does nothing more.
 
-**Why:** the engineer often wants to read or edit a record that is not the one just written, such as one a list just showed. `/record open` opens only the most recent principal record, and finding any other record takes a search. A bare `/open` most often means the thing just worked on, which can be a draft that is not a record.
+**Why:** the operator often wants to read or edit a record that is not the one just written, such as one a list just showed. `/record open` opens only the most recent principal record, and finding any other record takes a search. A bare `/open` most often means the thing just worked on, which can be a draft that is not a record.
 
 **How to apply:** on `/open`, find the record the words name, and open it with the platform's command. Where the words name none, or more than one, say so or ask, as above. With no words, open the more recent of the last principal record and the last text being worked on.
 
@@ -1696,17 +1697,17 @@ After the open, say what was opened, in one line, with its path: from the projec
 
 Source: system/foundation/source/the-print-command-prints-the-last-record-or-text-worked-on.md
 
-Trigger: When the engineer types `/print`, or asks for the last record or text worked on to be printed
+Trigger: When the operator types `/print`, or asks for the last record or text worked on to be printed
 
-**Trigger:** When the engineer types `/print`, or asks for the last record or text worked on to be printed
+**Trigger:** When the operator types `/print`, or asks for the last record or text worked on to be printed
 
-**As the engineer stated it:** "/print" should print the last record.
+**As the operator stated it:** "/print" should print the last record.
 
-**As the engineer later stated it:** For #2 and #3, they should act on either the last record or the last text that was generated and being worked on.
+**As the operator later stated it:** For #2 and #3, they should act on either the last record or the last text that was generated and being worked on.
 
-**As the engineer later stated it:** Do #2 with the same reasoning as the "/open" command.
+**As the operator later stated it:** Do #2 with the same reasoning as the "/open" command.
 
-**A bare `/print` prints the last thing worked on: the more recent of the most recent principal record and the last text the agent generated that the engineer is working on.** The principal record is the one the a-reply-that-writes-a-record-ends-with-the-records-path rule names, and `/record print` prints the same one. The text is a piece the agent wrote in the chat and the engineer is working on, such as a draft under review. It is not every reply.
+**A bare `/print` prints the last thing worked on: the more recent of the most recent principal record and the last text the agent generated that the operator is working on.** The principal record is the one the a-reply-that-writes-a-record-ends-with-the-records-path rule names, and `/record print` prints the same one. The text is a piece the agent wrote in the chat and the operator is working on, such as a draft under review. It is not every reply.
 
 1. Where the more recent is the record, print it as `/record print` does: its contents as the file now stands, under a line naming its path from the project root.
 2. Where the more recent is text already in a file, print that file's contents as the file now stands, under a line naming its path.
@@ -1719,7 +1720,7 @@ Trigger: When the engineer types `/print`, or asks for the last record or text w
 
 **`/print` is in the RECORD command domain.** `/record help` prints its help. `/print help` says that this command takes no `help`, names `/record help`, and does nothing more.
 
-**Why:** the engineer often wants to read again the thing just worked on, in full, in the chat. That thing can be a record or a draft that is not a record. A bare `/print` most often means the thing just worked on, as a bare `/open` does, so the two commands choose it the same way.
+**Why:** the operator often wants to read again the thing just worked on, in full, in the chat. That thing can be a record or a draft that is not a record. A bare `/print` most often means the thing just worked on, as a bare `/open` does, so the two commands choose it the same way.
 
 **How to apply:** on a bare `/print`, take the more recent of the last principal record and the last text being worked on, and print it as it now stands. With words, print the record they name.
 
@@ -1736,23 +1737,24 @@ Trigger: When creating or starting an experiment, a feature, or content, or writ
 5. An experiment is tagged `[experiment]`, a feature `[feature]`, and a piece of writing, called content, `[content]`. A progression created directly, with no kind, is tagged `[progression]`, or `[implementation]` where `/implementation` created it. These are ordinary square-bracket tags (see the a-record-may-be-categorized-with-square-bracket-tags rule).
 6. The tags name what the work is. No rule reads them to decide how the work runs, except `[content]`. Content leaves out the steps that serve only code, as the content-is-a-progression-without-the-steps-that-serve-only-code rule says.
 7. Any kind opens with a question or an intent, whichever the work has.
-8. No forecast question is asked. The work states a forecast only where the engineer gives one without being asked.
+8. No forecast question is asked. The work states a forecast only where the operator gives one without being asked.
 9. Whether the work reaches a verdict is asked at the end, of work with a forecast only, and recorded as a confirmation. The lifecycle reads both. Neither follows from the kind, or from whether the work opens with a question or an intent.
 
 ## The record
 
 1. Open with the **Question** or the **Intent**.
-2. Then give the setup: a `**State:**` line, the upstream branch it merges into, the progression branch, its base, the working location chosen when the progression is started, and the forecast where the engineer gives one. Add whether it reaches a verdict at the end.
+2. Then give the setup: a `**State:**` line, the upstream branch it merges into, the progression branch, its base, the working location chosen when the progression is started, and the forecast where the operator gives one. Add whether it reaches a verdict at the end.
 3. The upstream branch is `master` or another topic branch.
 4. The setup also includes a `**Tags:**` line carrying `[experiment]`, `[feature]`, `[content]`, `[progression]`, or `[implementation]`.
 5. Work with a forecast states it, what is expected to happen, before the work.
 6. As the work proceeds, it records what actually happened against the forecast.
 7. It then records the findings and any post-hoc misses, including outcomes the forecast did not account for.
-8. Work without a forecast records no comparison against one, and no findings or misses. It concludes Completed, unless the engineer concludes it with a verdict word.
+8. Work without a forecast records no comparison against one, and no findings or misses. It concludes Completed, unless the operator concludes it with a verdict word.
 9. Every record carries the confirmations the lifecycle required, so the work's authority is auditable.
 10. Every record carries these: the working-location selection and the attended-or-unattended selection, each at the progression's start, and the verdict selection at the end where the work has a forecast.
 11. Every record also carries these: adding a worktree to work already under way, and branch deletion with worktree removal.
 12. Work that reaches a verdict also records the affirmation declaration, concluding a superseded progression, and merging untested code.
+13. Where the progression carries an item's work, it holds how the work went: the plan, the location, participation, confirmations, checks, tests, and the means of building and checking. A design decision goes on the item, even when made during the progression. *What happened* names it in a line, points to the item, and says what was redone where it changes work already on the branch. Each fact is written in one place.
 
 ## The state
 
@@ -1776,14 +1778,14 @@ Trigger: When creating or starting an experiment, a feature, or content, or writ
     - **Abandoned**: dropped before concluding, by decision. It is not merged, and the record is kept.
 11. The concluding words are these, and any progression takes any of them, whether or not it has a forecast.
     - **Completed**: integrated into the upstream branch. It is the ordinary conclusion.
-    - **Affirmed**: the question held, or the intent was met, as forecast where there is one. The engineer declares it.
+    - **Affirmed**: the question held, or the intent was met, as forecast where there is one. The operator declares it.
     - **Refuted**: the question was disproven, or the intent was not met.
     - **Inconclusive**: it ran and gave no clear verdict either way.
-12. The engineer concludes a progression Affirmed, Refuted, or Inconclusive with `affirm`, `refute`, or `inconclusive`. `complete` concludes work without a forecast as Completed. Where the work has a forecast, ask which concluding word it takes.
-13. Where the progression is created for an item, make the item Progression, and name each record in the other. An item started directly, without a kind named, takes an implementation, as the the-items-directory-holds-one-file-per-item rule says. When the progression is Completed or Affirmed, conclude the item in its kind's concluding state. Otherwise, at its conclusion or when it is set aside, ask the engineer what state the item takes.
+12. The operator concludes a progression Affirmed, Refuted, or Inconclusive with `affirm`, `refute`, or `inconclusive`. `complete` concludes work without a forecast as Completed. Where the work has a forecast, ask which concluding word it takes.
+13. Where the progression is created for an item, make the item Progression, and name each record in the other. An item started directly, without a kind named, takes an implementation, as the the-items-directory-holds-one-file-per-item rule says. When the progression is Completed or Affirmed, conclude the item in its kind's concluding state. Otherwise, at its conclusion or when it is set aside, ask the operator what state the item takes.
     - Where the item is already on `master`, make each of these state changes on `master` too, not only on the progression's branch. Commit the same item content and the same log entry on both, so the merge matches.
 14. `resume` takes back any state but Open and Active, to Active. What resuming a Completed progression does to its merged branch is settled when it first occurs.
-15. Where the engineer asks for a progression to be concluded and names no state, put the concluding states it can take to the engineer through the selection interface. Do not choose the state, and do not conclude the progression before the engineer selects one. *Conclude the feature* names no state. *The feature is completed* names one.
+15. Where the operator asks for a progression to be concluded and names no state, put the concluding states it can take to the operator through the selection interface. Do not choose the state, and do not conclude the progression before the operator selects one. *Conclude the feature* names no state. *The feature is completed* names one.
 
 ## Runs
 
@@ -1798,7 +1800,7 @@ Trigger: When creating or starting an experiment, a feature, or content, or writ
 ## It is the lifecycle record, not the design record
 
 1. The same work's design belongs in a loop record under `slasher/local/logs/loops/`.
-2. A loop record holds each cycle's hinge, the options put to the engineer, and the decision.
+2. A loop record holds each cycle's hinge, the options put to the operator, and the decision.
 3. The progression record and the loop record divide by concern. Each names the other.
 4. Keep them as separate files. `slasher/local/logs/loops/` belongs to `design-by-efferent`, which includes `foundation`, not the reverse.
 5. A foundation rule must not require fields in that directory. That dependency is refused.
@@ -1820,7 +1822,7 @@ Trigger: When creating or starting an experiment, a feature, or content, or writ
 
 Source: system/foundation/source/the-recent-report-says-what-was-recently-done-and-what-is-next.md
 
-Trigger: When the engineer types `/recent`, or asks what was recently done and what is next
+Trigger: When the operator types `/recent`, or asks what was recently done and what is next
 
 1. `/recent` says in a few lines what was recently done and what is next.
 2. What was recently done is read from the latest log entries and commits: a short list, newest last, each a fact about the work. It covers the branch the work is on, and `master` where work landed there too.
@@ -1835,35 +1837,35 @@ Trigger: When the engineer types `/recent`, or asks what was recently done and w
 
 Source: system/foundation/source/the-record-command-copies-prints-or-opens-the-most-recent-principal-record.md
 
-Trigger: When the engineer types `/record`, or asks for the record just written to be copied, printed, or opened
+Trigger: When the operator types `/record`, or asks for the record just written to be copied, printed, or opened
 
-**Trigger:** When the engineer types `/record`, or asks for the record just written to be copied, printed, or opened
+**Trigger:** When the operator types `/record`, or asks for the record just written to be copied, printed, or opened
 
 **`/record` acts on the most recent principal record: that of the latest reply that had one, however many replies have passed since.** A reply that wrote no record, such as a `/records show` or a `/record print`, leaves it as it was. The principal record is the record a reply's operation was about, the one its records line gives, as the a-reply-that-writes-a-record-ends-with-the-records-path rule has it. `/record copy` copies its path, `/record print` prints its contents, and `/record open` opens it. A bare `/record` prints its path.
 
-**As the engineer stated it:** Add a "/copy-last-line" command that copies the last line of output to the clipboard
+**As the operator stated it:** Add a "/copy-last-line" command that copies the last line of output to the clipboard
 
-**As the engineer later stated it:** Give the "/copy-last-line" command the alias "/cll"
+**As the operator later stated it:** Give the "/copy-last-line" command the alias "/cll"
 
-**As the engineer later stated it:** Proceed with both of those changes, of a record's path written in backticks, and copied without them
+**As the operator later stated it:** Proceed with both of those changes, of a record's path written in backticks, and copied without them
 
-**As the engineer later stated it:** Change "/copy-last-line" to "/copy-record". Remove the "/cll" command.
+**As the operator later stated it:** Change "/copy-last-line" to "/copy-record". Remove the "/cll" command.
 
-**As the engineer later stated it:** Create a "/open-record" command that opens the last record with the registered application
+**As the operator later stated it:** Create a "/open-record" command that opens the last record with the registered application
 
-**As the engineer later stated it:** Consolidate "/copy-record" and "/open-record" in a "/record" command, with the subcommands "copy", "print", and "open"
+**As the operator later stated it:** Consolidate "/copy-record" and "/open-record" in a "/record" command, with the subcommands "copy", "print", and "open"
 
-**As the engineer later stated it:** The "/record" command should work on the most recent principal record, even if the previous reply wrote no record
+**As the operator later stated it:** The "/record" command should work on the most recent principal record, even if the previous reply wrote no record
 
-**As the engineer later stated it:** A bare "/record" command prints the filepath of the most recent principal record
+**As the operator later stated it:** A bare "/record" command prints the filepath of the most recent principal record
 
 **A bare `/record` prints the record's path from the project root**, as the file now stands, in backticks, as a records line gives it. Print nothing else.
 
-**`/record copy` copies the record's full, absolute path to the clipboard**, as the file now stands, with no dash and no backticks. Copy it with the platform's clipboard command: `pbcopy` on macOS, and `wl-copy` or `xclip -selection clipboard` on Linux. Copy the path without a trailing newline. Where no clipboard command is found, say so, and print the path so the engineer can copy it by hand.
+**`/record copy` copies the record's full, absolute path to the clipboard**, as the file now stands, with no dash and no backticks. Copy it with the platform's clipboard command: `pbcopy` on macOS, and `wl-copy` or `xclip -selection clipboard` on Linux. Copy the path without a trailing newline. Where no clipboard command is found, say so, and print the path so the operator can copy it by hand.
 
 **`/record print` prints the record's contents in the chat**, as the file now stands, under a line naming its path from the project root. Print the contents as they are, with nothing added and nothing left out.
 
-**`/record open` opens the record in the default application for its kind of file**, by its full, absolute path. Open it with `open` on macOS, and `xdg-open` on Linux. Where no such command is found, say so, and print the path so the engineer can open it by hand.
+**`/record open` opens the record in the default application for its kind of file**, by its full, absolute path. Open it with `open` on macOS, and `xdg-open` on Linux. Where no such command is found, say so, and print the path so the operator can open it by hand.
 
 **After a copy or an open, say what was copied or opened, in one line, with the record's path.** Act on nothing else.
 
@@ -1871,7 +1873,7 @@ Trigger: When the engineer types `/record`, or asks for the record just written 
 
 **Where no reply in the session has had a principal record, say so, and act on nothing.**
 
-**Why:** the engineer often wants to pass on, read, or edit the record just written. Claude Code's `/copy` copies the whole of the last reply, and finding a file to read or open it takes a search. One command acting on the principal record saves both.
+**Why:** the operator often wants to pass on, read, or edit the record just written. Claude Code's `/copy` copies the whole of the last reply, and finding a file to read or open it takes a search. One command acting on the principal record saves both.
 
 **How to apply:** on `/record`, take the most recent principal record, and print its path, copy its path, print its contents, or open it, as the subcommand says. With no subcommand, print its path.
 
@@ -1894,7 +1896,7 @@ Trigger: When writing a Slasher skill, or installing, refreshing, or activating 
 
 Source: system/foundation/source/the-startup-display-prints-as-the-session-starts.md
 
-Trigger: When a session starts, or the engineer types its first prompt, or when changing the startup display or its script
+Trigger: When a session starts, or the operator types its first prompt, or when changing the startup display or its script
 
 1. The display prints verbatim in two parts. The session-start part prints as the session starts: the title and the copyright and license ahead of the session-start notice, and the load line after it, last. The loading part, the loading line and then the figure, prints on the session's first prompt, whatever it is. These five are printed, in this file's order. The load line is left out where Claude Code was started with `/load`.
 2. The package set is printed only where the project has declared one, after the loading part.
@@ -1913,7 +1915,7 @@ Trigger: When a session starts, or the engineer types its first prompt, or when 
 ```
 Slasher: Human in the Loop Harness
 
-The engineer decides. The agent generates. Humanity rules.
+The operator decides. The agent generates. Humanity rules.
 ```
 
 14. The title leads. It is the first line of the display, and nothing the agent writes stands ahead of it.
@@ -1942,14 +1944,14 @@ package set: content
 
 30. The stanza's lines carry no gap between them.
 31. The package list leads. The set's name follows it, above the count. The count closes the stanza.
-32. The set is named in the engineer's own wording, as in `package set: content`, not in a restatement of it.
+32. The set is named in the operator's own wording, as in `package set: content`, not in a restatement of it.
 33. Every installed package is listed, in the order the session-start notice lists them.
 34. Active packages are bold. Deactivated packages are italic.
 35. No package is omitted, and none is replaced by a count.
 36. The count line states how many are active and the installed total, in the form `(N active of M installed)`.
 37. No legend is printed.
 38. Emphasis is available on the package set stanza and nowhere else in the display.
-39. The harness display is plain text, where markup reaches the engineer as literal asterisks.
+39. The harness display is plain text, where markup reaches the operator as literal asterisks.
 40. Then one blank line, then the copyright notice and the license line, on consecutive lines with no gap between them:
 
 ```
@@ -2006,32 +2008,32 @@ Slasher is pre-loading its rules... this could take a minute
 59. The package set's absence is the ordinary case, not an omission.
 60. After a compaction, the session-start part is not printed. One line stands in its place, per the the-harness-announces-slashers-installation-and-the-agent-never-prints-the-notice rule.
 
-# Unattended carries out a request without stopping for the engineer
+# Unattended carries out a request without stopping for the operator
 
-Source: system/foundation/source/unattended-carries-out-a-request-without-stopping-for-the-engineer.md
+Source: system/foundation/source/unattended-carries-out-a-request-without-stopping-for-the-operator.md
 
-Trigger: When the engineer types `/unattended`
+Trigger: When the operator types `/unattended`
 
 1. `/unattended <request>` has the agent carry out the request on its own. With no request typed, ask for one through the free-text option.
-2. Show a plan first, through the selection interface: *Accept the plan?*, the plan as its list, and the options *Accept* and *Revise*. On *Revise*, revise it as the engineer directs, and show it again. Generate nothing until it is accepted.
+2. Show a plan first, through the selection interface: *Accept the plan?*, the plan as its list, and the options *Accept* and *Revise*. On *Revise*, revise it as the operator directs, and show it again. Generate nothing until it is accepted.
 3. After acceptance, decide every question yourself: candidates, design, wording, confirmations, and commits on any branch but `master`. Record each decision where its convention records it, as the agent's, with its reasoning.
-4. A commit on `master` and a push still wait for the engineer's selection.
-5. Where the request names a feature to build, start an unattended feature for it. Where it names an item to start or do, without naming a kind, start an unattended implementation for it, as the the-items-directory-holds-one-file-per-item rule says. Choose its working location, and record it as the agent's selection. It states no forecast unless the engineer gave one in the request. The verdict question at its end waits for the engineer. Otherwise work where the working tree is, creating no branch.
+4. A commit on `master` and a push still wait for the operator's selection.
+5. Where the request names a feature to build, start an unattended feature for it. Where it names an item to start or do, without naming a kind, start an unattended implementation for it, as the the-items-directory-holds-one-file-per-item rule says. Choose its working location, and record it as the agent's selection. It states no forecast unless the operator gave one in the request. The verdict question at its end waits for the operator. Otherwise work where the working tree is, creating no branch.
 6. It holds for the one request. The next prompt is attended unless it also begins with `/unattended`.
 
 # Work status reports on the work under way, or on the record named
 
 Source: system/foundation/source/work-status-reports-on-the-work-under-way-or-the-record-named.md
 
-Trigger: When the engineer types `/work-status` or `/ws`, or asks for the status of the work under way
+Trigger: When the operator types `/work-status` or `/ws`, or asks for the status of the work under way
 
-**Trigger:** When the engineer types `/work-status` or `/ws`, or asks for the status of the work under way
+**Trigger:** When the operator types `/work-status` or `/ws`, or asks for the status of the work under way
 
 **`/work-status` reports the status of one item, feature, experiment, or content progression.** It finds the record, then reports on it as the command of its kind does: an item as `/item status` does, a feature as `/feature status` does, an experiment as `/experiment status` does, and content as `/content status` does. `/ws` is its shortcut alias, and does exactly what it does. It is in the PROCESS command domain, so `/work-status help` says that the command takes no `help`, and names `/process help`.
 
-**As the engineer stated it:** Add a root "/status" command
+**As the operator stated it:** Add a root "/status" command
 
-**As the engineer later stated it:** "/work-status" instead of "/status", with the alias "/ws"
+**As the operator later stated it:** "/work-status" instead of "/status", with the alias "/ws"
 
 **A bare `/work-status` reports on the work under way.** That is the feature, experiment, or content the conversation is on. Where the conversation is on none, it is the one progression whose `**State:**` line reads Active, and where none is Active, the one Active item. Where more than one record is a candidate at the step that decides, ask which, through the selection interface, each candidate an option. Where no record is a candidate, say that no work is under way, and report nothing.
 
@@ -2045,11 +2047,11 @@ Trigger: When the engineer types `/work-status` or `/ws`, or asks for the status
 
 **The report ends with whether the record is ready to conclude**, for an item and for a progression alike, as the rule for its kind says.
 
-**As the engineer later stated it:** "/status" invoked on either an item or a progression includes in the output whether it's ready to be concluded
+**As the operator later stated it:** "/status" invoked on either an item or a progression includes in the output whether it's ready to be concluded
 
 **The report changes nothing.** It writes no record, changes no state, and offers no state change.
 
-**Why:** the engineer asks *where does this stand?* without stopping to name the kind of record. One root command finds the work under way, or the record named, and gives the report its kind gives.
+**Why:** the operator asks *where does this stand?* without stopping to name the kind of record. One root command finds the work under way, or the record named, and gives the report its kind gives.
 
 **How to apply:** on `/work-status`, find the record from the identifier, or the work under way where none was given. Then report on it under the item-status-reports-an-items-state-what-exists-and-what-is-left rule for an item, or the progression-status-reports-its-phases-its-state-what-exists-and-what-is-left rule for a feature or an experiment.
 

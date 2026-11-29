@@ -8,9 +8,9 @@
 
 A progression is bounded work with a lifecycle. It runs on a branch created for it, it is designed through the five hinges, and it reaches one of a fixed set of declared states. Content is the exception: it leaves out the five hinges, the participation question, the forecast, and the verdict, as the content-is-a-progression-without-the-steps-that-serve-only-code rule says. It is never left silently open.
 
-**Whether the work states a forecast decides the parts that differ while it runs, and whether it reaches a verdict is asked at its end. The tag decides neither.** Any kind opens with a question or an intent. No forecast question is asked. A forecast is stated only where the engineer gives one without being asked. Only work with a forecast is asked the verdict question, and the engineer can conclude any work with a verdict word (see the the-progressions-directory-holds-one-record-per-progression rule). Every clause below that names work with a forecast, or work with or without a verdict, names it because of those two. No clause varies by kind, except for content. The tag names the branch and the record, and nothing else, except `[content]`.
+**Whether the work states a forecast decides the parts that differ while it runs, and whether it reaches a verdict is asked at its end. The tag decides neither.** Any kind opens with a question or an intent. No forecast question is asked. A forecast is stated only where the operator gives one without being asked. Only work with a forecast is asked the verdict question, and the operator can conclude any work with a verdict word (see the the-progressions-directory-holds-one-record-per-progression rule). Every clause below that names work with a forecast, or work with or without a verdict, names it because of those two. No clause varies by kind, except for content. The tag names the branch and the record, and nothing else, except `[content]`.
 
-**As the engineer stated it:** change features and experiments so that both can have either an intent or a question.
+**As the operator stated it:** change features and experiments so that both can have either an intent or a question.
 
 ## The branch
 
@@ -18,7 +18,7 @@ A progression is bounded work with a lifecycle. It runs on a branch created for 
 
 **`new` commits the record `Open`, with its log entry, on the upstream branch, `master` in the ordinary case.** It names no progression branch, base, or working location, since none is chosen until the start. **`start` commits the record `Active` on the upstream branch before the progression branch is created.** It writes the working location, the participation level, and the progression branch into the record, and commits the record with its log entry on the upstream branch. Then it creates the progression branch from that commit. Where no progression is in place, `start` writes the record `Active` and does the same. The progression branch's copy of the record takes every update made during the work. Its first update records the base, the commit holding the first record, which that record cannot name itself. The upstream branch's copy stays as first written until the work merges, so the upstream branch shows the progression as current while it runs. Where the working location is the current branch, the record is written there, and there is no second copy.
 
-**As the engineer stated it:** When an implementation starts, an initial implementation record should be recorded on master. Then the branch is made, and the branch's version takes updates added during the course of the implementation, but the initial record remains on master
+**As the operator stated it:** When an implementation starts, an initial implementation record should be recorded on master. Then the branch is made, and the branch's version takes updates added during the course of the implementation, but the initial record remains on master
 
 - **Name it `experiment/<subject>`, `feature/<subject>`, `content/<subject>`, `progression/<subject>`, or `implementation/<subject>`**, matching the tag. `<subject>` is a short dash-separated, lower-case name of what is under test or what is being built, named literally. Add a `-run-<n>` suffix only where the work actually has multiple runs.
 - **Where the work has a worktree, the name carries `worktree/`** — `feature/worktree/<subject>` and `experiment/worktree/<subject>`. A branch checked out in a worktree cannot be checked out again in the main working tree, and nothing in `git branch` says which those are. The segment says it in the one listing where the question comes up.
@@ -30,13 +30,13 @@ A progression is bounded work with a lifecycle. It runs on a branch created for 
 
 ## A progression in phases
 
-**An experiment or a feature may run in phases.** Each phase is a question or an intent of its own that serves the progression's. The record names the phases and their order when the progression is created, and, as each phase starts, the commit it branched from. **A phase is not asked whether it states a forecast.** A phase states one only where the engineer gives one without being asked, whatever its progression stated, and states it before its work. A phase without one states none. **A phase with a forecast is asked the verdict question when its work is complete**, with the progression's three options. A phase without one concludes Completed, unasked. **As the engineer stated it:** chosen per phase.
+**An experiment or a feature may run in phases.** Each phase is a question or an intent of its own that serves the progression's. The record names the phases and their order when the progression is created, and, as each phase starts, the commit it branched from. **A phase is not asked whether it states a forecast.** A phase states one only where the operator gives one without being asked, whatever its progression stated, and states it before its work. A phase without one states none. **A phase with a forecast is asked the verdict question when its work is complete**, with the progression's three options. A phase without one concludes Completed, unasked. **As the operator stated it:** chosen per phase.
 
-**As the engineer stated it:** features should have phases as well.
+**As the operator stated it:** features should have phases as well.
 
 - **A phase's branch is the progression's branch name, a dot, and the phase's name** — `experiment/rule-reduction.flattening`, `feature/worktree/skills.slash-commands`. A slash cannot join them: git refuses a branch named beneath another branch's name, so `experiment/rule-reduction/flattening` cannot exist beside `experiment/rule-reduction`. The `worktree/` segment, where the progression has one, carries into each phase's name.
-- **A phase branches from the progression's branch and concludes into it.** Where the phase is concluded with a verdict, it is affirmed, refuted, or inconclusive on the engineer's declaration, and an affirmed phase merges back into the progression's branch. The record carries each phase's verdict and findings. Where the phase is concluded without a verdict, or has no forecast, it concludes **Completed** and merges back into the progression's branch, with no verdict.
-- **A phase's commits are squashed when the progression concludes, not when the phase does.** While the work runs, a phase merges with its history, with `git merge --no-ff`, so the merge commit marks where it ends and its separate commits can be read on the progression's branch. When the progression concludes, and before it merges to its upstream branch, its branch is rebuilt so that each merged phase is one squashed commit, in the phases' order. Each phase's `--no-ff` merge commit is dropped, since its squashed commit takes its place. The rebuild reads each phase's commits from the commit the record names as its start to the phase's branch. A commit made on the progression's branch outside any phase keeps its content and its message, in its place. Its SHA changes, since its parent does. Where the branch was pushed, the rebuilt branch is force-pushed with `--force-with-lease` against the pushed tip, which waits for the engineer's selection as every push does.
+- **A phase branches from the progression's branch and concludes into it.** Where the phase is concluded with a verdict, it is affirmed, refuted, or inconclusive on the operator's declaration, and an affirmed phase merges back into the progression's branch. The record carries each phase's verdict and findings. Where the phase is concluded without a verdict, or has no forecast, it concludes **Completed** and merges back into the progression's branch, with no verdict.
+- **A phase's commits are squashed when the progression concludes, not when the phase does.** While the work runs, a phase merges with its history, with `git merge --no-ff`, so the merge commit marks where it ends and its separate commits can be read on the progression's branch. When the progression concludes, and before it merges to its upstream branch, its branch is rebuilt so that each merged phase is one squashed commit, in the phases' order. Each phase's `--no-ff` merge commit is dropped, since its squashed commit takes its place. The rebuild reads each phase's commits from the commit the record names as its start to the phase's branch. A commit made on the progression's branch outside any phase keeps its content and its message, in its place. Its SHA changes, since its parent does. Where the branch was pushed, the rebuilt branch is force-pushed with `--force-with-lease` against the pushed tip, which waits for the operator's selection as every push does.
 - **The squashed commit's subject summarizes what the phase built**, under the commit-message rules. Its body lists the phase's own commit subjects, oldest first, each on its own line after a dash, as `- Receipt tax rate`, so their history survives in the message. A refuted or inconclusive phase does not merge, so nothing of it is squashed.
 - **A phase's branch is kept until the progression concludes**, since the rebuild reads each phase's commits from it. It is deleted with the progression's branch, under the same one confirmation.
 - **The progression concludes after its phases**, and only then merges to its upstream branch. A phase's commits reach no other branch.
@@ -68,7 +68,7 @@ A progression is bounded work with a lifecycle. It runs on a branch created for 
 
 **The commands are `git switch -c <branch>` and `git worktree add -b <branch> <path>`.** The `-b` is not optional — `git worktree add <path> <branch>` fails on a branch that does not exist, and is the right form only when a worktree is added to work already under way.
 
-**The working location changes on two triggers, and only by adding a worktree.** One is external: other work arrives that the engineer intends to work alongside this. One is internal — the work is **escalated**, judged to need more isolation than the single working tree gives it, having proved larger than it was taken for. Either way the addition is confirmed and recorded, the record **gains a line** rather than having its original rewritten, and the conclusion dispatches on the current location. Collapsing a worktree back has no motivation and is not done.
+**The working location changes on two triggers, and only by adding a worktree.** One is external: other work arrives that the operator intends to work alongside this. One is internal — the work is **escalated**, judged to need more isolation than the single working tree gives it, having proved larger than it was taken for. Either way the addition is confirmed and recorded, the record **gains a line** rather than having its original rewritten, and the conclusion dispatches on the current location. Collapsing a worktree back has no motivation and is not done.
 
 ## The human's level of participation, chosen when the progression is started
 
@@ -76,21 +76,23 @@ A progression is bounded work with a lifecycle. It runs on a branch created for 
 
 ## The forecast, and the verdict at the end
 
-**No forecast question is asked when the progression is created.** A forecast is what is expected to happen, stated before the work. The work states one only where the engineer gives one without being asked, in the request or before the work starts. Where the engineer gives one, write it in the record. Work on the current branch states none. Whether the work states a forecast follows neither the kind nor whether it opens with a question or an intent.
+**No forecast question is asked when the progression is created.** A forecast is what is expected to happen, stated before the work. The work states one only where the operator gives one without being asked, in the request or before the work starts. Where the operator gives one, write it in the record. Work on the current branch states none. Whether the work states a forecast follows neither the kind nor whether it opens with a question or an intent.
 
-**At the end, ask the verdict question of work with a forecast, and of no other work.** It is asked when the work is complete, through the selection interface, and recorded as a confirmation. **Its two options read, in these words and in this order:** *Conclude without an engineer's verdict*, then *Conclude with an engineer's verdict*. A verdict is the engineer's declaration, so the options name whose it is. Work concluded without a verdict concludes Completed. Work concluded with one concludes Affirmed, Refuted, or Inconclusive, on the engineer's declaration. Work without a forecast is not asked. `complete` concludes it Completed, and the engineer can conclude it Affirmed, Refuted, or Inconclusive instead.
+**At the end, ask the verdict question of work with a forecast, and of no other work.** It is asked when the work is complete, through the selection interface, and recorded as a confirmation. **Its two options read, in these words and in this order:** *Conclude without an operator's verdict*, then *Conclude with an operator's verdict*. A verdict is the operator's declaration, so the options name whose it is. Work concluded without a verdict concludes Completed. Work concluded with one concludes Affirmed, Refuted, or Inconclusive, on the operator's declaration. Work without a forecast is not asked. `complete` concludes it Completed, and the operator can conclude it Affirmed, Refuted, or Inconclusive instead.
 
-**A third option reads *What's a verdict?*** Selecting it explains, in a sentence or two, that a verdict is the engineer's declaration that the work is Affirmed, Refuted, or Inconclusive, against the forecast stated before the work, and that work without a verdict concludes Completed. The question is then asked again, with the same three options.
+**A third option reads *What's a verdict?*** Selecting it explains, in a sentence or two, that a verdict is the operator's declaration that the work is Affirmed, Refuted, or Inconclusive, against the forecast stated before the work, and that work without a verdict concludes Completed. The question is then asked again, with the same three options.
 
 **The verdict waits for the end because what the work shows is known only then.** A forecast keeps the verdict possible without deciding it.
 
-**As the engineer stated it:** an intent can also bring a forecast and verdict.
+**As the operator stated it:** an intent can also bring a forecast and verdict.
 
 ## The end
 
 **Every progression ends in a declared state**, or is suspended, which is paused rather than ended. The words are the the-progressions-directory-holds-one-record-per-progression rule's.
 
-**Work that reaches a verdict is affirmed only on the engineer's explicit declaration.** On affirmation its log is **copied into the project log**, so the durable record carries what it established. Where it produced implementation, the branch also merges to the upstream branch — waiting on the tests, and on specific confirmation where no test covers what was built. Observation-only work has nothing to merge, and affirmation is the log copy alone.
+**Where the progression carries an item's work, the two are reconciled at the conclusion, before the item takes its concluding state.** Read the progression's *What happened*. Carry to the item, as a Settled resolution noting that the progression made it, any design decision that did not reach it. Add to the item a closing line naming the progression's concluding state and its path. Then conclude the item.
+
+**Work that reaches a verdict is affirmed only on the operator's explicit declaration.** On affirmation its log is **copied into the project log**, so the durable record carries what it established. Where it produced implementation, the branch also merges to the upstream branch — waiting on the tests, and on specific confirmation where no test covers what was built. Observation-only work has nothing to merge, and affirmation is the log copy alone.
 
 **Work that reaches a verdict and will merge brings what master needs to conform to it.** Before it merges, its branch holds every rule its practice needs, and every other change master needs to conform to what it developed. A practice it introduced reaches master already governed, not as work left over for after the merge.
 
@@ -98,25 +100,25 @@ A progression is bounded work with a lifecycle. It runs on a branch created for 
 
 **Refuted, inconclusive, abandoned, and superseded keep the record and do not merge.** The record is maintained and marked, so the attempt and its findings survive as evidence.
 
-**A progression can be superseded at any time, without first being suspended.** Its branch is kept until the engineer confirms its deletion. The two records name the counterpart.
+**A progression can be superseded at any time, without first being suspended.** Its branch is kept until the operator confirms its deletion. The two records name the counterpart.
 
 **A child supersedes its parent by preserving it.** Work created from another's branch already holds that history. The child merges the parent first, which brings over every commit the parent made after the child was created from it and makes deleting the parent branch lossless. Then the parent is parked `Superseded`, the records name each other, the child's upstream becomes what the parent's was, and the parent branch is deleted on confirmation. **This is the one supersession that merges the superseded branch**, because a child already contains its parent and refusing the merge would discard the parent's last commits rather than preserve them.
 
 **Conclude in the main working tree, on the upstream branch.** With branch only, the working tree switches back. Under a worktree the main working tree never left it, so the session must end there rather than in a directory that has been removed. On the current branch there is nowhere to return from.
 
-**Branch deletion is engineer-confirmed, put through the selection interface, and the worktree is removed first.** Git refuses to delete a branch checked out in a worktree, and **one confirmation covers the two**, and the phase branches the progression kept — a single cleanup act with a forced order, which splitting would prompt twice for. A squashed phase's branch is deleted with `git branch -D`, since its own commits never reached the upstream branch and git refuses `-d`. Where the progression's branch was pushed, the deletion covers its branch on the remote too, and that branch is deleted only after the upstream branch holding the work has been pushed. Deleting it sooner leaves the remote holding the work on no branch. Suspension never deletes and never removes a worktree.
+**Branch deletion is operator-confirmed, put through the selection interface, and the worktree is removed first.** Git refuses to delete a branch checked out in a worktree, and **one confirmation covers the two**, and the phase branches the progression kept — a single cleanup act with a forced order, which splitting would prompt twice for. A squashed phase's branch is deleted with `git branch -D`, since its own commits never reached the upstream branch and git refuses `-d`. Where the progression's branch was pushed, the deletion covers its branch on the remote too, and that branch is deleted only after the upstream branch holding the work has been pushed. Deleting it sooner leaves the remote holding the work on no branch. Suspension never deletes and never removes a worktree.
 
 ## The agent never raises the end of work with a forecast
 
 **Do not offer to conclude, affirm, refute, or merge it.** Not as a next step, not as an option among others, and not as a precondition for something else. The precondition form is the one that slips through: *this cannot be published until it merges* states a true fact and points at the ending. Report what is settled and what is open, and stop there.
 
-**The length of work with a forecast is the engineer's judgment** and is not readable from how much work the branch holds. An agent that has just concluded a stretch of work sees a natural stopping point where the engineer sees a question still open. The prompt would arrive at the moment the agent's view is narrowest.
+**The length of work with a forecast is the operator's judgment** and is not readable from how much work the branch holds. An agent that has just concluded a stretch of work sees a natural stopping point where the operator sees a question still open. The prompt would arrive at the moment the agent's view is narrowest.
 
 **This does not reach work without a forecast**, which has no verdict to press toward and whose completion is the ordinary conclusion of main-line work.
 
 ## Drift, and the one lifecycle change the agent does raise
 
-**While work with a forecast is open under branch only, watch for main-sequence work starting**, and surface it rather than letting the branches silently diverge. Offer two recourses through the selection interface — **suspend the progression**, where the intent is to stop working it for now, or **add a worktree**, where the intent is to keep working it alongside. Neither ends the progression, and the engineer's intent decides.
+**While work with a forecast is open under branch only, watch for main-sequence work starting**, and surface it rather than letting the branches silently diverge. Offer two recourses through the selection interface — **suspend the progression**, where the intent is to stop working it for now, or **add a worktree**, where the intent is to keep working it alongside. Neither ends the progression, and the operator's intent decides.
 
 **What the watch rests on, stated plainly:** the branch name, which the status line carries every turn, and a judgment of whether the work at hand serves the recorded question or intent. Only the first is mechanical, and a missed detection produces nothing at all — no alarm, no artifact, just the divergence. It is a practice, not a guarantee.
 
@@ -128,18 +130,18 @@ A progression is bounded work with a lifecycle. It runs on a branch created for 
 
 Stating the shared lifecycle once and conditioning six clauses on the verdict choice is smaller than stating it twice, and it makes the asymmetry legible instead of leaving a reader to diff two rules to find it.
 
-**How to apply:** branch for every progression, named for its tag. Record the upstream branch, the branch, and the base. Ask the working location and the participation level when the progression is started, not when `new` writes it `Open`, through the selection interface, and record both. Ask no forecast question. Write a forecast in the record only where the engineer gives one. Offer the current branch last, and take no forecast there. Ask the verdict question at the end, of work with a forecast only. Before work that reaches a verdict merges, write on its branch the rules and changes master needs to conform to it.
+**How to apply:** branch for every progression, named for its tag. Record the upstream branch, the branch, and the base. Ask the working location and the participation level when the progression is started, not when `new` writes it `Open`, through the selection interface, and record both. Ask no forecast question. Write a forecast in the record only where the operator gives one. Offer the current branch last, and take no forecast there. Ask the verdict question at the end, of work with a forecast only. Before work that reaches a verdict merges, write on its branch the rules and changes master needs to conform to it.
 
 Follow DBE inside. End in a declared state. Copy affirmed work's log into the project's log and merge where it produced implementation. Verify work without a verdict before integrating and add no gate at the merge.
 
-Raise no ending for work with a forecast. Leave the engineer on the upstream branch in the main working tree. Confirm before deleting any branch, removing the worktree first under one confirmation.
+Raise no ending for work with a forecast. Leave the operator on the upstream branch in the main working tree. Confirm before deleting any branch, removing the worktree first under one confirmation.
 
 ## Compressed
 
 1. A progression runs on its own branch, designed through the five hinges by DBE, to a declared state. Content leaves out the five hinges, the participation question, the forecast, and the verdict, as the content-is-a-progression-without-the-steps-that-serve-only-code rule says.
 2. It is never left silently open.
 3. Whether the work states a forecast decides the parts that differ while it runs. Whether it reaches a verdict is asked at its end. The tag names the record and the branch, and decides nothing else, except `[content]`.
-4. Any kind opens with a question or an intent. No forecast question is asked. A forecast is stated only where the engineer gives one without being asked. Only work with a forecast is asked the verdict question, and the engineer can conclude any work with a verdict word (see the the-progressions-directory-holds-one-record-per-progression rule).
+4. Any kind opens with a question or an intent. No forecast question is asked. A forecast is stated only where the operator gives one without being asked. Only work with a forecast is asked the verdict question, and the operator can conclude any work with a verdict word (see the the-progressions-directory-holds-one-record-per-progression rule).
 5. A clause below names work with a forecast, or with or without a verdict, only because of that difference. Every other clause holds for all.
 
 ## The branch
@@ -166,12 +168,12 @@ Raise no ending for work with a forecast. Leave the engineer on the upstream bra
 
 1. An experiment or a feature may run in phases. Each phase is a question or an intent that serves the progression's.
 2. The record names the phases and their order when the progression is created, and, as each phase starts, the commit it branched from.
-3. A phase is not asked whether it states a forecast. It states one only where the engineer gives one without being asked, whatever its progression stated, and before its work. When its work is complete, ask it the verdict question, with the progression's three options. A phase without a forecast is not asked.
+3. A phase is not asked whether it states a forecast. It states one only where the operator gives one without being asked, whatever its progression stated, and before its work. When its work is complete, ask it the verdict question, with the progression's three options. A phase without a forecast is not asked.
 4. A phase's branch is the progression's branch, a dot, and the phase's name: `experiment/rule-reduction.flattening`, `feature/worktree/skills.slash-commands`.
 5. Git refuses a slash here, because no branch can sit beneath another branch's name.
 6. A `worktree/` segment carries into each phase's name.
 7. A phase branches from the progression's branch and concludes into it.
-8. Where the phase is concluded with a verdict, it is affirmed, refuted, or inconclusive only on the engineer's declaration.
+8. Where the phase is concluded with a verdict, it is affirmed, refuted, or inconclusive only on the operator's declaration.
 9. An affirmed phase merges back into the progression's branch.
 10. The record carries each phase's verdict and findings.
 11. Where the phase is concluded without a verdict, or has no forecast, it concludes Completed, with no verdict, and merges back into the progression's branch.
@@ -179,7 +181,7 @@ Raise no ending for work with a forecast. Leave the engineer on the upstream bra
 13. A phase's commits reach no other branch.
 14. The progression concludes after its phases, and only then merges to its upstream branch.
 15. Merge a concluded phase with `git merge --no-ff`. Squash a phase's commits when the progression concludes, not when the phase does. Read each phase's commits from the start the record names to the phase's branch. Drop each phase's `--no-ff` merge commit, since its squashed commit takes its place. Before the progression merges to its upstream branch, rebuild its branch so each merged phase is one squashed commit, in the phases' order.
-16. A commit made outside any phase keeps its content and its message, in its place. Its SHA changes. Where the branch was pushed, force-push the rebuilt branch with `--force-with-lease` against the pushed tip, on the engineer's selection.
+16. A commit made outside any phase keeps its content and its message, in its place. Its SHA changes. Where the branch was pushed, force-push the rebuilt branch with `--force-with-lease` against the pushed tip, on the operator's selection.
 17. The squashed commit's subject summarizes what the phase built, under the commit-message rules. Its body lists the phase's own commit subjects, oldest first, each on its own line after a dash.
 18. A refuted or inconclusive phase does not merge, so nothing of it is squashed.
 19. Keep a phase's branch until the progression concludes. Delete it with the progression's branch.
@@ -210,7 +212,7 @@ Raise no ending for work with a forecast. Leave the engineer on the upstream bra
 11. Create a branch-only progression with `git switch -c <branch>`, and a worktree progression with `git worktree add -b <branch> <path>`, where `-b` is required.
 12. Use `git worktree add <path> <branch>` only to add a worktree to work under way, since it fails on a branch that does not exist.
 13. Change the location only by adding a worktree.
-14. Add one only on one of two triggers: other work arrives that the engineer means to work alongside.
+14. Add one only on one of two triggers: other work arrives that the operator means to work alongside.
 15. Or the work is escalated, needing more isolation than it was taken for.
 16. Confirm the addition.
 17. Add a line to the record, and keep the original.
@@ -226,20 +228,20 @@ Raise no ending for work with a forecast. Leave the engineer on the upstream bra
 
 ## The forecast and the verdict
 
-1. Ask no forecast question when the progression is created. A forecast is what is expected to happen, stated before the work. The work states one only where the engineer gives one without being asked. Write it in the record.
+1. Ask no forecast question when the progression is created. A forecast is what is expected to happen, stated before the work. The work states one only where the operator gives one without being asked. Write it in the record.
 2. Work on the current branch states no forecast.
 3. Whether the work states a forecast follows neither the kind nor whether it opens with a question or an intent.
 4. At the end, when the work is complete, ask the verdict question of work with a forecast, and of no other work, through the selection interface. Record the answer as a confirmation.
-5. Its two options read, in these words and in this order: *Conclude without an engineer's verdict*, then *Conclude with an engineer's verdict*.
-6. Work concluded without a verdict concludes Completed. Work concluded with one concludes Affirmed, Refuted, or Inconclusive, on the engineer's declaration. Work without a forecast is not asked. `complete` concludes it Completed, and the engineer can conclude it with a verdict word instead.
-7. A third option reads *What's a verdict?* Selecting it explains, in a sentence or two, that a verdict is the engineer's declaration that the work is Affirmed, Refuted, or Inconclusive, against the forecast stated before the work, and that work without a verdict concludes Completed.
+5. Its two options read, in these words and in this order: *Conclude without an operator's verdict*, then *Conclude with an operator's verdict*.
+6. Work concluded without a verdict concludes Completed. Work concluded with one concludes Affirmed, Refuted, or Inconclusive, on the operator's declaration. Work without a forecast is not asked. `complete` concludes it Completed, and the operator can conclude it with a verdict word instead.
+7. A third option reads *What's a verdict?* Selecting it explains, in a sentence or two, that a verdict is the operator's declaration that the work is Affirmed, Refuted, or Inconclusive, against the forecast stated before the work, and that work without a verdict concludes Completed.
 8. Then ask the question again, with the same three options.
 
 ## The end
 
 1. Every progression ends in a declared state, or is suspended, which pauses it.
 2. The words are the the-progressions-directory-holds-one-record-per-progression rule's.
-3. Work that reaches a verdict is affirmed only on the engineer's explicit declaration.
+3. Work that reaches a verdict is affirmed only on the operator's explicit declaration.
 4. On affirmation, its log is copied into the project log.
 5. Where it produced implementation, its branch merges to the upstream branch, after the tests pass.
 6. Where no test covers the work, the merge also waits for specific confirmation.
@@ -251,7 +253,7 @@ Raise no ending for work with a forecast. Leave the engineer on the upstream bra
 12. Refuted, inconclusive, abandoned, and superseded work keeps its record, marked with its state, so the attempt and its findings survive.
 13. Refuted, inconclusive, abandoned, and superseded work does not merge.
 14. Supersede a progression at any time, without suspending it first.
-15. Keep the superseded progression's branch until the engineer confirms its deletion.
+15. Keep the superseded progression's branch until the operator confirms its deletion.
 16. The two records name each other.
 17. A child supersedes its parent by preserving it.
 18. The child merges the parent first, taking every commit the parent made after the child branched.
@@ -263,22 +265,23 @@ Raise no ending for work with a forecast. Leave the engineer on the upstream bra
 24. Under branch only, the working tree switches back.
 25. Under a worktree, end the session in the main working tree, never in the removed directory.
 26. On the current branch there is nothing to return from.
-27. Branch deletion takes one confirmation from the engineer, through the selection interface. It covers the worktree removal, the kept phase branches, and the progression's branch on the remote where it was pushed. Delete the remote branch only after the upstream branch holding the work has been pushed. Do not prompt twice. Delete a squashed phase's branch with `git branch -D`, since git refuses `-d` for it.
+27. Branch deletion takes one confirmation from the operator, through the selection interface. It covers the worktree removal, the kept phase branches, and the progression's branch on the remote where it was pushed. Delete the remote branch only after the upstream branch holding the work has been pushed. Do not prompt twice. Delete a squashed phase's branch with `git branch -D`, since git refuses `-d` for it.
 28. Remove the worktree first, since git refuses to delete a branch checked out in a worktree.
 29. Suspension deletes no branch and removes no worktree.
+30. Where the progression carries an item's work, reconcile the two at the conclusion, before the item takes its concluding state. Read *What happened*, carry to the item any design decision that did not reach it, as a Settled resolution noting that the progression made it, and add to the item a closing line naming the progression's concluding state and its path.
 
 ## The agent never raises the end of work with a forecast
 
 1. Do not offer to conclude, affirm, refute, or merge one: not as a next step, an option, or a precondition.
 2. Report what is settled and what is open, and stop.
-3. The length of work with a forecast is the engineer's judgment, not readable from the work done.
+3. The length of work with a forecast is the operator's judgment, not readable from the work done.
 4. Work without a forecast is not covered, because its completion is ordinary.
 
 ## Drift
 
 1. While work with a forecast is open under branch only, watch for main-sequence work starting, and surface it.
 2. Offer two recourses through the selection interface: suspend the progression, where the intent is to stop working it for now, or add a worktree, where the intent is to keep working it alongside.
-3. Neither recourse ends the progression, and the engineer's intent decides.
+3. Neither recourse ends the progression, and the operator's intent decides.
 4. The watch rests on the branch name in the status line and on a judgment of whether the work serves the recorded question or intent.
 5. The watch is a practice, not a guarantee.
 6. Under a worktree there is nothing to watch. The status line's second line names the branch of a progression that has not concluded, in any worktree.
@@ -319,8 +322,11 @@ Raise no ending for work with a forecast. Leave the engineer on the upstream bra
 - 2026-11-20, revised: content leaves out the five hinges, the participation question, the forecast, and the verdict, and its branch is `content/<subject>`; checked: 155 directives, 153 kept, 2 less precise, 0 lost. Left less precise, neither touched by this revision: that a forecast is what is expected to happen, and that work without a verdict is verified before it integrates, which the compressed text gives as a reason rather than a directive
 - 2026-11-20, revised: no forecast question is asked of a progression or a phase, which the engineer settled; checked: 126 directives, 126 kept, 0 less precise, 0 lost
 - 2026-11-22, revised: `new` writes the record `Open` and creates no branch, and the working-location and participation questions are asked at the start; checked: 63 directives, 62 kept, 1 less precise, 0 lost, 1 repair: `new` commits its log entry on `master`; re-checked: 63 directives, 62 kept, 1 less precise, 0 lost. Left less precise, untouched by this revision, as on 2026-11-07: that work without a verdict is verified before it integrates
+- 2026-11-29, revised: the item and the progression are reconciled at the conclusion; checked: 118 directives, 117 kept, 1 less precise, 0 lost. Left less precise, untouched by this revision: why the upstream copy of the record stays as first written
 
 ## History
+
+Until Sun Nov 29 2026 the conclusion changed the item's state and nothing more. It now reconciles the item and the progression first.
 
 Until Sun Nov 22 2026 `new` created the branch as well as writing the record `Open`, and the working-location and participation questions were asked when a progression was created. The engineer settled that both are asked when it is started, and `start` now creates the branch.
 
@@ -442,3 +448,5 @@ Changed by Scott Bellware on Fri Nov 20 2026 at 10:25:21 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 12:20:45 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 12:37:43 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 14:33:20 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 09:36:20 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

@@ -23,7 +23,7 @@
 
 **A lost directive, and a materially less precise one, is repaired with the smallest clause that closes the gap**, and the repaired rule is checked again in full. Where two checkers disagree on a directive, the source decides. A less precise directive left as it is, and why, is recorded.
 
-**A change to a compressed text after its check is checked again.** A change that only swaps one term for another the engineer settled is the exception.
+**A change to a compressed text after its check is checked again.** A change that only swaps one term for another the operator settled is the exception.
 
 ## The figures
 
@@ -80,7 +80,7 @@ Each rule is ranked among the compiled rules as they stood at one fixed point in
 4. Repair a lost directive, and a materially less precise one, with the smallest clause that closes the gap. Check the repaired rule again in full.
 5. Where two checkers disagree on a directive, the source decides.
 6. Record a less precise directive left as it is, and why.
-7. Check a compressed text again after any change to it, except a swap of one term for another the engineer settled.
+7. Check a compressed text again after any change to it, except a swap of one term for another the operator settled.
 
 ## The figures
 
@@ -136,3 +136,4 @@ Changed by Scott Bellware on Thu Oct 29 2026 at 18:19:10 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 18:24:12 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 18:31:12 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

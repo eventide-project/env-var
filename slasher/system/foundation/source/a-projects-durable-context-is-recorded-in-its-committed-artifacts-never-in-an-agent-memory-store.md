@@ -8,9 +8,9 @@
 
 ## What it does not reach
 
-**A fact about the engineer rather than the project.** How they want to be answered, and what they want the agent never to offer, are not project context. They hold across every project on the machine, and the a-project-does-not-name-its-downstream-consumers-in-its-own-files rule already sends a machine-scoped fact to per-machine configuration under `~/.config/`, outside any repository.
+**A fact about the operator rather than the project.** How they want to be answered, and what they want the agent never to offer, are not project context. They hold across every project on the machine, and the a-project-does-not-name-its-downstream-consumers-in-its-own-files rule already sends a machine-scoped fact to per-machine configuration under `~/.config/`, outside any repository.
 
-**A preference that has not yet been settled as a rule.** That is the ask-at-once-when-the-engineer-expresses-a-preference rule's concern, and it is what keeps this one from costing anything. The pipeline from a preference to a written rule is short enough that nothing has to be held while it waits.
+**A preference that has not yet been settled as a rule.** That is the ask-at-once-when-the-operator-expresses-a-preference rule's concern, and it is what keeps this one from costing anything. The pipeline from a preference to a written rule is short enough that nothing has to be held while it waits.
 
 **The harness's own working state.** A cache, a transcript, an index of the repository. None of it is the project's context and none of it is a substitute for an artifact.
 
@@ -22,7 +22,7 @@ The cost of forbidding it is real and is bounded to one case. That is the prefer
 
 **How to apply:** write durable project context into the artifact whose convention covers it. A rule, a log entry, a note, an item, or a suspended thing. Do not hold it in an agent memory store, and do not create one.
 
-Where a fact is about the engineer rather than the project, it is outside this rule. Where a preference is not yet a rule, ask about it at once rather than holding it.
+Where a fact is about the operator rather than the project, it is outside this rule. Where a preference is not yet a rule, ask about it at once rather than holding it.
 
 ## Compressed
 
@@ -41,8 +41,8 @@ Where a fact is about the engineer rather than the project, it is outside this r
 
 ## What it does not reach
 
-1. A fact about the engineer rather than the project is outside this rule.
-2. How the engineer wants to be answered, and what they want never offered, are such facts.
+1. A fact about the operator rather than the project is outside this rule.
+2. How the operator wants to be answered, and what they want never offered, are such facts.
 3. A machine-scoped fact goes to per-machine configuration under `~/.config/`, outside any repository, per the a-project-does-not-name-its-downstream-consumers-in-its-own-files rule.
 4. A preference not yet settled as a rule is outside this rule. Ask about it at once rather than holding it.
 5. The harness's own working state is outside this rule. That is a cache, a transcript, or an index of the repository.
@@ -69,7 +69,7 @@ The same day, Tue Oct 27 2026, the engineer settled that a preference is asked a
 
 Related:
 
-- the ask-at-once-when-the-engineer-expresses-a-preference rule — what makes forbidding the store safe
+- the ask-at-once-when-the-operator-expresses-a-preference rule — what makes forbidding the store safe
 - the a-projects-binding-rules-are-recorded-in-its-packages-and-its-local-rules-directory rule — the read-fresh premise, and where a binding convention goes
 - the the-log-holds-one-file-per-entry-with-a-one-line-title rule — where a decision goes
 - the a-note-is-a-remark-worth-keeping-whose-one-state-recorded-never-changes rule — where thinking goes before it binds
@@ -103,3 +103,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
 Changed by Scott Bellware on Wed Nov 11 2026 at 10:44:56 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

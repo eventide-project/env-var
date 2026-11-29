@@ -30,7 +30,7 @@ Changed by <other name> on <datetime>
 - **Authored** names the original author and when the rule was first written. **Changed** is appended each time the rule is edited, oldest first — never rewrite or remove an earlier line.
 - **Earlier lines keep the form they were written in.** Footers written before the time carried minutes and seconds stay at hour resolution. An earlier line is never rewritten, and the minutes of a past edit are not recoverable — so the two forms coexist in the same footer. Only new lines take the full time. Lines written in the 12-hour form, as `3:45:12 PM PT`, keep it too, beside new lines in the 24-hour form.
 
-**As the engineer stated it:** Use 24-hour time for the footer datetime
+**As the operator stated it:** Use 24-hour time for the footer datetime
 - **The name** is the contributor's name, as in their git identity.
 
 **Why in the file, not just git history:** a package is installed into a Slasher project by `git subtree`. That does not carry the composite repo's per-file history into that project. So `git blame` / `git log` there cannot show who authored a rule. An in-file footer travels with the file, so authorship is legible wherever the rule is read — which is where review and accountability need it.
@@ -115,3 +115,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Sun Nov 15 2026 at 23:44:42 PT
 Changed by Scott Bellware on Sat Nov 21 2026 at 18:31:40 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 13:01:15 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

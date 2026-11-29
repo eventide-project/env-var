@@ -16,7 +16,7 @@
 
 **What the command does is not stated here.** Each subcommand runs the rule that governs its act, and that rule says what the act is. This rule says only how a command is typed and how the words typed are read.
 
-**Why:** a skill is kept thin when it only reads the words typed and hands the act to the rule that governs it. Reading the words the same way in every command means an engineer learns the shape once. Fixing `help` as a subcommand settles the one word every command shares, so no command's arguments can take it. One help for each domain prints the commands that belong together in one place.
+**Why:** a skill is kept thin when it only reads the words typed and hands the act to the rule that governs it. Reading the words the same way in every command means an operator learns the shape once. Fixing `help` as a subcommand settles the one word every command shares, so no command's arguments can take it. One help for each domain prints the commands that belong together in one place.
 
 **How to apply:** read the first word after a command's name as its subcommand, and the rest as its arguments. With no subcommand, ask through the selection interface, unless the bare command has a meaning of its own. Run an alias as the command it names, passing its arguments unchanged. Read `help` as the subcommand wherever it is typed first. Print the domain's help from its help command, and from any other command say that it takes no `help` and name the domain's help command. Ask, rather than guess, when a subcommand is not the command's own, unless the command's help gives it words of its own. Then the words typed are those words.
 
@@ -46,7 +46,7 @@ Until Tue Nov 3 2026 the rule had no exception for a command whose help gives it
 
 Related:
 
-- the present-every-prompt-to-the-engineer-through-the-selection-ui rule — the question a bare command asks
+- the present-every-prompt-to-the-operator-through-the-selection-ui rule — the question a bare command asks
 
 ---
 
@@ -54,3 +54,4 @@ Authored by Scott Bellware on Mon Nov 2 2026 at 18:27:47 PT
 Changed by Scott Bellware on Tue Nov 3 2026 at 14:10:41 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 12:57:21 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

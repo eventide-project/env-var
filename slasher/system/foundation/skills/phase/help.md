@@ -8,7 +8,7 @@ PHASE
   /phase new <name>                Create a phase after the last
   /phase start                     Start the next phase
   /phase complete                  -> Completed, merged into the progression
-  /phase affirm                    -> Affirmed (engineer's declaration only)
+  /phase affirm                    -> Affirmed (operator's declaration only)
   /phase refute                    -> Refuted (the phase's proposition is
                                    not realized)
   /phase inconclusive              -> Inconclusive

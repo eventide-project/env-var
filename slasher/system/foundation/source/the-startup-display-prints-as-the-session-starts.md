@@ -1,6 +1,6 @@
 # The startup display prints as the session starts
 
-**Trigger:** When a session starts, or the engineer types its first prompt, or when changing the startup display or its script
+**Trigger:** When a session starts, or the operator types its first prompt, or when changing the startup display or its script
 
 The things below are printed verbatim, in two parts. **The session-start part** prints as the session starts: the title and the copyright and license ahead of the session-start notice, and the load line after it, last. **The loading part** prints on the session's first prompt, whatever the prompt is, since that is when the rules are read: the loading line, then the figure. Five things are printed, in the order this file gives them. The load line is left out where Claude Code was started with `/load`, and the other four always print. After a compaction the session-start part is not printed, and one line stands in its place, per the the-harness-announces-slashers-installation-and-the-agent-never-prints-the-notice rule. The package set is printed only where the project has declared one, and it prints after the loading part, whatever its place in this file.
 
@@ -17,7 +17,7 @@ First the title, with the tagline under it:
 ```
 Slasher: Human in the Loop Harness
 
-The engineer decides. The agent generates. Humanity rules.
+The operator decides. The agent generates. Humanity rules.
 ```
 
 **The tagline stands under it, and nothing else does.** The tagline is the line the root `README.md` gives under its title. No other subtitle or description is printed under it. What the system is belongs to the `README.md`, which a reader reaches deliberately. This display is read every session by someone who has read it before.
@@ -41,11 +41,11 @@ package set: content
 
 **The three lines carry no gap between them.** They are one stanza: what the project holds, what the set is called, and how much of it is in force.
 
-**The list leads and the set's name follows it.** The packages are what the engineer is looking for and the name is what accounts for them, so the name reads as a caption under the thing it explains rather than as a heading over a list nobody has seen yet. It sits above the count for the same reason: the count is arithmetic on the list and closes the stanza.
+**The list leads and the set's name follows it.** The packages are what the operator is looking for and the name is what accounts for them, so the name reads as a caption under the thing it explains rather than as a heading over a list nobody has seen yet. It sits above the count for the same reason: the count is arithmetic on the list and closes the stanza.
 
-**The set is named in the engineer's own wording** — `package set: content` — rather than in a restatement of it. It is what they type to declare one, and the line that reports it says the same thing back.
+**The set is named in the operator's own wording** — `package set: content` — rather than in a restatement of it. It is what they type to declare one, and the line that reports it says the same thing back.
 
-**Every installed package is listed, in the order the session-start notice lists them.** The active ones are bold and the deactivated ones are italic. None is omitted and none is replaced by a count: the engineer is being told what the project holds and which half of it is in force.
+**Every installed package is listed, in the order the session-start notice lists them.** The active ones are bold and the deactivated ones are italic. None is omitted and none is replaced by a count: the operator is being told what the project holds and which half of it is in force.
 
 **The count line says how many, which the emphasis does not.** Eight names in mixed weight are read one at a time, and the count is read at once. It also states the total, which nothing else on the line does.
 
@@ -97,13 +97,13 @@ Then **one blank line**, then the block, which ends the loading part:
 
 **These are the whole of what is printed.** Nothing else accompanies them — no greeting, no account of what is about to be read, no name for the block itself. The package set is the one part that is not always present, and its absence is the ordinary case rather than an omission.
 
-**The load line says when the rules load, and how to load them now.** It ends the session-start message, after the notice, so it is what the engineer reads last before typing. It states the one fact the engineer needs before the first prompt: the rules load on that prompt, whatever it is, and `/load` loads them with no other request. The session-start notice has no close of its own, because this line says what a close said. The plugin that prints it carries the `/load` skill, so the command it names is always available.
+**The load line says when the rules load, and how to load them now.** It ends the session-start message, after the notice, so it is what the operator reads last before typing. It states the one fact the operator needs before the first prompt: the rules load on that prompt, whatever it is, and `/load` loads them with no other request. The session-start notice has no close of its own, because this line says what a close said. The plugin that prints it carries the `/load` skill, so the command it names is always available.
 
-**The load line is left out where Claude Code was started with `/load`.** Started as `claude /load`, the rules load on that prompt, so a line telling the engineer to enter `/load` tells them nothing. The harness gives a hook no record of how Claude Code was started, so `session-start.sh` runs `started-with-load.sh`, which reads the command lines of the processes above it and finds the one that is Claude Code. Its prompt counts as `/load` where it is `/load` or `/slasher:load` with no `help` after it, or `load rules`. Where the script finds no Claude Code process, as in the desktop app or the cloud, or any other prompt, the load line prints. A wrong answer either way costs one line of the display and nothing else.
+**The load line is left out where Claude Code was started with `/load`.** Started as `claude /load`, the rules load on that prompt, so a line telling the operator to enter `/load` tells them nothing. The harness gives a hook no record of how Claude Code was started, so `session-start.sh` runs `started-with-load.sh`, which reads the command lines of the processes above it and finds the one that is Claude Code. Its prompt counts as `/load` where it is `/load` or `/slasher:load` with no `help` after it, or `load rules`. Where the script finds no Claude Code process, as in the desktop app or the cloud, or any other prompt, the load line prints. A wrong answer either way costs one line of the display and nothing else.
 
 **It says *Slasher's rules*.** It stands under a title, a copyright, and a license, none of which is a sentence, so it names its subject itself.
 
-**The loading line says what the wait is.** It prints on the first prompt, as the read starts, and the response that carries the read loads every installed package's rules. That is a wait an engineer sees. The line names it rather than leaving a pause unexplained, and the figure under it fills the wait.
+**The loading line says what the wait is.** It prints on the first prompt, as the read starts, and the response that carries the read loads every installed package's rules. That is a wait an operator sees. The line names it rather than leaving a pause unexplained, and the figure under it fills the wait.
 
 **The title leads.** It is the first line of the display, and the display is printed before the agent's response begins, so nothing the agent writes can stand ahead of it.
 
@@ -115,7 +115,7 @@ Then **one blank line**, then the block, which ends the loading part:
 
 **The title names the work, so the copyright line does not.** The title stands above it and names the work outright, and the copyright line carries the owner and the year alone.
 
-**Emphasis is available on the package set stanza and nowhere else in this display.** The stanza's bold and italic work because the agent prints it, and the agent's output is rendered as markdown. The display the harness prints is plain text, as the session-start notice is, and markup there reaches the engineer as literal asterisks.
+**Emphasis is available on the package set stanza and nowhere else in this display.** The stanza's bold and italic work because the agent prints it, and the agent's output is rendered as markdown. The display the harness prints is plain text, as the session-start notice is, and markup there reaches the operator as literal asterisks.
 
 **This surface is where a standing statement belongs, and the notice is not.** A line that never changes stops being read, which is this system's own argument against a permanent segment on the session-start notice. That notice reports what is installed and what is open, and its content moves. This display prints a copyright and a license that never move, once per session, at the one moment the system is announced as itself rather than used. A statement of what the work is sits with them rather than against them.
 
@@ -150,7 +150,7 @@ Then **one blank line**, then the block, which ends the loading part:
 ```
 Slasher: Human in the Loop Harness
 
-The engineer decides. The agent generates. Humanity rules.
+The operator decides. The agent generates. Humanity rules.
 ```
 
 14. The title leads. It is the first line of the display, and nothing the agent writes stands ahead of it.
@@ -179,14 +179,14 @@ package set: content
 
 30. The stanza's lines carry no gap between them.
 31. The package list leads. The set's name follows it, above the count. The count closes the stanza.
-32. The set is named in the engineer's own wording, as in `package set: content`, not in a restatement of it.
+32. The set is named in the operator's own wording, as in `package set: content`, not in a restatement of it.
 33. Every installed package is listed, in the order the session-start notice lists them.
 34. Active packages are bold. Deactivated packages are italic.
 35. No package is omitted, and none is replaced by a count.
 36. The count line states how many are active and the installed total, in the form `(N active of M installed)`.
 37. No legend is printed.
 38. Emphasis is available on the package set stanza and nowhere else in the display.
-39. The harness display is plain text, where markup reaches the engineer as literal asterisks.
+39. The harness display is plain text, where markup reaches the operator as literal asterisks.
 40. Then one blank line, then the copyright notice and the license line, on consecutive lines with no gap between them:
 
 ```
@@ -398,3 +398,4 @@ Changed by Scott Bellware on Sun Nov 8 2026 at 17:25:11 PT
 Changed by Scott Bellware on Sun Nov 8 2026 at 23:05:51 PT
 Changed by Scott Bellware on Thu Nov 12 2026 at 22:39:02 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 15:19:02 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

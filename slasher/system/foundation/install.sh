@@ -83,7 +83,7 @@ override default behavior where they conflict; explicit user instructions still 
 `SessionStart` hook in the Slasher plugin, `.claude/skills/slasher/`, runs
 `slasher/system/foundation/session-start.sh`, which reads the package directories
 actually present and emits the `Slasher installed at … — N packages: …` notice, followed
-by a line telling the engineer the rules load on the first prompt, or to type `/load` — the
+by a line telling the operator the rules load on the first prompt, or to type `/load` — the
 command that asks for the read instruction the hook carries to be acted on now;
 a status line keeps the system's presence on screen for the rest of the session, beside
 the working directory, branch, and any uncommitted, untracked, or unpushed work.
@@ -305,7 +305,7 @@ warn_ignored_claude_files() {
 # Ensure .claude/settings.json carries the status line. Unlike AGENTS.md and CLAUDE.md, this file
 # cannot be safely appended to — merging JSON needs a JSON tool that may not be installed, and a
 # corrupted settings.json silently disables every setting in it. So an existing file is never
-# modified: the exact block, or the keys to remove, is printed for the engineer. Note that
+# modified: the exact block, or the keys to remove, is printed for the operator. Note that
 # adopting the status line replaces whatever status line they had configured. Idempotent.
 place_settings_json() {
   if [ -f .claude/settings.json ] && grep -q 'foundation/session-start.sh\|foundation/startup-display.sh' .claude/settings.json; then
@@ -502,9 +502,9 @@ migrate_machine() {
 # state, and it stays narrow accordingly: it moves only when the old directory is
 # present and the new one is absent, so there is exactly one reading of what should
 # happen. Anything else is reported and left alone — an installer guessing at a merge
-# of two directories of records is worse than a engineer doing it deliberately. The
+# of two directories of records is worse than a operator doing it deliberately. The
 # move is a plain mv rather than git mv, which would fail on records that were never
-# committed; git detects the rename when the engineer commits it.
+# committed; git detects the rename when the operator commits it.
 migrate_work_sessions() {
   old_dir="$own/sessions"
   new_dir="$own/work-sessions"
@@ -659,7 +659,7 @@ migrate_note_tag() {
 }
 
 # Retag a project's work items [work]. A piece of work to be done was tagged [work-item] until
-# 2026-10-29, and the engineer settled then that the installer converts a project's items. Only the
+# 2026-10-29, and the operator settled then that the installer converts a project's items. Only the
 # Tags line changes. The same narrow semantics as migrate_note_tag.
 migrate_work_tag() {
   items_dir="$own/items"

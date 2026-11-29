@@ -5,7 +5,7 @@ argument-hint: "[<item> | <feature> | <experiment> | <content> | help]"
 disable-model-invocation: true
 ---
 
-The engineer typed `/start $ARGUMENTS`. `/start` acts on an item, as `/item start` does, or on a feature, an experiment, or content, as `/feature start`, `/experiment start`, and `/content start` do.
+The operator typed `/start $ARGUMENTS`. `/start` acts on an item, as `/item start` does, or on a feature, an experiment, or content, as `/feature start`, `/experiment start`, and `/content start` do.
 
 1. Where the first word is `help`, print the text of `help.md` in the `item` skill's directory, beside this skill's, and do nothing more.
 2. Where the words name an item, make it Active, from Open, or from Recorded for a goal or an aspiration, as `/item start` does. From the project root, run `slasher/system/foundation/load-rules.sh the-items-directory-holds-one-file-per-item`.

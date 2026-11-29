@@ -1,13 +1,13 @@
 # Anything given to `/private` is recorded only in the private directory
 
-**Trigger:** When the engineer types `/private`, or asks to write, read, or list a private record, or starts or ends a private session
+**Trigger:** When the operator types `/private`, or asks to write, read, or list a private record, or starts or ends a private session
 
-1. A private record is a record the engineer keeps for a project outside the project's repository. It is not committed with the project.
+1. A private record is a record the operator keeps for a project outside the project's repository. It is not committed with the project.
 2. Anything given to `/private` is recorded only in the private directory. Nothing of it is written into the project.
 3. A private record is a document, an item, a log entry, or a journal entry. In a private session, it is also a work session record, a progression record, or a loop record.
-4. Its contents are what the engineer directs. Write the engineer's words, or what the engineer asks the agent to write. Add nothing on your own initiative.
+4. Its contents are what the operator directs. Write the operator's words, or what the operator asks the agent to write. Add nothing on your own initiative.
 
-**As the engineer stated it:** When the "/private <instruction>" form is used, then private session ends upon comletion of the instruction
+**As the operator stated it:** When the "/private <instruction>" form is used, then private session ends upon comletion of the instruction
 
 ## The private directory
 
@@ -35,18 +35,18 @@
 2. **`item <words>`**: write a private item.
 3. **`log <words>`**: write a private log entry.
 4. **`journal <words>`**: write a private journal entry, by the journal package's private-journal-convention, as `/journal private` does.
-5. **Nothing**, a bare `/private`: start a private session, and wait for the engineer's request.
+5. **Nothing**, a bare `/private`: start a private session, and wait for the operator's request.
 6. **`session <instruction>`**: start a private session, carry out the instruction in it, and then end it.
 7. **`end`**, or **`session end`**: end the private session.
-8. **`<instruction>`**, words that are not a subcommand and not a path to an existing file: start a private session, carry out the words as the engineer's instruction in it, and then end it, as `session <instruction>` does.
+8. **`<instruction>`**, words that are not a subcommand and not a path to an existing file: start a private session, carry out the words as the operator's instruction in it, and then end it, as `session <instruction>` does.
 
 ## A private session
 
 1. A bare `/private` starts a private session. It lasts until the session ends, or until `/private end` or `/private session end`.
 2. `/private <instruction>`, or `/private session <instruction>`, starts a private session, carries out the instruction in it, and then ends it. The session ends when the reply that carries out the instruction is done: delete its state file, where there is one, and say that records go into the project again. Starting it ends an unrecorded session, as a bare `/private` does, so delete the unrecorded session's state file, where there is one.
-3. In a private session, every record the agent writes goes to the private directory, in the directory for its kind, and never into the project. That holds for a record the engineer asks for and for a record a rule asks for.
+3. In a private session, every record the agent writes goes to the private directory, in the directory for its kind, and never into the project. That holds for a record the operator asks for and for a record a rule asks for.
 4. A record is a file under `slasher/local/` that a rule tells the agent to write: an item, a log entry, a journal entry, a work session record, a progression record, or a loop record.
-5. Carry out the instruction in the private session, then end it. Where no instruction was typed, or the `/private` was bare, start the private session and wait for the engineer's request.
+5. Carry out the instruction in the private session, then end it. Where no instruction was typed, or the `/private` was bare, start the private session and wait for the operator's request.
 6. When the private session starts, say once that the session's records go to the private directory. Say it again when it ends. A session started with an instruction says both in the one reply.
 7. A file that is not a record still changes in the project, as the work asks. Code, a test, a rule, a vocabulary, a README, and a skill are not records.
 8. The log-entry hook still writes into the project's log. In a private session, move each entry it writes to the private log directory, before anything is committed.
@@ -56,12 +56,12 @@
 
 ## A private session times out
 
-1. A private session times out when 4 minutes pass with no prompt from the engineer.
+1. A private session times out when 4 minutes pass with no prompt from the operator.
 2. The plugin's hook on each prompt keeps the time. A bare `/private`, or `/private session`, writes the session's state file, in `~/.local/state/slasher/private-sessions/`, named for the session. Each prompt in the private session writes its time there. `/private end`, or `/private session end`, removes the file.
-3. Where a prompt comes more than 4 minutes after the last one, the hook tells the agent so. Before anything else, ask the engineer, through the selection interface, whether to continue the private session or end it.
+3. Where a prompt comes more than 4 minutes after the last one, the hook tells the agent so. Before anything else, ask the operator, through the selection interface, whether to continue the private session or end it.
 4. The options are **Continue** and **End**. Continue keeps the private session, and its 4 minutes count from the prompt that brought the question.
 5. End ends the private session: delete the state file the hook names, and say that the session's records go into the project again.
-6. Then take up the prompt that brought the question, under what the engineer selected.
+6. Then take up the prompt that brought the question, under what the operator selected.
 7. The question carries no decision marker, and nothing about it is logged.
 
 ## A private record's shape
@@ -73,22 +73,22 @@
 5. **A work session record, a progression record, or a loop record** takes the shape its own rule gives it, with no log entry in the project and no commit.
 6. Where a file of that name is already there, ask, through the selection interface, whether to replace it or to use another name.
 
-## Only on the engineer's command
+## Only on the operator's command
 
-1. Write, read, or list a private record only when the engineer asks for it. A private session is the engineer's request for every record the session writes.
-2. `/private read` reads the record the engineer names. `/private list` lists the project's private records, of every kind or of the kind named.
+1. Write, read, or list a private record only when the operator asks for it. A private session is the operator's request for every record the session writes.
+2. `/private read` reads the record the operator names. `/private list` lists the project's private records, of every kind or of the kind named.
 3. Do not read a private record at session start.
-4. Do not read one to answer a question, unless the engineer names it.
+4. Do not read one to answer a question, unless the operator names it.
 5. Do not offer to write a private record, or name the private directory as a place to put something.
 6. Log nothing in the project about a private record: not its creation, a change to it, its being read, or its move into the project. This holds where another rule asks for a log entry.
 7. A private item takes no log entry in the project when it is written or when its state changes.
 8. A private record takes no commit.
-9. Whether the private directory is under version control is the engineer's decision. Neither ask for it nor forbid it.
+9. Whether the private directory is under version control is the operator's decision. Neither ask for it nor forbid it.
 
 ## Moving a private record into the project
 
-1. A private record moves into the project only on the engineer's command.
-2. The engineer names where it goes. Where the engineer names no place, ask, through the selection interface.
+1. A private record moves into the project only on the operator's command.
+2. The operator names where it goes. Where the operator names no place, ask, through the selection interface.
 3. Before the move, name the record and its destination, and ask, through the selection interface, whether to move it. The move publishes it to every reader of the repository.
 4. Move the file with its content unchanged, and remove it from the private directory.
 5. It is then a file of the project. Where it goes under `slasher/local/`, it takes that directory's conventions from then on.
@@ -100,9 +100,9 @@
 1. Private means kept out of the project's repository and out of the session-start read, and nothing more.
 2. It does not keep a record on the machine. A record the agent writes or reads is plain text in the session. It reaches the model provider, the local transcript, and any hook that is installed.
 
-**Why:** an engineer has material about a project that is not for the project's repository: a draft not ready to share, a note about a person, an idea not ready to be seen, or a document from someone else. Kept in the repository, it is committed and read by every reader. Kept anywhere else, the agent cannot find it. One command that records only in a fixed directory per project, read only on command, keeps it at hand without publishing it.
+**Why:** an operator has material about a project that is not for the project's repository: a draft not ready to share, a note about a person, an idea not ready to be seen, or a document from someone else. Kept in the repository, it is committed and read by every reader. Kept anywhere else, the agent cannot find it. One command that records only in a fixed directory per project, read only on command, keeps it at hand without publishing it.
 
-**How to apply:** when the engineer types `/private`, record what was given in the project's directory for its kind under `~/.local/share/slasher/`. Do only the act asked for, write nothing into the project, log nothing, and commit nothing. In a private session, write every record there until the session or the private session ends. On `/private <instruction>` or `/private session <instruction>`, carry out the instruction, then end the private session in the same reply.
+**How to apply:** when the operator types `/private`, record what was given in the project's directory for its kind under `~/.local/share/slasher/`. Do only the act asked for, write nothing into the project, log nothing, and commit nothing. In a private session, write every record there until the session or the private session ends. On `/private <instruction>` or `/private session <instruction>`, carry out the instruction, then end the private session in the same reply.
 
 ## History
 
@@ -137,3 +137,4 @@ Changed by Scott Bellware on Mon Nov 16 2026 at 14:56:31 PT
 Changed by Scott Bellware on Mon Nov 16 2026 at 18:36:15 PT
 Changed by Scott Bellware on Tue Nov 17 2026 at 12:40:19 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:11 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

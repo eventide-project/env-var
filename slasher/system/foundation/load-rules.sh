@@ -137,7 +137,7 @@ print_deactivated() {
   first=0
   echo "===== DEACTIVATED: $1 ====="
   echo
-  echo "- Its rules are not printed. If the engineer reactivates it, run: $system/foundation/load-rules.sh --package ${1##*/}"
+  echo "- Its rules are not printed. If the operator reactivates it, run: $system/foundation/load-rules.sh --package ${1##*/}"
 }
 
 for package in "$system/foundation" $(ls -d "$system"/*/ | sed 's|/$||' | grep -v "^$system/foundation$" | sort); do

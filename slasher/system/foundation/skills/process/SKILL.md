@@ -5,7 +5,7 @@ argument-hint: "[help]"
 disable-model-invocation: true
 ---
 
-The engineer typed `/process $ARGUMENTS`.
+The operator typed `/process $ARGUMENTS`.
 
 1. `/process` prints the help of its command domain: `/items` and its alias `/i`, `/current` and its alias `/'`, `/recent` and its alias `/?`, `/next` and its aliases `/proceed` and `/.`, `/next?`, `/unattended`, and `/ask-again` and its alias `/aa`. It takes only `help`.
 2. Where the first word is `help`, or nothing was typed, print the text of `help.md`, in this skill's directory, and do nothing more.

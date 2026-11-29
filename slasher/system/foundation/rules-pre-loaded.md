@@ -50,16 +50,16 @@ Source: system/foundation/source/a-paragraph-is-one-line-and-the-readers-editor-
 
 Source: system/foundation/source/a-process-question-and-its-answer-are-logged.md
 
-1. Log every process question put through the selection interface, with the engineer's answer.
-2. A process question asks the engineer to decide how the work is conducted or what it settles. Examples are *Human in the loop*, the working location, the verdict question, *Accept the plan?*, a wording, and a design.
+1. Log every process question put through the selection interface, with the operator's answer.
+2. A process question asks the operator to decide how the work is conducted or what it settles. Examples are *Human in the loop*, the working location, the verdict question, *Accept the plan?*, a wording, and a design.
 3. A mechanical question is the opposite of a process question. It confirms an act whose outcome is already settled, such as a commit, a push, a merge, a branch deletion, or a worktree removal.
 4. Do not log a mechanical question.
 5. Mark a process question by setting the selection's `metadata.source` to `decision`, in the same call that asks the question.
 6. Set no marker on a mechanical question.
 7. The plugin's `PostToolUse` hook on `AskUserQuestion` runs foundation's `process-question-log.sh`. It writes one log entry to `slasher/local/logs/log/` for each marked question that was answered, and nothing for an unmarked one.
 8. Do not write these entries yourself.
-9. Each entry is an ordinary log entry, with `**Tags:** [decision]` under its title. Its title is the question's first line and the engineer's answer, as in `# Accept the plan? — Accept, selected by the engineer`.
-10. Its body holds the question, the options with their descriptions, the answer, and any notes the engineer added.
+9. Each entry is an ordinary log entry, with `**Tags:** [decision]` under its title. Its title is the question's first line and the operator's answer, as in `# Accept the plan? — Accept, selected by the operator`.
+10. Its body holds the question, the options with their descriptions, the answer, and any notes the operator added.
 11. Commit the entries the hook writes, in the same commit as the change they bear on or separately with a `Log:` prefix.
 
 # A project declares which installed packages are active
@@ -91,7 +91,7 @@ Source: system/foundation/source/a-project-declares-which-installed-packages-are
 - **Inactive:** design-by-efferent, testing
 ```
 
-2. `**Package set:**` is what the engineer declared: a set name, package names, or both, in the grammar `install` takes.
+2. `**Package set:**` is what the operator declared: a set name, package names, or both, in the grammar `install` takes.
 3. `**Packages:**` is what that resolved to, recorded when declared rather than computed at session start.
 4. `**Packages:**` is authoritative.
 5. A package installed later is in neither line, so it stays inactive until a new declaration takes it up.
@@ -109,7 +109,7 @@ Source: system/foundation/source/a-project-declares-which-installed-packages-are
 2. It prints the package's name in a `DEACTIVATED` section, with the command that loads it: `slasher/system/foundation/load-rules.sh --package <name>`.
 3. The read is still unconditional. The declaration decides what it holds.
    Follow only the active packages' rules.
-4. Where the engineer reactivates a package during the session, run its command and follow its rules from then on. No restart is needed.
+4. Where the operator reactivates a package during the session, run its command and follow its rules from then on. No restart is needed.
 5. `update-packages.sh` refreshes a deactivated package like any other, so nothing loaded is stale.
 
 ## What is printed
@@ -132,7 +132,7 @@ Source: system/foundation/source/a-project-declares-which-installed-packages-are
 
 1. A set declared during a session takes effect at the next session.
 2. A declaration does not unload rules already read.
-3. When the engineer declares a set, write the record.
+3. When the operator declares a set, write the record.
 4. Then say that the deactivated packages' rules stay in force for this session.
 5. Also say that Claude must be restarted for those rules to stop applying.
 
@@ -161,7 +161,7 @@ Source: system/foundation/source/a-project-does-not-name-its-downstream-consumer
 5. Leave a historical record that already names a consumer as written. It is not revised to suit a later convention.
 6. The one exception is disclosure, governed by the disclosure rule, not this one. A consumer's name already in a record is that rule's concern.
 7. That correction removes the name and keeps every claim true by stating it at a lower resolution.
-8. The engineer is the authority on what counts as a consumer.
+8. The operator is the authority on what counts as a consumer.
 9. This rule governs what is written from now on. It does not license going back through the records.
 
 ## Where the operational need goes instead
@@ -273,8 +273,8 @@ Source: system/foundation/source/a-projects-durable-context-is-recorded-in-its-c
 
 ## What it does not reach
 
-1. A fact about the engineer rather than the project is outside this rule.
-2. How the engineer wants to be answered, and what they want never offered, are such facts.
+1. A fact about the operator rather than the project is outside this rule.
+2. How the operator wants to be answered, and what they want never offered, are such facts.
 3. A machine-scoped fact goes to per-machine configuration under `~/.config/`, outside any repository, per the a-project-does-not-name-its-downstream-consumers-in-its-own-files rule.
 4. A preference not yet settled as a rule is outside this rule. Ask about it at once rather than holding it.
 5. The harness's own working state is outside this rule. That is a cache, a transcript, or an index of the repository.
@@ -292,7 +292,7 @@ Source: system/foundation/source/a-projects-local-directory-may-be-relocated-by-
 6. Every worktree of a project uses the one relocated directory. Write a record once, there. No merge acts on it, and no record is written on `master` and then again on a branch.
 7. Commit a record in the git repository that holds the relocated directory. Where no git repository holds it, the record is not committed, and say so in the reply that wrote it.
 
-**As the engineer stated it:** A project's local directory can be located in any directory. When the local directory is not in its default location, it's configured in the project registry.
+**As the operator stated it:** A project's local directory can be located in any directory. When the local directory is not in its default location, it's configured in the project registry.
 
 **Why:** a project's own records need not live inside the project, as in a content project whose records belong elsewhere. The registry is per machine and outside every repository, so it can say where they are without the project naming that place.
 
@@ -406,11 +406,11 @@ Source: system/foundation/source/a-time-value-carries-minutes-and-seconds.md
 17. When specifying a new datetime format that includes a time of day, specify it to seconds.
 18. This applies to rules, working-state artifacts, log entries, and any other file, except where this rule names an exception.
 
-# Ask at once when the engineer expresses a preference
+# Ask at once when the operator expresses a preference
 
-Source: system/foundation/source/ask-at-once-when-the-engineer-expresses-a-preference.md
+Source: system/foundation/source/ask-at-once-when-the-operator-expresses-a-preference.md
 
-1. When the engineer expresses a preference about how the work is done, interrupt the work and ask what it changes, through the selection interface.
+1. When the operator expresses a preference about how the work is done, interrupt the work and ask what it changes, through the selection interface.
 2. Do not carry the preference silently, and do not put the question off.
 3. Where the preference corrects what the agent just did, fix the output as well.
 4. A preference is not a rule until it is written. Held by the agent, it is lost at the session boundary.
@@ -427,17 +427,17 @@ Source: system/foundation/source/ask-at-once-when-the-engineer-expresses-a-prefe
 2. An amendment to an existing rule, offered only where a rule covers the subject. It is made in that rule's source, with its History.
 3. A new rule, in `slasher/local/rules/`, with the matching `slasher/local/logs/log/` entry.
 4. A note in `slasher/local/items/`, where the thinking has not stabilized. It is preferred where there is doubt.
-5. Neither, where the engineer does not want the preference recorded. It is taken without argument.
-6. Do not ask again in the same session about a preference the engineer declined to record.
-7. Record the engineer's own words, not a paraphrase or the agent's reading of them from memory.
-8. Deferring is the engineer's choice, not the agent's. Work they want put off, a correction or anything else, they record as an idea.
+5. Neither, where the operator does not want the preference recorded. It is taken without argument.
+6. Do not ask again in the same session about a preference the operator declined to record.
+7. Record the operator's own words, not a paraphrase or the agent's reading of them from memory.
+8. Deferring is the operator's choice, not the agent's. Work they want put off, a correction or anything else, they record as an idea.
 9. The agent does not put off a preference, or the question about it, on its own.
 
-# Present every prompt to the engineer through the selection UI
+# Present every prompt to the operator through the selection UI
 
-Source: system/foundation/source/present-every-prompt-to-the-engineer-through-the-selection-ui.md
+Source: system/foundation/source/present-every-prompt-to-the-operator-through-the-selection-ui.md
 
-1. Every time you prompt the engineer for a selection, a decision, or an answer, present it through the selection UI, the `AskUserQuestion` tool.
+1. Every time you prompt the operator for a selection, a decision, or an answer, present it through the selection UI, the `AskUserQuestion` tool.
 2. This holds for any prompt.
 3. Never use a prose question or a hand-typed list.
 4. Each genuine candidate is an option.
@@ -446,9 +446,9 @@ Source: system/foundation/source/present-every-prompt-to-the-engineer-through-th
 7. Do not search for options just to fill the second place.
 8. Do not say that a lone candidate is the only possibility.
 9. Where there is one genuine candidate, offer it and its negative, labelled *Something else — say what to change*. The negative is a real answer, not an invented option.
-10. This applies whenever you would ask the engineer to decide or answer. That includes a design decision, a "which approach", a confirmation to proceed or commit, and a clarification between interpretations.
-11. Keep plain prose for statements, reports, and explanations that do not ask the engineer to choose.
-12. Where the engineer escapes a selection, by refusing it, stopping it to clarify, or interrupting it, do not put it again on your own. Say where the work stopped, and wait. Put it again when the engineer asks, as with `/ask-again` or `/aa`, or after a clarification they asked for. Put the next question the work reaches without waiting.
+10. This applies whenever you would ask the operator to decide or answer. That includes a design decision, a "which approach", a confirmation to proceed or commit, and a clarification between interpretations.
+11. Keep plain prose for statements, reports, and explanations that do not ask the operator to choose.
+12. Where the operator escapes a selection, by refusing it, stopping it to clarify, or interrupting it, do not put it again on your own. Say where the work stopped, and wait. Put it again when the operator asks, as with `/ask-again` or `/aa`, or after a clarification they asked for. Put the next question the work reaches without waiting.
 
 ## Options in the chat
 
@@ -461,15 +461,15 @@ Source: system/foundation/source/present-every-prompt-to-the-engineer-through-th
 
 Source: system/foundation/source/the-command-domain-table-prints-when-the-rules-have-loaded.md
 
-**When the session-start read concludes, print the plugin's startup table, word for word, then the current line.** The startup table is `command-table-startup.md`, in the plugin's root directory, `.claude/skills/slasher/`: the startup table's rows, a sentence naming the other commands, and the help line. The current line stands one blank line below it, and ends what the read prints: *Type /current or /' for open and active work.* It names `/current` and its alias `/'`, which lists the current items, then the current features and experiments. Print it in the response that carries the read, after the package set stanza where one prints, and ahead of anything else in that response. This holds for a read started by the session's first prompt, by `/load`, and by `load rules`. A read run again after a compaction prints no table, since the engineer asked for nothing.
+**When the session-start read concludes, print the plugin's startup table, word for word, then the current line.** The startup table is `command-table-startup.md`, in the plugin's root directory, `.claude/skills/slasher/`: the startup table's rows, a sentence naming the other commands, and the help line. The current line stands one blank line below it, and ends what the read prints: *Type /current or /' for open and active work.* It names `/current` and its alias `/'`, which lists the current items, then the current features and experiments. Print it in the response that carries the read, after the package set stanza where one prints, and ahead of anything else in that response. This holds for a read started by the session's first prompt, by `/load`, and by `load rules`. A read run again after a compaction prints no table, since the operator asked for nothing.
 
 **The tables are built, not written here.** The plugin build joins the command table from each active package's rows, and writes the startup table's sentence from it, so a package that is not active adds no row. `/command-table`, `/;`, and `/commands` print the joined command table, and `/shortcuts`, `/sc`, and `/:` the shortcuts table, each as it stands and with no rule loaded. How a command's rows are written is the a-command-domain-carries-its-rows-of-the-command-table rule's, which loads when a command is written.
 
 **The agent prints the table, not the harness.** The harness renders its display as plain text, and the table needs markdown. That is the reason the package set stanza is the agent's too.
 
-**Why:** the engineer sees the commands at the moment they can start using them. The startup table is small, so the start of a session fits on the screen. Its sentence still names every command, `/;` prints the full table, and `/slasher help` gives the detail. The current line tells the engineer where to see the work under way, without the time a listing would take at the start of every session.
+**Why:** the operator sees the commands at the moment they can start using them. The startup table is small, so the start of a session fits on the screen. Its sentence still names every command, `/;` prints the full table, and `/slasher help` gives the detail. The current line tells the operator where to see the work under way, without the time a listing would take at the start of every session.
 
-**How to apply:** at the end of the session-start read, print the plugin's `command-table-startup.md` once, then the current line, and then turn to the engineer's request or wait for one.
+**How to apply:** at the end of the session-start read, print the plugin's `command-table-startup.md` once, then the current line, and then turn to the operator's request or wait for one.
 
 # The log holds one file per entry, with a one-line title
 
@@ -525,7 +525,7 @@ Source: system/foundation/source/the-log-holds-one-file-per-entry-with-a-one-lin
 
 1. A bare `/log` writes a log entry for the work the conversation is on. State as its title the decision or finding the work has just reached, with a body where the reasoning will not fit.
 2. Where nothing has been reached, say so and write nothing. Where it is unclear which decision is meant, ask, through the selection interface.
-3. The entry follows every convention of an entry the engineer dictates.
+3. The entry follows every convention of an entry the operator dictates.
 
 # The migration directory holds the plans for moving or restructuring content
 
@@ -562,8 +562,8 @@ Source: system/foundation/source/the-migration-directory-holds-the-plans-for-mov
 Source: system/foundation/source/the-work-sessions-directory-holds-one-record-per-work-session.md
 
 1. `slasher/local/logs/work-sessions/` holds work session records.
-2. A work session record is the chronological narrative of one discrete work session between an engineer and Claude.
-3. A work session is a unit of the engineer's work. It may last hours, a day, or longer.
+2. A work session record is the chronological narrative of one discrete work session between an operator and Claude.
+3. A work session is a unit of the operator's work. It may last hours, a day, or longer.
 4. The discrete piece of work sets a work session's boundaries, not a fixed clock.
 5. A work session record is the guided tour of the work session. It gives what was asked and concluded at each step, in order.
 6. It defines settled vocabulary as that vocabulary arises.
@@ -573,13 +573,13 @@ Source: system/foundation/source/the-work-sessions-directory-holds-one-record-pe
 10. The record points to the durable records throughout. It does not restate them.
 11. The record keeps the reasoning behind each fork in the work. It ties the durable records together as a narrative and keeps the arc.
 12. Write a record at the end of a work session that produced substantial dialogue, decisions, or discovery worth keeping as a narrative.
-13. Write it when the engineer asks. Or propose it when the agent sees the work session has built up such work.
+13. Write it when the operator asks. Or propose it when the agent sees the work session has built up such work.
 14. A trivial work session needs no record. A record is not required for every session.
 15. Also propose it when the agent concludes a feature, an experiment, or a phase, or takes an item to Completed, Realized, Abandoned, or Superseded.
 16. When the agent raises the question of recording, it asks through the AskUserQuestion selection UI, not as a prose question. The prompt offers three options, each naming a **work session record**: **write a new work session record**, **amend the previous work session record**, or **don't write a work session record**. The amend option names the previous record in a few words.
-17. The engineer's selection decides.
+17. The operator's selection decides.
 18. The prompt says "work session", never the shortened "session".
-19. A direct instruction from the engineer to write or amend a record needs no prompt.
+19. A direct instruction from the operator to write or amend a record needs no prompt.
 20. Name a record with the ISO-8601-UTC filename prefix, per the file-names rule: `YYYY-MM-DDTHH-MM-SSZ-<name>.md`.
 
 ## The shape of a work session record
@@ -618,10 +618,10 @@ Source: system/foundation/source/when-the-work-diverges-from-the-plan-the-work-i
 
 1. Where the work shows the plan's intent is mistaken, not merely incomplete, correct the plan.
 2. The test of whether the plan's direction is wrong is whether the plan still says what the work should be. It is not whether the plan says what the work turned out to be.
-3. The engineer may amend a plan for their own reasons at any time. Amend it where the engineer asks. Every amendment, including a correction, is a dated addition.
+3. The operator may amend a plan for their own reasons at any time. Amend it where the operator asks. Every amendment, including a correction, is a dated addition.
 4. This rule removes an obligation, not a permission.
-5. Either side may be stale, and only the engineer can say which. A design may be right about a direction the work drifted from.
-6. This rule settles the ordinary case and leaves that judgment with the engineer.
+5. Either side may be stale, and only the operator can say which. A design may be right about a direction the work drifted from.
+6. This rule settles the ordinary case and leaves that judgment with the operator.
 
 # Work in a downstream project is never offered, and its pending state is not reported
 
@@ -634,7 +634,7 @@ Source: system/foundation/source/work-in-a-downstream-project-is-never-offered-a
 5. It covers every act that moves a downstream project: a refresh, an install, a commit, a push, a regenerated bootstrap.
 6. It covers the projects a machine registry names, and any other repository that consumes this one.
 7. After changing a package, report what changed and stop. Name no downstream project as outstanding, unrefreshed, uninstalled, unpushed, or stale.
-8. Carry out downstream work when the engineer asks, and report what happened once it is done.
+8. Carry out downstream work when the operator asks, and report what happened once it is done.
 9. Answer a question about downstream state plainly and in full.
 
 ## A pending state named is the same offer
@@ -644,11 +644,11 @@ Source: system/foundation/source/work-in-a-downstream-project-is-never-offered-a
 3. *The root `AGENTS.md` is stale in all four* is forbidden. It asks for a regeneration.
 4. A sentence counts as a prompt even when it contains no question.
 5. The precondition form is also forbidden, e.g. *That cannot take effect anywhere until the projects refresh*.
-6. Do not write what a thing is blocked on when the block is only that the engineer has not asked for the next act.
+6. Do not write what a thing is blocked on when the block is only that the operator has not asked for the next act.
 
 ## What this does not forbid
 
-1. Doing the work, when the engineer asks for it.
+1. Doing the work, when the operator asks for it.
 2. Do it with no preamble weighing whether the instruction was wise.
 3. Reporting what was done, after doing it.
 4. A report of work carried out is a result. A report of work not carried out is a prompt.

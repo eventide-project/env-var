@@ -6,11 +6,11 @@
 
 **It records no lifecycle history.** Not what the term used to name, what directory it used to sit in, when it changed, or what governed it before. That belongs to the log.
 
-**As the engineer stated it:** vocabulary entries should not record the lifecycle history of an entry.
+**As the operator stated it:** vocabulary entries should not record the lifecycle history of an entry.
 
 **It carries no pointers.** Not *Its rule is …*, not *see the … rule*, and not a reference sending the reader to another vocabulary or to a section elsewhere in the file. A reader came for the meaning, and a pointer answers a question they did not ask.
 
-**As the engineer stated it:** there should be no pointers in vocabulary entries.
+**As the operator stated it:** there should be no pointers in vocabulary entries.
 
 ## What is not lifecycle history
 
@@ -18,7 +18,7 @@
 
 **The STE note stays whole.** What the STE dictionary says about a word, the category it is reserved in, and the reservation mechanism its note names are facts about the term as it stands. The note's own citation is part of the note rather than a pointer out of the entry.
 
-**A distinction against a neighbouring term stays**, and it is not a pointer even when it names one. **As the engineer stated it:** these are fine, they provide meaning through contrast, which can be useful in a vocabulary. Naming the neighbour is how the contrast is drawn, and the contrast is meaning rather than a direction to read elsewhere.
+**A distinction against a neighbouring term stays**, and it is not a pointer even when it names one. **As the operator stated it:** these are fine, they provide meaning through contrast, which can be useful in a vocabulary. Naming the neighbour is how the contrast is drawn, and the contrast is meaning rather than a direction to read elsewhere.
 
 **The test is the tense.** An entry written in the present says what the term means. A clause carrying a date, a *until*, a *was*, or a *no longer* is recording a change, and the change is the log's.
 
@@ -100,3 +100,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Mon Oct 26 2026 at 14:41:43 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 21:09:28 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT

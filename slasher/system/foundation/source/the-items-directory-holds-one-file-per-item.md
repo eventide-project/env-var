@@ -16,7 +16,7 @@
 
 **An item is created as a kind by tagging it with that kind's name.** An item created as a `[mistake]` carries `**Tags:** [mistake]`. A kind needs no description beyond its name, and a kind not named below is as good as one that is. An item created with no kind is tagged `[idea]`.
 
-**As the engineer stated it:** do both: describe each kind, and let any kind be created by its name.
+**As the operator stated it:** do both: describe each kind, and let any kind be created by its name.
 
 **The kinds in common use, and what each holds:**
 
@@ -30,7 +30,7 @@
 - **`[goal]`** — an outcome the project means to reach, which other items serve. It names the end the work is for, and stays open until that end is reached or given up.
 - **`[problem]`** — something wrong or in the way, recorded before anyone knows what to do about it. It states the difficulty on its own, so that it is kept without a solution being named.
 - **`[mistake]`** — something done wrong, recorded with what went wrong and why. A problem may have no author. A mistake is an act that should have gone otherwise, and recording it keeps what was learned from it.
-- **`[brainstorm]`** — the points of a brainstorm begun with no kind, reframed, above the engineer's own words. It starts Recorded and stays Recorded, as a note does. See the brainstorming rule.
+- **`[brainstorm]`** — the points of a brainstorm begun with no kind, reframed, above the operator's own words. It starts Recorded and stays Recorded, as a note does. See the brainstorming rule.
 - **`[note]`** and **`[work]`** — each has a rule of its own: the notes rule, and the work-item section below.
 
 **A kind takes the states every item takes**, and starts and concludes as the table under *The states* gives. Where its own rule says otherwise, as the notes rule and the work-item section do, that rule decides.
@@ -45,7 +45,7 @@
 
 **Both are optional and most items carry neither.** An item is frequently written at the moment its material is at hand, which is exactly when a ranking decision is what is being put off. An unranked item is not a defect.
 
-**Renumbering on insert is the cost, and it is accepted.** Putting an item at a given rank moves every item below it, so a change of priority changes several files. That is the cost of each item stating its own position in a form that reads as the order the engineer gave.
+**Renumbering on insert is the cost, and it is accepted.** Putting an item at a given rank moves every item below it, so a change of priority changes several files. That is the cost of each item stating its own position in a form that reads as the order the operator gave.
 
 **An item's content is point-in-time.** What an item says was true when it was written — the work that was in progress, the rules as they stood, the artifacts that existed. **A reference inside an item that time has overtaken is not a defect and is not chased.** An item waiting on an experiment does not stop being correct when that experiment is superseded, because it records what it was waiting for.
 
@@ -58,9 +58,9 @@
 - **A provenance footer** ends the file (see the working-state-artifacts-carry-a-provenance-footer rule).
 - **A log entry** pairs with it on creation and on each change of state (see the a-log-entry-is-written-for-an-item-on-creation-on-each-settled-resolution-and-on-a-change-of-state rule).
 - **No code samples** (see the an-item-that-sequences-work-contains-no-code-samples rule).
-- **The reply that creates an item gives its ordinal**, as `i5`: its row in `/current`, or in `/items` where `/current` does not list it, as for a Recorded item. The engineer can then name it without printing a list (see the a-printed-list-of-records-is-formatted-as-a-table-or-as-a-list-of-rows rule).
+- **The reply that creates an item gives its ordinal**, as `i5`: its row in `/current`, or in `/items` where `/current` does not list it, as for a Recorded item. The operator can then name it without printing a list (see the a-printed-list-of-records-is-formatted-as-a-table-or-as-a-list-of-rows rule).
 
-**As the engineer stated it:** Print the ordinal of a new item when it's created, either the i-ordinal or the p-ordinal
+**As the operator stated it:** Print the ordinal of a new item when it's created, either the i-ordinal or the p-ordinal
 
 **Nothing else is required.** An item that settles things records them as dated **Settled** resolutions and marks what it deliberately leaves out in an **Out of Scope / Deferred** tail. An item that sequences work carries checkbox tasks stating behavior. An item that does neither carries neither. **The four rules this replaces fixed a spine.** This one does not: an item is thinking, and a shape imposed on thinking is ceremony wherever the thinking does not have it.
 
@@ -71,7 +71,7 @@ Every item carries a `**State:**` line, from the moment it is written. **Each ki
 | Kind | Starts | Concludes when the work succeeds |
 |---|---|---|
 | Idea, improvement, plan | Open | Realized |
-| Goal, aspiration | Recorded | Realized, only when the engineer says so |
+| Goal, aspiration | Recorded | Realized, only when the operator says so |
 | Work item, rework | Open | Completed |
 | Correction, mistake | Open | Corrected |
 | Problem | Open | Resolved |
@@ -84,21 +84,27 @@ A kind the table does not name starts Open and concludes Realized, as an idea do
 **The starting and in-progress states:**
 
 - **Open** — the work has not started, whether the thinking is settled or not.
-- **Recorded** — the starting state of a goal, an aspiration, a design, and a note. A design and a note never leave it. See the a-note-is-a-remark-worth-keeping-whose-one-state-recorded-never-changes rule. The engineer can make a goal or an aspiration Active, or leave it Recorded.
+- **Recorded** — the starting state of a goal, an aspiration, a design, and a note. A design and a note never leave it. See the a-note-is-a-remark-worth-keeping-whose-one-state-recorded-never-changes rule. The operator can make a goal or an aspiration Active, or leave it Recorded.
 - **Active** — the work is in progress. An item becomes Active when its work starts, from Open, or from Recorded for a goal or an aspiration.
 - **Progression** — the item turned into a progression, such as a feature, an experiment, or an implementation, which carries its work. The item and the progression record name each other.
 
-**An item that turns into a progression takes `Progression`.** It takes it when the progression is created for it. It follows the progression: when the progression is Completed or Affirmed, the item takes its kind's concluding state. When the progression reaches any other concluding state, or is set aside, the agent asks the engineer what state the item takes. An item in Progression is a current item, and its progression is listed as current work too.
+**An item that turns into a progression takes `Progression`.** It takes it when the progression is created for it. It follows the progression: when the progression is Completed or Affirmed, the item takes its kind's concluding state. When the progression reaches any other concluding state, or is set aside, the agent asks the operator what state the item takes. An item in Progression is a current item, and its progression is listed as current work too.
 
-**An item started directly takes an implementation.** An item is started directly where the engineer asks to start it or do it without naming a kind, as *Do #4 unattended*. The progression created for it is an implementation, titled `Implementation — <name>`, tagged `[implementation]`, on an `implementation/<subject>` branch. A request that names a kind, as *Start #1 as an unattended feature*, creates that kind. `/item start` and `/start` keep their meaning: they make an item Active and create no progression.
+**While a progression carries an item's work, the item holds what the work should produce, and the progression holds how it went.** Design and analysis go on the item. A design decision is one that would still matter after the branch is deleted, because a user would notice it. It goes on the item as a dated Settled resolution, even when it is made during the progression, in the operator's words where the operator stated it, noting that it came during the progression. A point that settles nothing goes in the item's body, not as a resolution. A point that is new work becomes a new item. Each fact is written in one place, and the other record points to it.
 
-**As the engineer stated it:** When an item is started directly, call it an implementation rather than a featyre
+**At the conclusion, the item takes a closing line** naming the progression's concluding state and its path, after the reconciliation the a-progression-runs-on-a-branch-to-a-declared-end rule asks for.
 
-**As the engineer stated it:** When an item turns into an implementation, change its state to "implementation".
+**As the operator stated it:** Make sure that information is not lost between items and progressions. Determine where new information goes.
+
+**An item started directly takes an implementation.** An item is started directly where the operator asks to start it or do it without naming a kind, as *Do #4 unattended*. The progression created for it is an implementation, titled `Implementation — <name>`, tagged `[implementation]`, on an `implementation/<subject>` branch. A request that names a kind, as *Start #1 as an unattended feature*, creates that kind. `/item start` and `/start` keep their meaning: they make an item Active and create no progression.
+
+**As the operator stated it:** When an item is started directly, call it an implementation rather than a featyre
+
+**As the operator stated it:** When an item turns into an implementation, change its state to "implementation".
 
 **The concluding states, by kind:**
 
-- **Realized** — what the item describes exists. A goal or an aspiration is Realized only when the engineer says so.
+- **Realized** — what the item describes exists. A goal or an aspiration is Realized only when the operator says so.
 - **Corrected** — what was wrong is put right. A correction and a mistake take it.
 - **Resolved** — the problem no longer stands. A problem takes it.
 - **Completed** — the work is complete. A work item and a rework item take it.
@@ -114,11 +120,11 @@ A kind the table does not name starts Open and concludes Realized, as an idea do
 
 **Deferred and Discontinued differ in intent.** A Deferred item is kept to do later. A Discontinued item has no plan to do it.
 
-**As the engineer stated it:** rename “lapse” to “obsolete”. And it should be applicable to all item categories, including work items.
+**As the operator stated it:** rename “lapse” to “obsolete”. And it should be applicable to all item categories, including work items.
 
 **Absence is not a state**, and an item without a line is a defect.
 
-**Any state but Open, Active, and Recorded can be taken back**, by resume. That includes every concluding state, and Deferred, Suspended, Discontinued, Obsolete, Superseded, and Abandoned. Resume returns the item to Open or to Active, as the engineer's words say. Where they do not say which, the agent asks.
+**Any state but Open, Active, and Recorded can be taken back**, by resume. That includes every concluding state, and Deferred, Suspended, Discontinued, Obsolete, Superseded, and Abandoned. Resume returns the item to Open or to Active, as the operator's words say. Where they do not say which, the agent asks.
 
 **An item that carries two kind tags concludes as the kind its tags decide.** An item tagged both `[idea]` and `[design]` concludes as an idea. A correction and a rework item carry the same three tags, and the first tag decides: a correction concludes `Corrected`, and a rework item `Completed`.
 
@@ -126,9 +132,9 @@ A kind the table does not name starts Open and concludes Realized, as an idea do
 
 **Complete concludes an item in its kind's concluding state**, as the table gives.
 
-**Where the engineer asks for an item to be concluded and names no state, the state is put to the engineer through the selection interface.** Each concluding state the item can take is an option. The agent does not choose the state, and does not conclude the item before the engineer selects one. *Conclude that item* names no state. *That item is done* names one. *Complete that item* names its kind's concluding state.
+**Where the operator asks for an item to be concluded and names no state, the state is put to the operator through the selection interface.** Each concluding state the item can take is an option. The agent does not choose the state, and does not conclude the item before the operator selects one. *Conclude that item* names no state. *That item is done* names one. *Complete that item* names its kind's concluding state.
 
-**As the engineer stated it:** When an item or an implementation is concluded without the engineer having given the concluding state, present the engineer with the state options using AskUserQuestion.
+**As the operator stated it:** When an item or an implementation is concluded without the operator having given the concluding state, present the operator with the state options using AskUserQuestion.
 
 ## A work item
 
@@ -198,8 +204,8 @@ Change the state line as the item reaches another word, leave the file's name as
 36. Every item carries a `**State:**` line from the moment it is written, holding one of the words below and no other. Absence is not a state, and an item without the line is a defect.
 37. Start an idea, an improvement, a plan, a work item, a rework item, a correction, a mistake, and a problem **Open**. **Open** means the work has not started, whether its thinking is settled or not. A kind not named here starts Open and concludes Realized.
 38. Make an item **Active** when its work starts. **Active** is the in-progress state.
-39. Start a goal, an aspiration, a design, a note, and a brainstorm **Recorded**. A design, a note, and a brainstorm stay Recorded. Make a goal or an aspiration Active from Recorded where the engineer asks, or leave it Recorded.
-40. **Realized** — what it describes exists. An idea, an improvement, a plan, a goal, and an aspiration conclude Realized. A goal or an aspiration is Realized only when the engineer says so.
+39. Start a goal, an aspiration, a design, a note, and a brainstorm **Recorded**. A design, a note, and a brainstorm stay Recorded. Make a goal or an aspiration Active from Recorded where the operator asks, or leave it Recorded.
+40. **Realized** — what it describes exists. An idea, an improvement, a plan, a goal, and an aspiration conclude Realized. A goal or an aspiration is Realized only when the operator says so.
 41. **Deferred** — kept to do later, with no date and no one working toward it.
 42. An item merely waiting its turn is not **Deferred**. It carries `**Waits for:**` and whatever state its thinking has reached.
 43. **Suspended** — paused, not ended.
@@ -207,7 +213,7 @@ Change the state line as the item reaches another word, leave the file's name as
 45. **Abandoned** — dropped by decision.
 46. **Obsolete** — it lost its relevance over time, as the work moved past it with no one deciding. Where a decision dropped it, it is **Abandoned**. Any item that changes state takes it.
 47. **Discontinued** — stopped, with no plan to do it. It is not current work, so the list of current items leaves it out. Deferred is kept to do later, and Discontinued has no plan to do it.
-48. Take back any state but Open, Active, and Recorded with resume, to Open or Active as the engineer's words say. Where they do not say which, ask. Conclude an item whose work is done on an experiment's branch when the work is done, in its kind's concluding state. Do not wait for the merge, and name the branch.
+48. Take back any state but Open, Active, and Recorded with resume, to Open or Active as the operator's words say. Where they do not say which, ask. Conclude an item whose work is done on an experiment's branch when the work is done, in its kind's concluding state. Do not wait for the merge, and name the branch.
 49. At each change of state, change the `**State:**` line. Do not rename the file.
 50. At each change of state, write the log entry.
 51. An item tagged `[work]` is a piece of work to be done.
@@ -222,10 +228,10 @@ Change the state line as the item reaches another word, leave the file's name as
 60. Answer a question that runs against what an item settled, and record the change.
 61. Do not refuse to answer until the item is amended.
 62. Reconcile a settled item; never regenerate it. Where one item names another as what it realizes, the named item is the source of truth. Reconcile it; never regenerate it from the work downstream.
-63. Where the engineer asks for an item to be concluded and names no state, put the concluding states the item can take to the engineer through the selection interface. Do not choose the state, and do not conclude the item before the engineer selects one. *Conclude that item* names no state. *That item is done* names one. The progressions rule asks the same for a progression concluded with no state named. *Complete that item* names its kind's concluding state.
+63. Where the operator asks for an item to be concluded and names no state, put the concluding states the item can take to the operator through the selection interface. Do not choose the state, and do not conclude the item before the operator selects one. *Conclude that item* names no state. *That item is done* names one. The progressions rule asks the same for a progression concluded with no state named. *Complete that item* names its kind's concluding state.
 64. **Progression** — when a progression, such as a feature, an experiment, or an implementation, is created for an item, the item takes Progression. The progression carries the item's work, and the two records name each other. It is a current item, and its progression is listed as current work too.
-65. When the progression is Completed or Affirmed, the item takes its kind's concluding state. When it reaches another concluding state, or is set aside, ask the engineer what state the item takes.
-66. An item started directly, where the engineer asks to start it or do it without naming a kind, takes an implementation: titled `Implementation — <name>`, tagged `[implementation]`, on an `implementation/<subject>` branch. A request that names a kind creates a progression of that kind. `/item start` and `/start` make an item Active and create no progression.
+65. While a progression carries an item's work, the item holds what the work should produce: design and analysis. A design decision, one that would still matter after the branch is deleted, goes on the item as a dated Settled resolution, even when made during the progression, noting that. A point that settles nothing goes in the item's body, and new work becomes a new item. Each fact is written in one place, and the other record points to it. At the conclusion, the item takes a closing line naming the progression's concluding state and its path. When the progression is Completed or Affirmed, the item takes its kind's concluding state. When it reaches another concluding state, or is set aside, ask the operator what state the item takes.
+66. An item started directly, where the operator asks to start it or do it without naming a kind, takes an implementation: titled `Implementation — <name>`, tagged `[implementation]`, on an `implementation/<subject>` branch. A request that names a kind creates a progression of that kind. `/item start` and `/start` make an item Active and create no progression.
 
 ## Compression
 
@@ -260,8 +266,11 @@ Change the state line as the item reaches another word, leave the file's name as
 - 2026-11-20, revised: progression replaces implementation in the record sense, a term swap the engineer settled; not re-checked
 - 2026-11-21, revised: an item started directly takes an implementation, which the engineer settled; checked: 102 directives, 99 kept, 3 less precise, 0 lost, 1 repair: a request naming a kind creates a progression of that kind. Left less precise, neither touched by this revision: where a brainstorm's reframed points sit, and that the compressed text limits the no-code-samples directive to an item that sequences work; re-checked: 102 directives, 99 kept, 3 less precise, 0 lost, 1 repair: point 64 says what the Progression state means; re-checked: 102 directives, 100 kept, 2 less precise, 0 lost, the two left as named above
 - 2026-11-28, revised: the reply that creates an item gives its ordinal; checked: 94 directives, 90 kept, 4 less precise, 0 lost. Left less precise, untouched by this revision: where a reframed brainstorm sits, that the no-code-samples directive narrows to an item that sequences work, that a started item's progression is not called a feature, and the selection interface's tool name
+- 2026-11-29, revised: the item holds design and analysis while a progression carries its work, and takes a closing line at the conclusion; checked: 105 directives, 103 kept, 2 less precise, 0 lost. Left less precise, untouched by this revision: where a reframed brainstorm sits, and that the no-code-samples directive narrows to an item that sequences work
 
 ## History
+
+Until Sun Nov 29 2026 no rule said whether a decision made during a progression went on the item or the progression, and the item took no closing line at the conclusion.
 
 Until Sat Nov 28 2026 the reply that created an item gave its path and no ordinal.
 
@@ -392,3 +401,5 @@ Changed by Scott Bellware on Mon Nov 16 2026 at 18:36:15 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:11 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 18:14:09 PT
 Changed by Scott Bellware on Sat Nov 28 2026 at 11:30:40 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 09:36:20 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
