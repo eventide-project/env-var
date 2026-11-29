@@ -69,7 +69,7 @@ Name the file to match the answer. Settle the date first by the journal-entries-
 
 - 2026-10-24, compressed: compression 0.38, change 0.83, solubility 43 → 74, clarity 0.52 → 0.81, 24 directives, 24 kept, 0 less precise, 0 lost, after 2 repairs, re-checked kept
 - 2026-10-28, revised: Why points removed, solubility 74 → 70, clarity 0.81 → 0.81; checked: 24 directives, 24 kept, 0 less precise, 0 lost
-- 2026-10-29, revised: the `Explain` option and every statement about the free-text option are removed, at the engineer's direction; checked: 26 directives, 26 kept, 0 less precise, 0 lost; what is not kept was left out on purpose, in this revision or an earlier one, or is stated in the pre-loaded present-every-prompt-to-the-engineer-through-the-selection-ui rule
+- 2026-10-29, revised: the `Explain` option and every statement about the free-text option are removed, at the engineer's direction; checked: 26 directives, 26 kept, 0 less precise, 0 lost; what is not kept was left out on purpose, in this revision or an earlier one, or is stated in the pre-loaded present-every-prompt-to-the-operator-through-the-selection-ui rule
 - 2026-11-22, revised: dates and times take the named formats, a record's title carries no date, and a journal entry carries no datetime line; checked: 16 directives, 16 kept, 0 less precise, 0 lost
 
 ## History
@@ -83,7 +83,7 @@ Until Thu Oct 29 2026 the ask also carried an `Explain` option, offered under th
 Related:
 
 - the journal-entries-are-recorded-in-the-writers-journal-directory-one-file-per-entry rule — the dating default that settles the date, and the filename stamp
-- the foundation package's present-every-prompt-to-the-engineer-through-the-selection-ui rule — the interface
+- the foundation package's present-every-prompt-to-the-operator-through-the-selection-ui rule — the interface
 
 ---
 
@@ -106,3 +106,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 13:34:54 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 13:40:05 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 13:08:40 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
