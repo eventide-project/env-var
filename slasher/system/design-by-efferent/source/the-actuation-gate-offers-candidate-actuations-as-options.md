@@ -28,7 +28,7 @@ The form is deliberate. It is the form every hinge takes, and the the-hinge-cycl
 
 **Judge distinctness by what the use site states.** Keep a shape that omits an argument. Drop a chained construction and a varied receiver.
 
-Offer them through the selection UI. See the present-every-prompt-to-the-engineer-through-the-selection-ui rule.
+Offer them through the selection UI. See the present-every-prompt-to-the-operator-through-the-selection-ui rule.
 
 If the human chooses one, adopt it as the cradle. If the human writes their own instead, take that actuation or enter a dialogue. Settle the actuation before writing the test file. Do not proceed to the test body until the actuation is settled.
 
@@ -64,7 +64,7 @@ If the human chooses one, adopt it as the cradle. If the human writes their own 
 - 2026-10-27, re-checked: 19 directives, 19 kept, 0 less precise, 0 lost
 - 2026-10-28, revised: How to apply removed, each directive only it carried moved to the section it belongs to, solubility 56 → 61, clarity 0.76 → 0.77; checked: 20 directives, 17 kept, 3 less precise, 0 lost, 3 repairs, re-checked kept
 - 2026-10-28, revised: Why points removed, solubility 61 → 64, clarity 0.77 → 0.77; checked: 19 directives, 19 kept, 0 less precise, 0 lost
-- 2026-10-29, revised: the `Explain` option and every statement about the free-text option are removed, at the engineer's direction; checked: 29 directives, 21 kept, 5 less precise, 3 lost; what is not kept was left out on purpose, in this revision or an earlier one, or is stated in the pre-loaded present-every-prompt-to-the-engineer-through-the-selection-ui rule
+- 2026-10-29, revised: the `Explain` option and every statement about the free-text option are removed, at the engineer's direction; checked: 29 directives, 21 kept, 5 less precise, 3 lost; what is not kept was left out on purpose, in this revision or an earlier one, or is stated in the pre-loaded present-every-prompt-to-the-operator-through-the-selection-ui rule
 
 ## History
 
@@ -113,3 +113,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 13:34:54 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 13:40:05 PT
+Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
