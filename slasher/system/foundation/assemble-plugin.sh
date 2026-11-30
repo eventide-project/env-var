@@ -50,10 +50,12 @@ rm -rf "$plugin"
 mkdir -p .claude/skills
 cp -R "$system/foundation/plugin" "$plugin"
 
-for skill in "$system"/*/skills/*/; do
+# A package under ext/, as ext/hugo, is named by its path under the system, as the package set names
+# it.
+for skill in "$system"/*/skills/*/ "$system"/ext/*/skills/*/; do
   [ -f "${skill}SKILL.md" ] || continue
   package=${skill#"$system"/}
-  package=${package%%/*}
+  package=${package%%/skills/*}
   if printf '%s\n' "$deactivated" | grep -qx "$package"; then
     continue
   fi
