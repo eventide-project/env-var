@@ -35,7 +35,8 @@ if [ -n "$1" ] && [ "$1" != "--package" ]; then
   # Only the files that exist. A pattern that matches nothing reaches awk as a name it cannot
   # open, and awk stops there, before the files after it.
   rule_files=
-  for file in "$system"/*/rules-on-demand.md "$system"/*/rules-pre-loaded.md; do
+  for file in "$system"/*/rules-on-demand.md "$system"/*/rules-pre-loaded.md \
+    "$system"/ext/*/rules-on-demand.md "$system"/ext/*/rules-pre-loaded.md; do
     [ -f "$file" ] && rule_files="$rule_files $file"
   done
   [ -n "$rule_files" ] || { echo "No rule named $1" >&2; exit 1; }
@@ -137,11 +138,14 @@ print_deactivated() {
   first=0
   echo "===== DEACTIVATED: $1 ====="
   echo
-  echo "- Its rules are not printed. If the operator reactivates it, run: $system/foundation/load-rules.sh --package ${1##*/}"
+  echo "- Its rules are not printed. If the operator reactivates it, run: $system/foundation/load-rules.sh --package ${1#"$system"/}"
 }
 
-for package in "$system/foundation" $(ls -d "$system"/*/ | sed 's|/$||' | grep -v "^$system/foundation$" | sort); do
-  if is_deactivated "${package##*/}"; then
+# A package installed from outside the Slasher authoring source sits a level down, under ext/, as
+# ext/ruby-lang. ext/ is not a package, and each directory in it is one, named by its path under
+# the system, as ext/hugo.
+for package in "$system/foundation" $(ls -d "$system"/*/ "$system"/ext/*/ 2>/dev/null | sed 's|/$||' | grep -v -e "^$system/foundation$" -e "^$system/ext$" | sort); do
+  if is_deactivated "${package#"$system"/}"; then
     print_deactivated "$package"
     continue
   fi
