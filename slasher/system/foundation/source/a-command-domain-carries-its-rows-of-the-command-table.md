@@ -18,7 +18,9 @@
 
 **A shortcut alias changes three files together.** Change its row in `command-table-header.md` or beside its skill, its shortcut row in `plugin/shortcuts.md` or beside its skill, and `plugin/command-table-startup.md` where it names the alias, in the same commit.
 
-**The startup table's four rows stand in `plugin/command-table-startup.md`.** The `/slasher help` row also names `/help`. The `/commands, /;` row reads *Print the list of Slasher commands*. The `/recent, /.` row takes `/recent`'s description from the help. The `/current, /'` row reads *Lists the current items, features, and experiments.* The plugin build writes the sentence below them, naming every other command, so the sentence is never written by hand. In the sentence, a shortcut alias whose name starts with a letter stands in parentheses after its command, as `/commit (/c)`. The joined shortcuts table says which names are shortcut aliases. A shortcut alias whose name starts with no letter is left out of the sentence.
+**As the engineer later stated it:** Order the "other commands" section at startup in alphabetical order. Keep shortcut aliases with their commands.
+
+**The startup table's four rows stand in `plugin/command-table-startup.md`.** The `/slasher help` row also names `/help`. The `/commands, /;` row reads *Print the list of Slasher commands*. The `/recent, /.` row takes `/recent`'s description from the help. The `/current, /'` row reads *Lists the current items, features, and experiments.* The plugin build writes the sentence below them, naming every other command in alphabetical order, read without the slash and without regard to case, so the sentence is never written by hand. In the sentence, a shortcut alias whose name starts with a letter stands in parentheses after its command, as `/commit (/c)`, and keeps its place with it. The joined shortcuts table says which names are shortcut aliases. A shortcut alias whose name starts with no letter is left out of the sentence.
 
 **Each table is followed by the help line:** *Type /help for all of Slasher's help, or /<command> help for one command's.* The plugin build adds it.
 
@@ -27,6 +29,8 @@
 **How to apply:** when you write or change a command, its help, or a shortcut alias, change its row in its domain's `command-table-rows.md`, its shortcut row in the `shortcut-rows.md` beside it, or foundation's plugin files for the top rows and foundation's own shortcuts, and run `./compile.sh` so the plugin's tables are rebuilt.
 
 ## History
+
+Until Mon Nov 30 2026 the startup table's sentence named the other commands in the command table's order, which the help order sets.
 
 Until Mon Nov 30 2026, later that day, the top rows named `/recent, /?, /.`, and the rows of their own began with `/pros-and-cons, /??`. The engineer made `/?` the shortcut alias of a restored `/clarify`, whose row `/clarify, /?` begins the rows of their own.
 
@@ -141,3 +145,4 @@ Changed by Scott Bellware on Sat Nov 21 2026 at 14:15:22 PT
 Changed by Scott Bellware on Mon Nov 30 2026 at 20:09:34 PT
 Changed by Scott Bellware on Mon Nov 30 2026 at 22:17:42 PT
 Changed by Scott Bellware on Mon Nov 30 2026 at 22:25:26 PT
+Changed by Scott Bellware on Mon Nov 30 2026 at 23:32:14 PT
