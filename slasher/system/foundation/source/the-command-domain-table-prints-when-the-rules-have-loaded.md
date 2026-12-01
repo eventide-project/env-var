@@ -2,7 +2,7 @@
 
 **When the session-start read concludes, print the plugin's startup table, word for word, then the current line.** The startup table is `command-table-startup.md`, in the plugin's root directory, `.claude/skills/slasher/`: the startup table's rows, a sentence naming the other commands, and the help line. The current line stands one blank line below it, and ends what the read prints: *Type /current or /' for open and active work.* It names `/current` and its alias `/'`, which lists the current items, then the current features and experiments. Print it in the response that carries the read, after the package set stanza where one prints, and ahead of anything else in that response. This holds for a read started by the session's first prompt, by `/load`, and by `load rules`. A read run again after a compaction prints no table, since the operator asked for nothing.
 
-**The tables are built, not written here.** The plugin build joins the command table from each active package's rows, and writes the startup table's sentence from it, so a package that is not active adds no row. `/command-table`, `/;`, and `/commands` print the joined command table, and `/shortcuts`, `/sc`, and `/:` the shortcuts table, each as it stands and with no rule loaded. How a command's rows are written is the a-command-domain-carries-its-rows-of-the-command-table rule's, which loads when a command is written.
+**The tables are built, not written here.** The plugin build joins the command table from each active package's rows, and writes the startup table's sentence from it, so a package that is not active adds no row. `/commands` and `/;` print the joined command table, and `/shortcuts`, `/sc`, and `/:` the shortcuts table, each as it stands and with no rule loaded. How a command's rows are written is the a-command-domain-carries-its-rows-of-the-command-table rule's, which loads when a command is written.
 
 **The agent prints the table, not the harness.** The harness renders its display as plain text, and the table needs markdown. That is the reason the package set stanza is the agent's too.
 
@@ -11,6 +11,8 @@
 **How to apply:** at the end of the session-start read, print the plugin's `command-table-startup.md` once, then the current line, and then turn to the operator's request or wait for one.
 
 ## History
+
+Until Tue Dec 1 2026 `/command-table` printed the joined command table, and `/commands` and `/;` were its aliases. The engineer removed `/command-table`. `/commands` is the command, and `/;` its alias.
 
 Until Thu Nov 19 2026 the current line read *Type /current or /c for open and active work.* The engineer made `/c` the alias of `/commit`, and the line names `/'`.
 
@@ -264,3 +266,4 @@ Changed by Scott Bellware on Fri Nov 13 2026 at 16:43:31 PT
 Changed by Scott Bellware on Wed Nov 18 2026 at 14:28:48 PT
 Changed by Scott Bellware on Thu Nov 19 2026 at 16:38:48 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Tue Dec 1 2026 at 11:58:08 PT

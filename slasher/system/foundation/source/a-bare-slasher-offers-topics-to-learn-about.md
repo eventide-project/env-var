@@ -8,7 +8,7 @@
 
 **A topic selected is explained briefly, as the request *Briefly explain <topic>* would be.** Selecting *Items* is the same as the operator typing *Briefly explain items*. A topic typed in takes the same treatment. The explanation follows the `language` package's rules: it leads with the point, and it is short.
 
-**Selecting *Commands* prints the command domain table.** It prints the table word for word, and nothing else, as `/command-table` does. The the-command-domain-table-prints-when-the-rules-have-loaded rule holds the table.
+**Selecting *Commands* prints the command domain table.** It prints the table word for word, and nothing else, as `/commands` does. The the-command-domain-table-prints-when-the-rules-have-loaded rule holds the table.
 
 **The topics are offered once.** After the explanation, or the table, the command is done. It does not offer the topics again.
 
@@ -36,6 +36,8 @@
 
 ## History
 
+Until Tue Dec 1 2026 the *Commands* selection printed the table as `/command-table` did. The engineer removed `/command-table`, and the rule names `/commands`.
+
 For a time on Sat Nov 7 2026 a bare `/slasher` offered the topics again after each explanation, until the engineer escaped. Before and after that, it offers them once.
 
 Related:
@@ -49,3 +51,4 @@ Authored by Scott Bellware on Fri Nov 6 2026 at 23:59:49 PT
 Changed by Scott Bellware on Sat Nov 7 2026 at 00:38:23 PT
 Changed by Scott Bellware on Sat Nov 7 2026 at 00:48:19 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Tue Dec 1 2026 at 11:58:08 PT
