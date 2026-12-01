@@ -20,7 +20,9 @@
 
 **As the engineer later stated it:** Order the "other commands" section at startup in alphabetical order. Keep shortcut aliases with their commands.
 
-**The startup table's four rows stand in `plugin/command-table-startup.md`.** The `/slasher help` row also names `/help`. The `/commands, /;` row reads *Print the list of Slasher commands*. The `/recent, /.` row takes `/recent`'s description from the help. The `/current, /'` row reads *Lists the current items, features, and experiments.* The plugin build writes the sentence below them, naming every other command in alphabetical order, read without the slash and without regard to case, so the sentence is never written by hand. In the sentence, a shortcut alias whose name starts with a letter stands in parentheses after its command, as `/commit (/c)`, and keeps its place with it. The joined shortcuts table says which names are shortcut aliases. A shortcut alias whose name starts with no letter is left out of the sentence.
+**The startup table's four rows stand in `plugin/command-table-startup.md`.** The `/slasher help` row also names `/help`. The `/commands, /;` row reads *Print the list of Slasher commands*. The `/recent, /.` row takes `/recent`'s description from the help. The `/current, /'` row reads *Lists the current items, features, and experiments.* The plugin build writes the sentence below them, naming every other command in alphabetical order, read without the slash and without regard to case, so the sentence is never written by hand. In the sentence, each shortcut alias stands in parentheses after its command, as `/commit (/c)`, `/clarify (/?)`, and `/shortcuts (/sc, /:)`, and keeps its place with it. The joined shortcuts table says which names are shortcut aliases. The sentence names root commands only, so a shortcut alias of a subcommand, as `/le` for `/prose line-edit`, is not in it.
+
+**As the engineer later stated it:** Put the shortcuts next to their comand names in the startup. EG: "/?" is not printed with "/clarify".
 
 **Each table is followed by the help line:** *Type /help for all of Slasher's help, or /<command> help for one command's.* The plugin build adds it.
 
@@ -29,6 +31,8 @@
 **How to apply:** when you write or change a command, its help, or a shortcut alias, change its row in its domain's `command-table-rows.md`, its shortcut row in the `shortcut-rows.md` beside it, or foundation's plugin files for the top rows and foundation's own shortcuts, and run `./compile.sh` so the plugin's tables are rebuilt.
 
 ## History
+
+Until Tue Dec 1 2026 the startup table's sentence left out a shortcut alias whose name starts with no letter, as `/?` for `/clarify`. Only a shortcut alias whose name starts with a letter stood in parentheses after its command.
 
 Until Mon Nov 30 2026 the startup table's sentence named the other commands in the command table's order, which the help order sets.
 
@@ -146,3 +150,4 @@ Changed by Scott Bellware on Mon Nov 30 2026 at 20:09:34 PT
 Changed by Scott Bellware on Mon Nov 30 2026 at 22:17:42 PT
 Changed by Scott Bellware on Mon Nov 30 2026 at 22:25:26 PT
 Changed by Scott Bellware on Mon Nov 30 2026 at 23:32:14 PT
+Changed by Scott Bellware on Tue Dec 1 2026 at 12:11:34 PT
