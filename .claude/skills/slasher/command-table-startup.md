@@ -5,6 +5,6 @@
 | `/recent, /.` | Brief summary of recent work, and what's next. |
 | `/current, /'` | Lists the current items, features, and experiments. |
 
-The other commands are `/work-status (/ws)`, `/conclude (/cw)`, `/next`, `/proceed`, `/next?`, `/item`, `/feature`, `/features`, `/experiment`, `/experiments`, `/content`, `/contents`, `/progression`, `/implementation`, `/progressions`, `/implementations`, `/process`, `/log`, `/decision`, `/note`, `/notes`, `/record`, `/records`, `/journal`, `/private`, `/unrecorded`, `/brainstorm`, `/test`, `/push (/p)`, `/commit (/c)`, `/commit-and-push (/cp)`, `/projects`, `/release`, `/package`, `/packages`, `/language`, `/clarify`, `/pros-and-cons`, `/ask-again (/aa)`, `/estimate-confidence`, `/unattended`, `/shortcuts (/sc)`, and `/load`.
+The other commands are `/ask-again (/aa)`, `/brainstorm`, `/clarify`, `/commit (/c)`, `/commit-and-push (/cp)`, `/conclude (/cw)`, `/content`, `/contents`, `/decision`, `/estimate-confidence`, `/experiment`, `/experiments`, `/feature`, `/features`, `/implementation`, `/implementations`, `/item`, `/journal`, `/language`, `/load`, `/log`, `/next`, `/next?`, `/note`, `/notes`, `/package`, `/packages`, `/private`, `/proceed`, `/process`, `/progression`, `/progressions`, `/projects`, `/pros-and-cons`, `/push (/p)`, `/record`, `/records`, `/release`, `/shortcuts (/sc)`, `/test`, `/unattended`, `/unrecorded`, and `/work-status (/ws)`.
 
 Type /help for all of Slasher's help, or /<command> help for one command's.
