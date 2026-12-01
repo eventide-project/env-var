@@ -115,6 +115,29 @@ if [ -f "$plugin/command-table-header.md" ] && [ -f "$plugin/help-order" ]; then
   } > "$plugin/command-table.md"
 fi
 
+# The shortcuts table /shortcuts prints: foundation's table, then each skill's shortcut rows in the
+# order help-order lists, then the rows of any skill the list does not name, in name order. A skill
+# carries its shortcut rows in shortcut-rows.md, so a package that is not active adds none. It is
+# joined before the startup table, whose sentence reads it.
+if [ -f "$plugin/shortcuts.md" ] && [ -f "$plugin/help-order" ]; then
+  {
+    listed=" "
+    while IFS= read -r name; do
+      [ -n "$name" ] || continue
+      listed="$listed$name "
+      [ -f "$plugin/skills/$name/shortcut-rows.md" ] || continue
+      cat "$plugin/skills/$name/shortcut-rows.md"
+    done < "$plugin/help-order"
+    for rows in "$plugin"/skills/*/shortcut-rows.md; do
+      [ -f "$rows" ] || continue
+      name=${rows%/shortcut-rows.md}
+      name=${name##*/}
+      case "$listed" in *" $name "*) continue ;; esac
+      cat "$rows"
+    done
+  } >> "$plugin/shortcuts.md"
+fi
+
 # The startup table the session-start read prints: its own rows, then a sentence naming, in the
 # command table's order, every command whose name the startup rows leave out, then the help line.
 # A shortcut alias whose name starts with no letter is left out of the sentence too. A shortcut
@@ -182,4 +205,4 @@ fi
 # The header, the list, and each skill's rows are what the help and the table are built from, not
 # part of the plugin, so they are removed once both are written.
 rm -f "$plugin/help-header.md" "$plugin/help-order" "$plugin/command-table-header.md"
-rm -f "$plugin"/skills/*/command-table-rows.md
+rm -f "$plugin"/skills/*/command-table-rows.md "$plugin"/skills/*/shortcut-rows.md

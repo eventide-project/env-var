@@ -2,7 +2,7 @@
 
 **Trigger:** When the operator types `/next`, `/next`, or `/next?`, or asks what is next
 
-**`/next?` asks what the next step is, and `/next` takes it.** `/next?` is the operator asking *What's next?*, and `/next` is the operator saying *proceed*. `/proceed` and `/.` are aliases of `/next`. Neither names the work, because the work is the one the conversation is on.
+**`/next?` asks what the next step is, and `/next` takes it.** `/next?` is the operator asking *What's next?*, and `/next` is the operator saying *proceed*. `/proceed` is an alias of `/next`. Neither names the work, because the work is the one the conversation is on.
 
 **As the operator stated it:** any kind of multi-step process. It stops me from having to say: What's next?
 
@@ -24,7 +24,7 @@
 
 ## Compressed
 
-1. `/next?` asks what the next step is, as the operator asking *What's next?* would. `/next` takes it, as the operator saying *proceed* would. `/proceed` and `/.` are aliases of `/next`.
+1. `/next?` asks what the next step is, as the operator asking *What's next?* would. `/next` takes it, as the operator saying *proceed* would. `/proceed` is an alias of `/next`.
 2. The work under way is any work with steps still to take: a plan's unchecked tasks, a progression's phases, an outcome's design hinges, a list of steps the agent gave, a procedure part done. Interrupted work is still under way, and `/next` resumes it where it stopped. The next step is the first not yet taken.
 3. On `/next?`, name the next step, or the step where interrupted work stopped, and what it would do, in a sentence or two, and do not take it.
 4. On `/next`, take the next step and nothing beyond it, then stop. Where the agent is suggesting an action, one its last response offered, that action is the next step.
@@ -43,8 +43,11 @@
 - 2026-11-11, revised: `/next` carries out an action the agent is suggesting, at the engineer's direction; checked: 21 directives, 16 kept, 5 less precise, 0 lost, 3 repairs; re-checked: 21 directives, 20 kept, 1 less precise, 0 lost. Left less precise: a plain request for what is next is not stated as a trigger in the compressed text, which the rule's trigger line carries
 - 2026-11-15, revised: the shortcut of `/next` is `/.`, a term swap the engineer settled; not re-checked
 - 2026-11-20, revised: progression replaces implementation in the record sense, a term swap the engineer settled; not re-checked
+- 2026-11-30, revised: `/.` is no longer an alias of `/next`, a change the engineer settled; not re-checked
 
 ## History
+
+Until Mon Nov 30 2026 `/.` was an alias of `/next`. The engineer made it an alias of `/recent`, and left `/next` with no shortcut.
 
 Until Fri Nov 20 2026 this rule said implementation where it now says progression, in the sense of a feature or an experiment and its record. The progression-replaces-implementation work item settled the change.
 
@@ -82,3 +85,4 @@ Changed by Scott Bellware on Thu Nov 12 2026 at 22:49:31 PT
 Changed by Scott Bellware on Sun Nov 15 2026 at 13:29:39 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:10 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Mon Nov 30 2026 at 22:17:42 PT
