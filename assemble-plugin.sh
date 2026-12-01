@@ -138,8 +138,8 @@ if [ -f "$plugin/shortcuts.md" ] && [ -f "$plugin/help-order" ]; then
   } >> "$plugin/shortcuts.md"
 fi
 
-# The startup table the session-start read prints: its own rows, then a sentence naming, in the
-# command table's order, every command whose name the startup rows leave out, then the help line.
+# The startup table the session-start read prints: its own rows, then a sentence naming, in
+# alphabetical order, every command whose name the startup rows leave out, then the help line.
 # A shortcut alias whose name starts with no letter is left out of the sentence too. A shortcut
 # alias whose name starts with a letter, as the shortcuts table lists it, stands in parentheses
 # after its row's command, as `/commit (/c)`, rather than as a command of its own.
@@ -178,6 +178,10 @@ if [ -f "$plugin/command-table-startup.md" ] && [ -f "$plugin/command-table.md" 
       }
       printf "%s", listed
     }' "$plugin/command-table.md")
+  # The names stand in alphabetical order, read without the slash and without regard to case. A
+  # shortcut alias in parentheses goes with its command.
+  others=$(printf '%s\n' "$others" | awk 'NF { key = tolower($0); sub(/^\//, "", key); print key "\t" $0 }' |
+    LC_ALL=C sort -t "$(printf '\t')" -k1,1 | cut -f2-)
   sentence=$(printf '%s\n' "$others" | awk '
     NF == 0 { next }
     { names[++n] = "`" $0 "`" }
