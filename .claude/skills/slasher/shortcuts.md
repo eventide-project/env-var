@@ -9,7 +9,7 @@
 | `/aa` | `/ask-again` | Repeats the agent's previous multiple-choice question |
 | `/%` | `/estimate-confidence` | Gives the agent's confidence of proceeding unattended |
 | `/!` | `/unattended` | Carries out a request on the agent's own, after a plan is accepted |
-| `/;` | `/command-table` | Prints the command table |
+| `/;` | `/commands` | Prints the command table |
 | `/sc`, `/:` | `/shortcuts` | Prints the shortcuts table |
 | `/p` | `/push` | Pushes the current branch to its remote |
 | `/c` | `/commit` | Commits the work on the current branch, and pushes nothing |
