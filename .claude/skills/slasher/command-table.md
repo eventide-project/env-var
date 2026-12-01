@@ -2,11 +2,11 @@
 |---|---|
 | `/slasher help` | Print the help of every Slasher command |
 | `/commands, /;` | Print this table |
-| `/recent, /?` | Brief summary of recent work, and what's next. |
+| `/recent, /.` | Brief summary of recent work, and what's next. |
 | `/current, /'` | Lists the current items, then the current features and experiments. |
 | `/work-status, /ws` | The status of the work under way, or of the item, feature, experiment, or content named |
 | `/conclude, /cw` | Conclude the work under way, or the item, feature, experiment, or content named, in the concluding state you select |
-| `/next, /proceed, /.` | Proceed to the next step in the current multi-step process or with the action that the agent is suggesting, or resume interrupted work |
+| `/next, /proceed` | Proceed to the next step in the current multi-step process or with the action that the agent is suggesting, or resume interrupted work |
 | `/next?` | "What are we doing?" or "what's next?" The next step in the current multi-step process, or the step that has been interrupted. |
 | `/item` | Items hold the project's thinking: ideas, plans, designs, notes, and work to be done, each with a state. |
 | `/feature` | A feature builds something the project needs, on its own branch or worktree, to a declared end. Features and experiments are both kinds of progressions. |
@@ -37,6 +37,7 @@
 | `/package` | These commands manage the installed packages: which are active, updating them, and installing Slasher. |
 | `/packages` | These commands list the installed packages, update them, and act on one package. |
 | `/language` | These commands work on language: reserving a word, ETE, Slasher's implementation of STE and its extensions, and clarifying language, often the agent's. |
+| `/clarify, /?` | Explain the previous answer again using what the agent knows of the engineer's understanding |
 | `/pros-and-cons, /??` | Give each option of the agent's last question with its pros and cons |
 | `/ask-again, /aa` | Repeat the agent's previous multiple-choice question |
 | `/estimate-confidence, /%` | The agent's confidence of proceeding unattended from where the work stands |

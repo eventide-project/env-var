@@ -10,7 +10,7 @@ PROCESS
   /' [<n>]                         An alias of /current
   /recent                          Brief summary of recent work, and what's
                                    next
-  /?                               An alias of /recent
+  /.                               An alias of /recent
   /work-status [<record>]          The status of the work under way, or of
                                    the item, feature, experiment, or
                                    content named
@@ -21,7 +21,6 @@ PROCESS
                                    that the agent is suggesting, or resume
                                    interrupted work
   /proceed                         An alias of /next
-  /.                               An alias of /next
   /next?                           "What are we doing?" or "what's next?"
                                    The next step in the current multi-step
                                    process, or the step that has been
