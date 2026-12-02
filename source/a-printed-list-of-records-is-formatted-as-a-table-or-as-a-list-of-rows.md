@@ -1,6 +1,6 @@
 # A printed list of records is formatted as a table or as a list of rows
 
-**Trigger:** When the operator asks for a list of records, as with `/item list`, `/list`, `/items`, `/current`, `/features`, `/experiments`, `/contents`, or `/notes`
+**Trigger:** When the operator asks for a list of records, as with `/item list`, `/items`, `/current`, `/features`, `/experiments`, `/contents`, or `/notes`
 
 **When the operator asks for a list of records, render it as a table where every field is short, and as rows where a field runs to a sentence.** A table presents the fields in headed columns. Rows present one record to a line, its fields in sequence, with no columns. **A list is called a table only where it is formatted as columns.** That reaches any record — items, progression records, log entries, loop records, work session records, migration records, journal entries, and commits.
 
@@ -291,6 +291,8 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 ## History
 
+Until Wed Dec 2 2026 `/list` was an alias of `/item list`, and the trigger named it. The engineer discontinued the alias, so that `/list` could name a new kind of record.
+
 Until Sat Nov 28 2026 only a printed list gave a record its ordinal.
 
 Until Mon Nov 23 2026 an item's row printed its ordinal as a bare number, as `1`, and a progression's as a bare letter, as `A`. They now print with the prefixes `i` and `p`, as `i1` and `pA`, and a reference takes either form.
@@ -425,3 +427,4 @@ Changed by Scott Bellware on Sun Nov 22 2026 at 14:21:10 PT
 Changed by Scott Bellware on Mon Nov 23 2026 at 22:55:10 PT
 Changed by Scott Bellware on Sat Nov 28 2026 at 11:30:40 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Wed Dec 2 2026 at 14:18:44 PT

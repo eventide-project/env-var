@@ -45,6 +45,7 @@
 | a Settled resolution, a confirmation, or a Compression line | iso-date | local | `2026-11-21` |
 | a History line | date | local | `Until Sat Nov 21 2026 …` |
 | a printed list of records | short-date | local | `Sat Nov 21` |
+| an entry's done date in a list | date | local | `Sat Nov 21 2026` |
 
 **A record's title carries no date.** The file name prefix carries the moment the record was written.
 
@@ -101,6 +102,7 @@
 | a Settled resolution, a confirmation, or a Compression line | iso-date | local | `2026-11-21` |
 | a History line | date | local | `Until Sat Nov 21 2026 …` |
 | a printed list of records | short-date | local | `Sat Nov 21` |
+| an entry's done date in a list | date | local | `Sat Nov 21 2026` |
 
 1. A record's title carries no date.
 2. A journal entry carries no datetime line under its title.
@@ -114,6 +116,11 @@
 ## Compression
 
 - 2026-11-22, compressed: written with the rule; checked: 40 directives, 40 kept, 0 less precise, 0 lost
+- 2026-12-02, revised: the mapping takes an entry's done date in a list; checked: 41 directives, 40 kept, 1 less precise, 0 lost. Left less precise: the compressed text hands the a-time-value-carries-minutes-and-seconds rule only when a time carries seconds, not a time's precision in general
+
+## History
+
+Until Wed Dec 2 2026 the mapping named no use for an entry's done date in a list.
 
 Related:
 
@@ -121,9 +128,11 @@ Related:
 - the dated-artifacts-are-prefixed-with-an-iso-8601-utc-datetime-and-system-rules-are-not rule — the file name prefix
 - the record-a-rules-authorship-in-a-provenance-footer rule — the footer line
 - the a-printed-list-of-records-is-formatted-as-a-table-or-as-a-list-of-rows rule — the lists that show the short date
+- the a-list-is-an-item-that-holds-entries-in-priority-order rule — an entry's done date
 - the `journal` package's journal-entries-are-recorded-in-the-writers-journal-directory-one-file-per-entry rule — the journal file name stamp
 
 ---
 
 Authored by Scott Bellware on Sun Nov 22 2026 at 12:52:10 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Wed Dec 2 2026 at 15:34:33 PT
