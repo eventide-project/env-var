@@ -16,7 +16,7 @@
 
 **A substitution and a discontinuation are different acts.** A substitution names two words. A discontinuation names one. Do not file one under the other's heading.
 
-**A term Slasher did not coin is still a term.** `load-bearing` comes from structural engineering, `cradle` from a physical object, and `preserve` from the vocabulary of design. Each is a term, because the vocabulary says what it means. Where the word was taken rather than coined, the entry says so in its own prose. That is an **origin** and not a kind of entry.
+**A term Slasher did not coin is still a term.** `solubility` comes from chemistry, `cradle` from a physical object, and `preserve` from the vocabulary of design. Each is a term, because the vocabulary says what it means. Where the word was taken rather than coined, the entry says so in its own prose. That is an **origin** and not a kind of entry.
 
 ## Every word in a vocabulary is approved or reserved
 
@@ -68,7 +68,7 @@
 4. **Discontinuations** name a word removed from use with nothing in its place, because the concept went, as `discriminator` did.
 5. A substitution names two words. A discontinuation names one.
 6. Keep substitutions and discontinuations under separate headings. Do not file one under the other's heading.
-7. A word Slasher did not coin is still a term where the vocabulary says what it means, and is entered as one. Examples: `load-bearing`, `cradle`, `preserve`.
+7. A word Slasher did not coin is still a term where the vocabulary says what it means, and is entered as one. Examples: `solubility`, `cradle`, `preserve`.
 8. Where a word was taken rather than coined, the entry says so in its own prose.
 9. That statement is an **origin**, not a kind of entry.
 
@@ -101,6 +101,7 @@
 ## Compression
 
 - 2026-11-05, written: split from the a-packages-vocabulary-holds-its-terms-and-the-most-specific-one-decides rule, carrying its writing part; checked: 37 directives, 31 kept, 6 less precise, 0 lost, 4 repairs, to the reservation categories, ordinary vocabulary, and discontinuations; re-checked: 37 directives, 34 kept, 3 less precise, 0 lost. Left less precise: that STE Rule 1.8 names a technical noun's subject field, why the project vocabulary is kept out of `rules/`, and that an entry says plainly when it keeps a word `language` substitutes away
+- 2026-12-02, revised: `subtle and consequential` replaces `subtle and load-bearing` as the two marks of a hinge, used whole, a term swap the engineer settled; not re-checked
 
 ## History
 
@@ -117,3 +118,4 @@ Related:
 
 Authored by Scott Bellware on Thu Nov 5 2026 at 21:09:06 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
+Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT

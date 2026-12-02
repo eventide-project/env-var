@@ -22,21 +22,21 @@ Reserve plain prose for statements, reports, and explanations that are **not** a
 
 **As the operator stated it:** Desist from presenting the selection UI in a loop automatically. It doesn't provide opportunity for the user to digest. And: I want the original question put to the user automatically, but not the repeat of the question if the user escapes the selection UI.
 
-## The options are printed in the chat before the selection
+## The selection carries the explanation
 
-**Before every selection, print each option in the chat in full:** its label, what it does, and any example it carries, as a numbered list under the question. The selection's preview box is too small to review an option in. The chat is where the options are read.
+**The selection is the part of a prompt the operator sees.** Text written before it in the same response may be hidden. Focus mode shows only the last text of a response, and a tool call ends what comes before it. An open selection may show only itself. So put everything the operator needs to answer in the selection, and write none of it only in the chat.
 
-**The selection carries short options.** Each option's label is the label printed in the chat, and its description is a few words. Give no option a preview.
+**The question states the point first, in a sentence or two, and what it depends on.** Where the options need setting out, the question numbers them in its own text, each with what it does.
 
-**As the operator stated it:** In the selection UI, the preview box is too small to review options in. The options should always be printed in the chat, with short options in the selection
+**Each option's description says what that option does and what it gives up**, in enough words to decide by.
 
-**Where a question has code examples, print each one in the chat before the selection.** Put each example in a fenced code block with a language tag, and keep its indentation. Give each a short label, such as *Candidate A*, above its block.
+**Where an option has a code example, its description carries the example's key line**, the one that tells it apart. Where the operator needs the whole example to decide, it does not fit the selection. Show the examples as the next paragraph says, in the response before the selection. Use no preview. A preview shows a few lines, with no way to the rest.
 
-**The selection follows in the same response, with the same labels.** Each option's label is its example's label. Its description is the example's key line, the line that tells it apart from the others.
+**Where the explanation will not fit the selection, end the response with the explanation, and ask nothing.** It is then the response's last text, which focus mode shows. Put the selection in the next response. Show a code example there in a fenced code block with a language tag, its indentation kept, under a short label.
 
-**As James Hughes stated it, in the Eventide Slack:** "When a question has code examples, show each example in the chat before you open the option picker. Use a fenced Markdown code block with a language tag. Keep the original indentation. Give each example a short label and use the same label in the picker. Always show the labeled examples and the picker at the same time."
+**As the operator stated it:** The selection UI is hiding/replacing the explanitory text after the explanitory text is presented. And, of a code example in an option's preview: The preview only shows a few lines with no wat to the hidden content
 
-**Why:** the selection UI renders no markdown. Code in an option's description loses its highlighting and its line breaks, so a few lines of code read as one. The chat renders markdown. The cost is that the code no longer sits directly beneath its option.
+**Why:** the explanation printed in the chat before a selection was not seen. Focus mode hides text written before a tool call, and the open selection can hide it too. The part the operator does see, the question and its options, was the part this rule kept small. The selection now carries the substance, and an explanation too long for it ends a response on its own.
 
 ## Compressed
 
@@ -48,17 +48,18 @@ Reserve plain prose for statements, reports, and explanations that are **not** a
 6. Present every genuine candidate you find.
 7. Do not search for options just to fill the second place.
 8. Do not say that a lone candidate is the only possibility.
-9. Where there is one genuine candidate, offer it and its negative, labelled *Something else — say what to change*. The negative is a real answer, not an invented option.
-10. This applies whenever you would ask the operator to decide or answer. That includes a design decision, a "which approach", a confirmation to proceed or commit, and a clarification between interpretations.
+9. Where there is one genuine candidate, offer it and its negative, labelled *Something else — say what to change*.
+10. A prompt includes a design decision, a "which approach", a confirmation to proceed or commit, and a clarification between interpretations.
 11. Keep plain prose for statements, reports, and explanations that do not ask the operator to choose.
 12. Where the operator escapes a selection, by refusing it, stopping it to clarify, or interrupting it, do not put it again on your own. Say where the work stopped, and wait. Put it again when the operator asks, as with `/ask-again` or `/aa`, or after a clarification they asked for. Put the next question the work reaches without waiting.
 
-## Options in the chat
+## In the selection
 
-1. Where a question has code examples, print each one in the chat before the selection, in a fenced code block with a language tag, its indentation kept, under a short label.
-2. Put the selection in the same response. Each option's label is its example's label, and its description is the example's key line, which tells it apart.
-3. Before each selection, print every option in full in the chat, numbered: label, what it does, and any example.
-4. In the selection, give each option its printed label, a few words, and no preview.
+1. Put all the operator needs to answer in the selection. Text before it may be hidden.
+2. The question opens with the point and what it depends on, in a sentence or two. Where options need setting out, it numbers them, each with what it does.
+3. Each option's description says what it does and gives up, enough to decide by.
+4. An option's code example appears in its description as the line that tells it apart. Use no preview.
+5. Where the explanation does not fit, or the operator needs a whole code example, end the response with it, ask nothing, and ask in the next. Fence the example with a language tag, its indentation kept, under a short label.
 
 ## Compression
 
@@ -75,8 +76,11 @@ Reserve plain prose for statements, reports, and explanations that are **not** a
 - 2026-11-15, revised: a question's code examples are shown in the chat, labeled, and in each option's preview; checked: 24 directives, 23 kept, 1 less precise, 0 lost, 1 repair; re-checked: 24 directives, 23 kept, 1 less precise, 0 lost. Left less precise: the quoted words against putting the selection in a loop, which the body applies only to an escaped selection, and which one checker judged kept
 - 2026-11-22, revised: every option is printed in the chat in full before the selection, the selection carries short options, and no option takes a preview, at the engineer's direction; checked: 29 directives, 28 kept, 1 less precise, 0 lost. Left less precise: James Hughes's quoted words, whose behavior the compressed text carries
 - 2026-11-22, revised: points 2 to 4 shortened, so the session-start context stays within its 10,000 characters; re-checked: 29 directives, 28 kept, 1 less precise, 0 lost. Left less precise, for the length: that the numbered list sits under the question
+- 2026-12-02, revised: the selection carries the explanation, and an explanation or whole code example that does not fit it ends a response on its own, at the engineer's direction; checked: 27 directives, 26 kept, 1 less precise, 0 lost, 1 repair; re-checked: 27 directives, 27 kept, 0 less precise, 0 lost; then shortened so the session-start context stays within its 10,000 characters, which dropped point 9's second sentence and point 10's first; re-checked: 27 directives, 25 kept, 2 less precise, 0 lost, 2 repairs; re-checked: 27 directives, 27 kept, 0 less precise, 0 lost
 
 ## History
+
+Until Wed Dec 2 2026 every option was printed in full in the chat before the selection, and the selection carried short options with a few words each. Focus mode and the open selection hid the chat text, and the engineer settled that the selection carries the explanation.
 
 Until Sun Nov 29 2026 this rule was named present-every-prompt-to-the-engineer-through-the-selection-ui. The person it names is the operator where no kind of work applies.
 
@@ -144,3 +148,4 @@ Changed by Scott Bellware on Wed Nov 11 2026 at 10:48:44 PT
 Changed by Scott Bellware on Sun Nov 15 2026 at 16:26:49 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 15:10:20 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:20:30 PT
+Changed by Scott Bellware on Wed Dec 2 2026 at 11:43:33 PT
