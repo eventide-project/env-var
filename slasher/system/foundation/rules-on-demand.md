@@ -20,7 +20,7 @@ Trigger: When writing or changing a Slasher command, its help, or a shortcut ali
 
 **A command domain's rows live beside its skill, in `command-table-rows.md`.** A command domain is a group of root commands that share one heading, one description, and one help command in the Slasher help. Its row names the domain's help command, and its description is the one under that heading. A domain with no root command of its own name has a skill named for the domain, as `/process` for PROCESS and `/language` for LANGUAGE, and its rows live beside that skill. A package carries the rows of the domains it holds, as `imap` carries `/email`'s.
 
-**One row to a domain, and a few root commands have rows of their own.** `/features` has a row below `/feature`, `/experiments` below `/experiment`, `/contents` below `/content`, `/progressions, /implementations` below `/progression, /implementation`, `/decision` below `/log`, `/note` below `/decision`, and `/notes` below `/note`, each in its domain's rows file. `/clarify, /?`, `/pros-and-cons, /??`, `/ask-again, /aa`, `/estimate-confidence, /%`, `/unattended, /!`, `/shortcuts, /sc, /:`, and `/load` have rows of their own, beside their skills, in that order at the bottom of the table. The PHASE domain has no row. Write no other root command, alias, or subcommand into a row.
+**One row to a domain, and a few root commands have rows of their own.** `/features` has a row below `/feature`, `/experiments` below `/experiment`, `/contents` below `/content`, `/progressions, /implementations` below `/progression, /implementation`, `/decision` below `/log`, `/note` below `/decision`, `/notes` below `/note`, and `/lists` below `/list`, each in its domain's rows file. `/clarify, /?`, `/pros-and-cons, /??`, `/ask-again, /aa`, `/estimate-confidence, /%`, `/unattended, /!`, `/shortcuts, /sc, /:`, and `/load` have rows of their own, beside their skills, in that order at the bottom of the table. The PHASE domain has no row. Write no other root command, alias, or subcommand into a row.
 
 **A description may open with *These commands*, as the help does.** No description opens with *This command*. Keep each row in line with the help: when a domain's heading, its help command, or its description changes in the help, change its row in the same commit.
 
@@ -74,6 +74,89 @@ Trigger: When writing a section of a [design] item that documents a dependency o
 4. Title that section **Package Dependency**.
 5. Do not title it just "Dependency".
 6. Use plain "Dependency" only for sections about something other than a package.
+
+# A list is an item that holds entries in priority order
+
+Source: system/foundation/source/a-list-is-an-item-that-holds-entries-in-priority-order.md
+
+Trigger: When the operator types `/list` or `/lists`, or creates or changes an item tagged `[list]`
+
+**Trigger:** When the operator types `/list` or `/lists`, or creates or changes an item tagged `[list]`
+
+**As the engineer stated it:** An articles/reports/contents list or collection
+
+**As the engineer later stated it:** In i1, change "collection" to "list"
+
+**A list is an item tagged `[list]` that holds entries in priority order.** It lives in `slasher/local/items/` and is an item in every way the the-items-directory-holds-one-file-per-item rule says: a file named with the ISO-8601-UTC prefix, a `# <title>`, a `**State:**` line, a `**Tags:**` line, and a provenance footer. Its body is a numbered list, and an entry's number is its priority, 1 first. Reorder the entries to change their priority.
+
+**An entry is one line of a list.** It is a title, and, where a record carries its work, an em dash and that record's path from the project root, in backticks. An entry may name no record. A list holds its own priority, so the items' `**Priority:**` lines play no part in it.
+
+**A `## Done` section below the entries holds the finished ones.** Each is numbered, most recently done first, and carries its done date in square brackets after its title, in the date format, as `[Tue Dec 1 2026]`. An entry moved to the Done section leaves the numbered entries above, and the entries below it move up.
+
+```
+# Checkout pages to write
+
+**State:** Open
+**Tags:** [list]
+
+1. The cart page — `slasher/local/items/2026-12-01T18-20-15Z-the-cart-page.md`
+2. The receipt email
+3. The payment page — `slasher/local/items/2026-11-30T09-12-44Z-the-payment-page.md`
+
+## Done
+
+1. The shipping options [Tue Dec 1 2026] — `slasher/local/items/2026-11-28T16-02-10Z-the-shipping-options.md`
+
+---
+
+Authored by …
+```
+
+## The states
+
+1. A list starts Open.
+2. It concludes Completed when the operator says it is done. It does not conclude because it holds no entries.
+3. It takes the states every item that changes state takes: Deferred, Suspended, Discontinued, Obsolete, Superseded, and Abandoned.
+4. Write a log entry when a list is created and at each change of its state, as for any item. Adding, reordering, linking, or finishing an entry writes no log entry. The provenance footer records each of those changes.
+
+## The commands
+
+**`/list` is the LIST command domain.** A first word that is one of its subcommands is read as that subcommand, as every Slasher command reads its words, so a list's name never takes the place of a subcommand. `/list add` adds an entry. It does not print a list named *add*.
+
+- **`/list new <title>`** writes a new list, Open, with no entries, and its log entry. The reply gives its ordinal, as for any item.
+- **`/list <list>`** prints the list the words name, and makes it the current list.
+- **`/list add <title> [at <n>]`** adds an entry with that title to the current list, at the bottom, or at position *n*, moving the entries below it down.
+- **`/list move <n> to <m>`** moves entry *n* to position *m*, and the entries between them move up or down by one.
+- **`/list top <n>`** moves entry *n* to position 1.
+- **`/list link <n> <record>`** gives entry *n* the path of the record the words name. A path already there is replaced.
+- **`/list done <n> [<date>]`** moves entry *n* to the Done section, with the date given, or today's date where none is given.
+- **`/lists`** lists the Open and Active lists.
+- **`/list help`** prints the LIST help. `/lists help` says that the command takes no `help`, names `/list help`, and does nothing more.
+
+**A bare `/list` asks which list is meant**, through the selection interface, with each Open and Active list as an option, and prints the list selected.
+
+## Finding a list
+
+1. The words name a list the way `/open` names a record: by its ordinal from the list of records printed last, as `i3`, by its file name prefix, by its path, or by words from its title.
+2. Where the words match one list, use it. Where they match more than one, ask which through the selection interface. Where they match none, say so, and change nothing.
+3. **The current list** is the list last printed, created, or changed in the session. `add`, `move`, `top`, `link`, and `done` act on it.
+4. Where there is no current list, ask which list is meant, through the selection interface, before acting.
+5. An entry is named by its number, as `3`, or by its number with the prefix `e`, as `e3`. The number is its position as the list now stands.
+
+## Printing a list
+
+**A list prints as its entries, not as a list of records.** The a-printed-list-of-records-is-formatted-as-a-table-or-as-a-list-of-rows rule's date and SHA columns do not reach it.
+
+1. Print the title, then a table of the entries: the entry's number with the prefix `e`, as `e1`, its title, and the `**State:**` of the record it names. An entry that names no record leaves the state empty.
+2. Under the heading *Done*, print the finished entries as a second table: the done date as the list holds it, as `Tue Dec 1 2026`, and the title.
+3. Where the list holds no entries, print *No entries.* in place of the first table. Where nothing is done, print no Done heading.
+4. After each change to a list, print the list as it now stands.
+
+**`/lists` prints a table of the Open and Active lists**, oldest first: its ordinal, as `i2`, its short date, its title, and its state. Where there is none, print *No current list.*
+
+**Why:** work that runs to many pieces is ordered by hand, and the order changes often. A list keeps the order in one file, where a reorder changes one line, rather than in a `**Priority:**` line on each item, where it changes every item below. Its entries point to the records that carry their work, so the list stays small while the work grows. A list ends when the operator says so, because a list that runs out of entries is often about to take more.
+
+**How to apply:** on `/list` and its subcommands, find the list the words name, or use the current list, change its file, add a `Changed by` line to its footer, and print it as it now stands. Write a log entry only when a list is created or its state changes.
 
 # A log entry is written for a progression record, and the concluding entry depends on whether the work merged
 
@@ -252,7 +335,7 @@ Trigger: When starting a phase of an experiment or a feature, or when the operat
 
 Source: system/foundation/source/a-printed-list-of-records-is-formatted-as-a-table-or-as-a-list-of-rows.md
 
-Trigger: When the operator asks for a list of records, as with `/item list`, `/list`, `/items`, `/current`, `/features`, `/experiments`, `/contents`, or `/notes`
+Trigger: When the operator asks for a list of records, as with `/item list`, `/items`, `/current`, `/features`, `/experiments`, `/contents`, or `/notes`
 
 1. When the operator asks for a list of records, render it as a table where every field is short, and as rows where a field runs to a sentence. A table presents the fields in headed columns. Rows present one record to a line, with its fields in sequence and no columns. A list is called a table only where it is formatted as columns.
 2. This applies to any record type. That includes items, progression records, log entries, loop records, work session records, migration records, journal entries, and commits.
@@ -1062,6 +1145,7 @@ Trigger: When writing a date or a time into a file, a file name, or a printed li
 | a Settled resolution, a confirmation, or a Compression line | iso-date | local | `2026-11-21` |
 | a History line | date | local | `Until Sat Nov 21 2026 …` |
 | a printed list of records | short-date | local | `Sat Nov 21` |
+| an entry's done date in a list | date | local | `Sat Nov 21 2026` |
 
 1. A record's title carries no date.
 2. A journal entry carries no datetime line under its title.
@@ -1548,7 +1632,7 @@ Trigger: When creating an item, changing an item's state or content, or answerin
 17. The tag set is open.
 18. An item may carry several tags.
 19. Tags are the ordinary square-bracket tags every working-state artifact takes (see the a-record-may-be-categorized-with-square-bracket-tags rule).
-20. `[note]` and `[work]` mean what their rules say: the notes rule, and the work-item section below.
+20. `[note]` and `[work]` mean what their rules say: the notes rule, and the work-item section below. `[list]` holds entries in priority order, with a Done section of the entries that are finished, under the a-list-is-an-item-that-holds-entries-in-priority-order rule.
 21. Create an item as a kind by tagging it with the kind's name. A kind needs no description beyond its name. A kind this rule does not list is as good as one it does. An item created with no kind is tagged `[idea]`.
 22. `[idea]` is a thought proposed and not yet settled. An idea proposes something new. `[improvement]` is a proposed change to something that already exists, not yet settled, and concludes Realized when the change exists. `[correction]` is a proposed change that puts right something that exists and is wrong. It carries `[correction]`, `[work]`, and `[rework]` together, and concludes `Corrected` when the fix exists. An improvement changes something that is not wrong. `[rework]` is work to redo something already produced that turned out wrong, and carries `[rework]`, `[work]`, and `[correction]` together. Of the two, the first tag names which was asked for. `[design]` is settled direction, as dated Settled resolutions. `[plan]` is a sequence of work, as checkbox tasks stating behavior, with no code.
 23. `[aspiration]` is an outcome hoped for, written only where one was asked for. `[goal]` is an outcome the project means to reach, which other items serve, open until reached or given up.
@@ -1565,7 +1649,7 @@ Trigger: When creating an item, changing an item's state or content, or answerin
 34. A reference in an item that time has overtaken is not a defect.
 35. Do not chase such a reference.
 36. Every item carries a `**State:**` line from the moment it is written, holding one of the words below and no other. Absence is not a state, and an item without the line is a defect.
-37. Start an idea, an improvement, a plan, a work item, a rework item, a correction, a mistake, and a problem **Open**. **Open** means the work has not started, whether its thinking is settled or not. A kind not named here starts Open and concludes Realized.
+37. Start an idea, an improvement, a plan, a work item, a rework item, a list, a correction, a mistake, and a problem **Open**. **Open** means the work has not started, whether its thinking is settled or not. A kind not named here starts Open and concludes Realized.
 38. Make an item **Active** when its work starts. **Active** is the in-progress state.
 39. Start a goal, an aspiration, a design, a note, and a brainstorm **Recorded**. A design, a note, and a brainstorm stay Recorded. Make a goal or an aspiration Active from Recorded where the operator asks, or leave it Recorded.
 40. **Realized** — what it describes exists. An idea, an improvement, a plan, a goal, and an aspiration conclude Realized. A goal or an aspiration is Realized only when the operator says so.
@@ -1580,7 +1664,7 @@ Trigger: When creating an item, changing an item's state or content, or answerin
 49. At each change of state, change the `**State:**` line. Do not rename the file.
 50. At each change of state, write the log entry.
 51. An item tagged `[work]` is a piece of work to be done.
-52. **Corrected** — what was wrong is put right. A correction and a mistake conclude Corrected. **Resolved** — the problem no longer stands. A problem concludes Resolved. **Completed** — the work is complete. A work item and a rework item conclude Completed.
+52. **Corrected** — what was wrong is put right. A correction and a mistake conclude Corrected. **Resolved** — the problem no longer stands. A problem concludes Resolved. **Completed** — the work is complete. A work item and a rework item conclude Completed. A list concludes Completed only when the operator says it is done.
 53. A work item and a rework item conclude `Completed`. Every item that changes state takes Deferred, Suspended, Discontinued, Obsolete, Superseded, and Abandoned.
 54. A work item never takes `Realized`. Where an item carries two kind tags: `[idea]` with `[design]` concludes as an idea, and a correction or a rework item concludes as its first tag says.
 55. Complete concludes an item in its kind's concluding state.
