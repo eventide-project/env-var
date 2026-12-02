@@ -66,7 +66,7 @@ Trigger: When reserving a word or choosing a vocabulary category for a term
 
 1. This category holds terms that name how engineering work is conducted, recorded, and set aside.
 2. It also holds the acts that conduct that work, and the parts of a design method.
-3. Examples: `hinge`, `gate`, `cradle`, `cycle`, `loop`, `actuation`, `observation`, `efferent`, `solubility`, `subtle`, `load-bearing`, `mean-bias`, `deferred`, `suspended`, `out of scope`, `responsibility`, `transfer`, `reconcile`.
+3. Examples: `hinge`, `gate`, `cradle`, `cycle`, `loop`, `actuation`, `observation`, `efferent`, `solubility`, `subtle and consequential`, `mean-bias`, `deferred`, `suspended`, `out of scope`, `responsibility`, `transfer`, `reconcile`.
 4. Try STE category 7 before this one. It covers concepts, design, calculations, and methodologies.
 
 ## Evented systems and autonomous components

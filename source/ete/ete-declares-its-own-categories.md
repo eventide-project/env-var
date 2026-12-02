@@ -6,7 +6,7 @@
 
 **ETE adds five categories, and each holds technical nouns and technical verbs.** They are declared here and nowhere else. An entry names its category and its part of speech, since STE Rules 1.7 and 1.13 turn on which one a word is reserved as.
 
-**Engineering, design, process, and method.** Terms that name how engineering work is conducted, recorded, and set aside, the acts that conduct it, and the parts of a design method. Examples: `hinge`, `gate`, `cradle`, `cycle`, `loop`, `actuation`, `observation`, `efferent`, `solubility`, `subtle`, `load-bearing`, `mean-bias`, `deferred`, `suspended`, `out of scope`, `responsibility`, `transfer`, `reconcile`.
+**Engineering, design, process, and method.** Terms that name how engineering work is conducted, recorded, and set aside, the acts that conduct it, and the parts of a design method. Examples: `hinge`, `gate`, `cradle`, `cycle`, `loop`, `actuation`, `observation`, `efferent`, `solubility`, `subtle and consequential`, `mean-bias`, `deferred`, `suspended`, `out of scope`, `responsibility`, `transfer`, `reconcile`.
 
 **Reach for STE category 7 before this one**, since it covers concepts, design, calculations, and methodologies.
 
@@ -46,7 +46,7 @@ Adding a category is one departure, stated once. Reserving each such word by a s
 
 1. This category holds terms that name how engineering work is conducted, recorded, and set aside.
 2. It also holds the acts that conduct that work, and the parts of a design method.
-3. Examples: `hinge`, `gate`, `cradle`, `cycle`, `loop`, `actuation`, `observation`, `efferent`, `solubility`, `subtle`, `load-bearing`, `mean-bias`, `deferred`, `suspended`, `out of scope`, `responsibility`, `transfer`, `reconcile`.
+3. Examples: `hinge`, `gate`, `cradle`, `cycle`, `loop`, `actuation`, `observation`, `efferent`, `solubility`, `subtle and consequential`, `mean-bias`, `deferred`, `suspended`, `out of scope`, `responsibility`, `transfer`, `reconcile`.
 4. Try STE category 7 before this one. It covers concepts, design, calculations, and methodologies.
 
 ## Evented systems and autonomous components
@@ -86,6 +86,7 @@ Adding a category is one departure, stated once. Reserving each such word by a s
 - 2026-10-28, revised: Why points removed, solubility 76, clarity 1.00; checked: 11 directives, 11 kept, 0 less precise, 0 lost
 - 2026-10-29, merge from master re-checked: 22 directives, 21 kept, 0 less precise, 1 lost, 1 repair
 - 2026-11-20, revised: progression replaces implementation in the record sense, a term swap the engineer settled; not re-checked
+- 2026-12-02, revised: `subtle and consequential` replaces `subtle and load-bearing` as the two marks of a hinge, used whole, a term swap the engineer settled; not re-checked
 
 ## History
 
@@ -122,3 +123,4 @@ Changed by Scott Bellware on Thu Nov 5 2026 at 21:09:50 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:11 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT
