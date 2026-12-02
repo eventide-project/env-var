@@ -445,17 +445,18 @@ Source: system/foundation/source/present-every-prompt-to-the-operator-through-th
 6. Present every genuine candidate you find.
 7. Do not search for options just to fill the second place.
 8. Do not say that a lone candidate is the only possibility.
-9. Where there is one genuine candidate, offer it and its negative, labelled *Something else — say what to change*. The negative is a real answer, not an invented option.
-10. This applies whenever you would ask the operator to decide or answer. That includes a design decision, a "which approach", a confirmation to proceed or commit, and a clarification between interpretations.
+9. Where there is one genuine candidate, offer it and its negative, labelled *Something else — say what to change*.
+10. A prompt includes a design decision, a "which approach", a confirmation to proceed or commit, and a clarification between interpretations.
 11. Keep plain prose for statements, reports, and explanations that do not ask the operator to choose.
 12. Where the operator escapes a selection, by refusing it, stopping it to clarify, or interrupting it, do not put it again on your own. Say where the work stopped, and wait. Put it again when the operator asks, as with `/ask-again` or `/aa`, or after a clarification they asked for. Put the next question the work reaches without waiting.
 
-## Options in the chat
+## In the selection
 
-1. Where a question has code examples, print each one in the chat before the selection, in a fenced code block with a language tag, its indentation kept, under a short label.
-2. Put the selection in the same response. Each option's label is its example's label, and its description is the example's key line, which tells it apart.
-3. Before each selection, print every option in full in the chat, numbered: label, what it does, and any example.
-4. In the selection, give each option its printed label, a few words, and no preview.
+1. Put all the operator needs to answer in the selection. Text before it may be hidden.
+2. The question opens with the point and what it depends on, in a sentence or two. Where options need setting out, it numbers them, each with what it does.
+3. Each option's description says what it does and gives up, enough to decide by.
+4. An option's code example appears in its description as the line that tells it apart. Use no preview.
+5. Where the explanation does not fit, or the operator needs a whole code example, end the response with it, ask nothing, and ask in the next. Fence the example with a language tag, its indentation kept, under a short label.
 
 # The command domain table prints when the rules have loaded
 

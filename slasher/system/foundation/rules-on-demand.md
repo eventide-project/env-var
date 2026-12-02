@@ -674,7 +674,7 @@ Trigger: When writing, revising, or creating a `vocabulary.md` file
 4. **Discontinuations** name a word removed from use with nothing in its place, because the concept went, as `discriminator` did.
 5. A substitution names two words. A discontinuation names one.
 6. Keep substitutions and discontinuations under separate headings. Do not file one under the other's heading.
-7. A word Slasher did not coin is still a term where the vocabulary says what it means, and is entered as one. Examples: `load-bearing`, `cradle`, `preserve`.
+7. A word Slasher did not coin is still a term where the vocabulary says what it means, and is entered as one. Examples: `solubility`, `cradle`, `preserve`.
 8. Where a word was taken rather than coined, the entry says so in its own prose.
 9. That statement is an **origin**, not a kind of entry.
 
