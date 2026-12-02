@@ -15,7 +15,7 @@ What changes is who decides it. The method is untouched. Only the stopping is.
 
 Unattended is **big-batch**: no attention is spent until the end. A wrong turn is found with everything built on top of it. Rework is the cost.
 
-Which is cheaper depends on how load-bearing the work is, and on how likely the first pass is to be right. That is a judgment about *this* piece of work.
+Which is cheaper depends on how much later work rests on this work, and on how likely the first pass is to be right. That is a judgment about *this* piece of work.
 
 **It is asked when the work is started, through the selection UI, beside the working location.** It is not asked when the work is created `Open`. The two are decisions about how the work will be conducted. Each is made once and holds for its duration. So they are put at the same gate rather than adding one. The default is attended.
 
@@ -152,7 +152,7 @@ Record the selection as a confirmation in the feature or experiment record, with
 8. The actuation is still designed from the use site. Code generation is still steered toward solubility.
 9. Every hinge is still determined and run in both modes. Only who decides it changes, and whether the loop stops.
 10. Attended is small-batch: a wrong turn is caught at its hinge. Unattended is big-batch: a wrong turn is found with everything built on it.
-11. The choice is a judgment about this piece of work: how load-bearing it is, and how likely the first pass is to be right.
+11. The choice is a judgment about this piece of work: how much later work rests on it, and how likely the first pass is to be right.
 12. Ask the mode when the work is started, through the selection UI, beside the working-location selection.
 13. Put both decisions at the same gate. Do not add a separate gate.
 14. Ask the question in these exact words, with the agent's own figures:
@@ -262,6 +262,7 @@ with these exact options:
 - 2026-11-08, revised: the Attended option's figure follows *Confidence:*, at the engineer's direction; not re-checked
 - 2026-11-14, revised: the mode is chosen when the work is created, and the rule is renamed to say so; not re-checked
 - 2026-11-22, revised: the mode is asked when the work is started, and the rule is renamed; checked: 34 directives, 34 kept, 0 less precise, 0 lost
+- 2026-12-02, revised: `subtle and consequential` replaces `subtle and load-bearing` as the two marks of a hinge, used whole, a term swap the engineer settled; not re-checked
 
 ## History
 
@@ -352,3 +353,4 @@ Changed by Scott Bellware on Sun Nov 8 2026 at 21:44:58 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 16:41:56 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 14:38:40 PT
+Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT

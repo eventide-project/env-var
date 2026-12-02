@@ -39,7 +39,7 @@ What that rejects is the **unchosen** case. An engineer selecting the cycle at a
 
 But it does not excuse the search. Where a hinge has a real second implementation, that is the option to surface. The cycle is not a substitute for looking.
 
-**Why:** whether to drive a unit's implementation through a failing test is a judgment about that unit. It turns on how confident the design is, whether the test's discrimination is in doubt, and whether the shape wants working out under a red. It is subtle, in that it cannot be read off the code, and load-bearing, in that the implementation follows from it. That is a hinge's definition, and it belongs at the hinge where the implementation is decided rather than as a procedure attached to every one. Offering it as one of two candidates puts the engineer in the position the gates exist to create. They compare real alternatives rather than ratifying a single proposal.
+**Why:** whether to drive a unit's implementation through a failing test is a judgment about that unit. It turns on how confident the design is, whether the test's discrimination is in doubt, and whether the shape wants working out under a red. It is subtle and consequential: it cannot be read off the code, and the implementation rests on it. That is a hinge's definition, and it belongs at the hinge where the implementation is decided rather than as a procedure attached to every one. Offering it as one of two candidates puts the engineer in the position the gates exist to create. They compare real alternatives rather than ratifying a single proposal.
 
 **How to apply:** at the implementation hinge for a unit's **first** implementation, offer the two candidates through the selection UI. They are the complete implementation, and the red/green/refactor cycle. Where the cycle is chosen, write the red only if its cause reaches no stable test. Run the suite, then green, then refactor. Do not offer the cycle when covering behavior that already exists. Do not present a failing implementation as an option merely to reach the two-option floor.
 
@@ -107,6 +107,7 @@ But it does not excuse the search. Where a hinge has a real second implementatio
 - 2026-11-09, revised: each label ends with the agent's confidence in that option, at the engineer's direction; not re-checked
 - 2026-11-09, revised: the first label is *One batch (Agent generates full implementation - Confidence: 85%)*, and the second takes the same form, at the engineer's direction; not re-checked
 - 2026-11-11, revised: the first candidate is a complete implementation, not a full implementation, a term swap the engineer settled; not re-checked
+- 2026-12-02, revised: `subtle and consequential` replaces `subtle and load-bearing` as the two marks of a hinge, used whole, a term swap the engineer settled; not re-checked
 
 ## History
 
@@ -165,3 +166,4 @@ Changed by Scott Bellware on Mon Nov 9 2026 at 23:26:02 PT
 Changed by Scott Bellware on Mon Nov 9 2026 at 23:28:31 PT
 Changed by Scott Bellware on Wed Nov 11 2026 at 13:34:22 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT

@@ -6,7 +6,7 @@ The lexicon of **Design By Efferent** (DBE) — use this vocabulary, with these 
 
 ## The one-liner
 
-> The AI **generates** straight through, and **waits** at the **hinges** — the **subtle**, **load-bearing** decisions — for the human to **deliberate**. Everything else is **mechanical**.
+> The AI **generates** straight through, and **waits** at the **hinges** — the **subtle and consequential** decisions — for the human to **deliberate**. Everything else is **mechanical**.
 
 ## Terms
 
@@ -15,7 +15,7 @@ The lexicon of **Design By Efferent** (DBE) — use this vocabulary, with these 
 | **Design By Efferent** / **DBE** | the methodology | The name of the whole approach these rules, this lexicon, and the loop describe. A **design** discipline (tests drive design, not "development"), driven **by the efferent** — the use-site view. A variant *of* TDD (tests are the vehicle). The name foregrounds what makes it distinct: design driven from the efferent reference. **STE: absent from the STE dictionary. Technical noun, ETE engineering, design, process, and method.** |
 | **loop** | the cycle | The DBE cycle — a *distributed* OODA loop (Boyd): the AI **observes** and **acts** (mechanized), the human **orients** and **decides** at the gates. Orientation — design judgment — is the irreplaceable phase, kept with the human. **STE: `LOOP (n)` is approved, meaning *a circular shape made in a flexible material*, which is not this. `loop (v)` is not approved and gives LOOP (n). Technical noun, ETE engineering, design, process, and method, with its meaning fixed here per the ete-fixes-the-meaning-of-a-word-in-its-category rule.** |
 | **cycle** | the unit of the loop | **One traversal of the loop**: a hinge surfaced, decided, and acted on. It is the unit a loop record is written in — one section per cycle, carrying that cycle's hinge, the options put at the gate, and the decision. **STE: `CYCLE (n)` is approved, meaning *one complete sequence of operation*, which names a machine's repetition rather than a design cycle. `cycle (v)` is not approved and gives CYCLE (n). Technical noun, ETE engineering, design, process, and method, with its meaning fixed here per the ete-fixes-the-meaning-of-a-word-in-its-category rule.** |
-| **hinge** | the object | A decision the design turns on — one that is **subtle** *and* **load-bearing**. Where the human's judgment belongs. **STE: absent from the STE dictionary as a noun. The STE dictionary lists `hinge (v)` and gives TURN for it. Slasher does not use the verb. Technical noun, ETE engineering, design, process, and method.** |
+| **hinge** | the object | A decision the design turns on — one that is **subtle and consequential**. Where the human's judgment belongs. **STE: absent from the STE dictionary as a noun. The STE dictionary lists `hinge (v)` and gives TURN for it. Slasher does not use the verb. Technical noun, ETE engineering, design, process, and method.** |
 | **attended** / **unattended** | the human's level of participation | Whether the loop **stops** at each hinge for the engineer (attended, the default) or the agent decides each hinge and generates through (unattended). Chosen at a feature's or experiment's start and held for its duration. **DBE is in effect either way** — the cradle, the efferent-first actuation, and the solubility standard hold in the two. Only the stopping changes. A batch-size trade: attention spent continuously against rework paid at the end. **STE: absent from the STE dictionary. Technical adjectives, ETE human-computer interaction.** |
 | **gate** | the mechanism | Where the loop stops and responsibility transfers to the human. The interrupt. The loop *waits* at a gate, and `gate` is a noun and never a verb. It is the mirror of **transfer**, which is a verb and never a noun. **STE: absent from the STE dictionary in this sense. The standard lists `gate` in category 5 as an airport gate. Technical noun, ETE engineering, design, process, and method.** |
 | **deliberation** | the human's act | What the human does at a gate: weighs the hinge and decides. *Deliberate* = carefully weighed **and** intentional — the opposite of the AI's averaging. **STE: absent from the STE dictionary. Technical noun, ETE deliberation and speech.** |
@@ -26,7 +26,7 @@ The lexicon of **Design By Efferent** (DBE) — use this vocabulary, with these 
 | **efferent** | the perspective | Designing a unit from the use site. DBE is the method built on designing from this view: the test is the first efferent reference, the interface designed from the efferent side. **STE: absent from the STE dictionary. Technical noun, ETE engineering, design, process, and method.** |
 | **actuation** | the act | The invocation of the unit under test — the first efferent reference. In DBE it is written before any implementation, forcing the interface to be designed from the use site, and is the first and highest-leverage gate. **STE: not approved. The STE dictionary gives OPERATION, which names the running of a thing rather than its invocation from a use site. Technical noun, ETE engineering, design, process, and method.** |
 | **observation** | the act of reading the outcome | What the test observes about the outcome of the actuation. An **assertion** is the mechanism by which an observation is implemented, not the thing itself. **STE: absent from the STE dictionary. `observe (v)` is not approved and gives MONITOR (v), which names watching rather than reading a result. Technical noun, ETE engineering, design, process, and method.** |
-| **load-bearing** | second mark of a hinge | Other work rests on the decision, so a wrong one spreads and sticks: cheap to fix now, costly later. **STE: absent from the STE dictionary. Technical adjective, ETE engineering, design, process, and method.** |
+| **subtle and consequential** | the two marks of a hinge | The decision takes judgment that lives in the person, and other work rests on it, so a wrong one spreads and sticks: cheap to fix now, costly later. The phrase is used whole. **STE: `consequential` is absent from the STE dictionary. Technical phrase, ETE engineering, design, process, and method.** |
 | **solubility** | the quality | The general design-quality term: how readily a unit dissolves into the reader's understanding. **In DBE it is the focus of the actuation hinge.** The particular expression of solubility is judged from the use site, which is the **efferent** view. **STE: absent from the STE dictionary. Technical noun, ETE engineering, design, process, and method.** |
 | **mean-bias** | the AI's failure mode | The AI's pull toward the average of the code it has seen — most of which is poorly designed. It acts on the human too: a single AI proposal put up for approval drags the human's judgment down toward that average. **STE: absent from the STE dictionary. Technical noun, ETE engineering, design, process, and method.** |
 
@@ -53,28 +53,26 @@ The word names three nested things, and **the word before it says which**. This 
 
 **Why one word rather than three.** The three are the same shape at different scales — a traversal, a sequence of traversals for one outcome, and the whole. Naming them with unrelated words would hide that they nest. The qualifier carries the scale at the cost of a word. The alternative considered was to reserve "cycle" for the traversal and rename the other two. That is more edits for a distinction the qualifier already draws.
 
-## "Load-bearing", explained
+## "Subtle and consequential", explained
 
-The two marks of a hinge — **subtle** and **load-bearing** — are independent, and a hinge needs **the two**. "Subtle" is about *who can make the call* (the judgment lives in the person vs. it can be read off the artifacts). "Load-bearing" is about *what depends on the call*.
+A hinge is **subtle and consequential**: the decision takes judgment that lives in the person, and other work rests on it. The phrase is used whole. "Subtle" is about *who can make the call* (the judgment lives in the person vs. it can be read off the artifacts). The rest of the phrase is about *what depends on the call*.
 
-**The metaphor is literal, not decorative.** In a building, a *load-bearing* wall carries the weight of the structure above it. A *partition* wall just divides a room. You can move a partition wall freely. Move or misplace a load-bearing wall, and everything resting on it shifts or collapses. The later you do it, the more has been built on top, and the more it costs.
-
-**Applied to a decision:** a decision is load-bearing when **other work rests on it** — later code, the tests, and other decisions all assume it. So a wrong load-bearing decision has two properties:
+**Applied to a decision:** other work rests on it when later code, the tests, and other decisions all assume it. So a wrong one has two properties:
 
 - It **spreads** — everything built on it inherits the mistake.
 - It **sticks** — once things rest on it, undoing it means undoing them too.
 
-Together these give the **asymmetry that justifies the gate**. A load-bearing decision is **cheap to fix now**, before anything rests on it, and **costly to fix later**. The human's judgment has the most leverage *before* the weight is added — which is exactly why the loop waits there and not afterward.
+Together these give the **asymmetry that justifies the gate**. Such a decision is **cheap to fix now**, before anything rests on it, and **costly to fix later**. The human's judgment has the most leverage *before* other work is built on the decision — which is exactly why the loop waits there and not afterward.
 
-**How to recognize it:** ask what happens if this decision is wrong. *How far does the damage spread, and how expensive is it to reverse once we have built on it?* Wide spread + expensive reversal → load-bearing. Local + cheap to change → not.
+**How to recognize it:** ask what happens if this decision is wrong. *How far does the damage spread, and how expensive is it to reverse once we have built on it?* Wide spread and expensive reversal, with a call only the person can make → subtle and consequential. Local and cheap to change → not a hinge.
 
-**Why the two marks are required:**
+**Why both halves are required:**
 
-- Load-bearing **but crude** (the right answer is readable off the code/tests/patterns) → the AI can make it. No gate needed, even though much rests on it.
-- Subtle **but not load-bearing** (takes judgment, but the decision is local and cheaply changed) → not worth stopping the human. A wait there is ceremony.
-- **Subtle *and* load-bearing** → a hinge. Gate it.
+- Much rests on it, **but it is crude** (the right answer is readable off the code/tests/patterns) → the AI can make it. No gate needed.
+- It takes judgment, **but little rests on it** (the decision is local and cheaply changed) → not worth stopping the human. A wait there is ceremony.
+- **Subtle and consequential** → a hinge. Gate it.
 
-**Example:** the **actuation** — the efferent shape of the invocation — is load-bearing: the test, the observations. The implementation all rest on it. So a wrong shape spreads into all of them, and gets costly to change once code depends on it. That is why it is the first and highest-leverage gate. By contrast, the wording of a `comment` line is not load-bearing — nothing rests on it, and it is changed in seconds.
+**Example:** the **actuation** — the efferent shape of the invocation — is subtle and consequential: its shape takes the person's judgment, and the test, the observations, and the implementation all rest on it. So a wrong shape spreads into all of them, and gets costly to change once code depends on it. That is why it is the first and highest-leverage gate. By contrast, nothing rests on the wording of a `comment` line, and it is changed in seconds.
 
 ## The loop, as a distributed OODA cycle
 
@@ -87,7 +85,7 @@ Together these give the **asymmetry that justifies the gate**. A load-bearing de
 | **Decide** | **human** | chooses at the **gate** — selects an option, dictates, or accepts |
 | **Act** | AI | **generates** within the cradle |
 
-**Orient is the load-bearing phase — which is why the human owns it.** Boyd held that Orient dominates the loop: it shapes what you observe, what you decide, and how you act. This method's thesis is identical — the human's **orientation** (design judgment) is the irreplaceable locus, while Observe and Act are mechanized to the AI. The AI's failure mode, "regressing to the average," is a **degraded orientation**: oriented to the mean of all code rather than the well-designed subset. The loop exists to route through the human's orientation at the moments it bears weight — the hinges.
+**Orient is the phase the others rest on — which is why the human owns it.** Boyd held that Orient dominates the loop: it shapes what you observe, what you decide, and how you act. This method's thesis is identical — the human's **orientation** (design judgment) is the irreplaceable locus, while Observe and Act are mechanized to the AI. The AI's failure mode, "regressing to the average," is a **degraded orientation**: oriented to the mean of all code rather than the well-designed subset. The loop exists to route through the human's orientation at the moments it bears weight — the hinges.
 
 **Implicit guidance = mechanical.** Boyd's loop has a fast path — *implicit guidance and control* — where action flows straight from orientation, bypassing explicit Decide. That is exactly **mechanical** code generation: once orientation is settled (the cradle set, solubility clear), the AI generates straight through. The **gate** — an explicit Decide — fires only at a **hinge**.
 
@@ -104,7 +102,7 @@ A word not to write, and the word to write instead. When the impulse is a word i
 | Use | Don't use | Meaning |
 |---|---|---|
 | **subtle** | "intrinsic" | the first mark of a hinge — the judgment lives in the person rather than in the artifacts |
-| **load-bearing** | "asymmetric" | the second mark of a hinge — other work rests on the decision |
+| **subtle and consequential** | "subtle and load-bearing", "subtle, load-bearing", "asymmetric" | the two marks of a hinge, used whole — the judgment lives in the person, and other work rests on the decision |
 | **mechanical** | "non-hinge" | everything that is not a hinge, which the AI generates straight through |
 | **cycle** | "pass" | one traversal of the loop — see "Cycle is scoped by what precedes it" |
 | **wait** | "gate", as a verb | what the loop does at a hinge. `gate` is the noun for the mechanism and takes no verb form. **STE: `WAIT (v)` is approved, and used with its approved meaning** |
@@ -128,14 +126,14 @@ A word removed from use with nothing in its place. **This is not a substitution.
 1. This is the canonical glossary. The deeper docs defer to it.
 2. The one-liner:
 
-> The AI **generates** straight through, and **waits** at the **hinges** — the **subtle**, **load-bearing** decisions — for the human to **deliberate**. Everything else is **mechanical**.
+> The AI **generates** straight through, and **waits** at the **hinges** — the **subtle and consequential** decisions — for the human to **deliberate**. Everything else is **mechanical**.
 
 ## Terms
 
 1. **Design By Efferent** / **DBE** (the methodology): the name of the whole approach these rules, this lexicon, and the loop describe. A design discipline, where tests drive design, not "development". Driven by the efferent, the use-site view. A variant of TDD, with tests as the vehicle. DBE is the single canonical name.
 2. **loop** (the cycle): the DBE cycle, a distributed OODA loop (Boyd). The AI observes and acts, mechanized. The human orients and decides at the gates. Orientation, design judgment, is the irreplaceable phase, kept with the human.
 3. **cycle** (the unit of the loop): one traversal of the loop: a hinge surfaced, decided, and acted on. It is the unit a loop record is written in: one section per cycle, carrying that cycle's hinge, the options put at the gate, and the decision.
-4. **hinge** (the object): a decision the design turns on, one that is subtle and load-bearing. Where the human's judgment belongs.
+4. **hinge** (the object): a decision the design turns on, one that is subtle and consequential. Where the human's judgment belongs.
 5. **attended** / **unattended** (the human's level of participation): whether the loop stops at each hinge for the engineer (attended, the default), or the agent decides each hinge and generates through (unattended). Choose it at a feature's or experiment's start and hold it for its duration. DBE is in effect either way: the cradle, the efferent-first actuation, and the solubility standard hold in both. Only the stopping changes.
 6. **gate** (the mechanism): where the loop stops and responsibility transfers to the human. The interrupt. The loop waits at a gate. `gate` is a noun and never a verb. **transfer** is a verb and never a noun.
 7. **deliberation** (the human's act): what the human does at a gate: weighs the hinge and decides. *Deliberate* means carefully weighed and intentional, the opposite of the AI's averaging.
@@ -146,7 +144,7 @@ A word removed from use with nothing in its place. **This is not a substitution.
 12. **efferent** (the perspective): DBE is built on designing from this view: the test is the first efferent reference, and the interface is designed from the efferent side.
 13. **actuation** (the act): the invocation of the unit under test, the first efferent reference. Write it before any implementation, so the interface is designed from the use site. It is the first and highest-leverage gate.
 14. **observation** (the act of reading the outcome): what the test observes about the outcome of the actuation. An **assertion** is the mechanism that implements an observation, not the observation itself.
-15. **load-bearing** (second mark of a hinge): other work rests on the decision, so a wrong one spreads and sticks: cheap to fix now, costly later.
+15. **subtle and consequential** (the two marks of a hinge): the decision takes judgment that lives in the person, and other work rests on it, so a wrong one spreads and sticks: cheap to fix now, costly later. The phrase is used whole.
 16. **solubility** (the quality): in DBE it is the focus of the actuation hinge. Judge its particular expression from the use site, the efferent view.
 17. **mean-bias** (the AI's failure mode): the AI's pull toward the average of the code it has seen, most of which is poorly designed. It acts on the human too: a single AI proposal put up for approval drags the human's judgment toward that average.
 
@@ -163,17 +161,16 @@ A word removed from use with nothing in its place. **This is not a substitution.
 4. **the DBE cycle**: the loop itself, the whole distributed OODA cycle. Interchangeable with **the loop**, which is the preferred term.
 5. Bare "cycle" is always one traversal. Never write the larger two without their qualifier.
 
-## "Load-bearing", explained
+## "Subtle and consequential", explained
 
-1. A hinge needs both marks, subtle and load-bearing. They are independent. Subtle is about who can make the call. Load-bearing is about what depends on the call.
-2. The metaphor is literal, as a load-bearing wall carries the structure above it and a partition wall does not.
-3. A decision is load-bearing when other work rests on it: later code, the tests, and other decisions assume it. A wrong one spreads, as everything built on it inherits the mistake, and sticks, as undoing it means undoing them.
-4. A load-bearing decision is cheap to fix now and costly to fix later. The loop waits before the weight is added, not afterward.
-5. To recognize it, ask: if this decision is wrong, how far does the damage spread, and how expensive is it to reverse once built on? Wide spread and expensive reversal is load-bearing. Local and cheap to change is not.
-6. Load-bearing but crude, with the answer readable off the code, tests, or patterns: the AI makes it, with no gate.
-7. Subtle but not load-bearing: do not stop the human. A wait there is ceremony.
-8. Subtle and load-bearing: a hinge. The loop waits at a gate there.
-9. The actuation is load-bearing. The wording of a `comment` line is not.
+1. A hinge is subtle and consequential. The phrase is used whole. Subtle is about who can make the call: the judgment lives in the person. The rest of the phrase is about what depends on the call: other work rests on it.
+2. Other work rests on a decision when later code, the tests, and other decisions assume it. A wrong one spreads, as everything built on it inherits the mistake, and sticks, as undoing it means undoing them.
+3. Such a decision is cheap to fix now and costly to fix later. The loop waits before other work is built on it, not afterward.
+4. To recognize it, ask: if this decision is wrong, how far does the damage spread, and how expensive is it to reverse once built on? Wide spread and expensive reversal, with a call only the person can make, is subtle and consequential. Local and cheap to change is not a hinge.
+5. Much rests on it, but it is crude, with the answer readable off the code, tests, or patterns: the AI makes it, with no gate.
+6. It takes judgment, but little rests on it: do not stop the human. A wait there is ceremony.
+7. Subtle and consequential: a hinge. The loop waits at a gate there.
+8. The actuation is subtle and consequential. Nothing rests on the wording of a `comment` line.
 
 ## The loop, as a distributed OODA cycle
 
@@ -182,7 +179,7 @@ A word removed from use with nothing in its place. **This is not a substitution.
 3. **Orient**, the human: deliberates, weighing the hinge against design judgment: the standard of solubility, subtle knowledge, experience.
 4. **Decide**, the human: chooses at the gate: selects an option, dictates, or accepts.
 5. **Act**, the AI: generates within the cradle.
-6. Orient is the load-bearing phase, and the human owns it. The AI's regression to the average is a degraded orientation.
+6. Orient is the phase the others rest on, and the human owns it. The AI's regression to the average is a degraded orientation.
 7. Boyd's implicit guidance and control is mechanical code generation: once orientation is settled, the AI generates straight through. The gate, an explicit Decide, fires only at a hinge.
 8. The four phase names are reserved, as nouns and as verbs. Write the noun capitalized for the phase and the verb in lower case for the act: *the AI observes and acts*.
 9. The STE dictionary lists all four as verbs: MONITOR for `observe`, POINT for `orient`, SELECT for `decide`, and for `act` the guidance to use an accurate verb. None of the four nouns is in it. Keep the two forms, so the Boyd quotation stays whole. See the `language` package's slasher-keeps-its-word-where-the-ste-word-means-something-else rule.
@@ -191,7 +188,7 @@ A word removed from use with nothing in its place. **This is not a substitution.
 ## Substitutions
 
 1. Write **subtle**, not "intrinsic": the first mark of a hinge, where the judgment lives in the person rather than in the artifacts.
-2. Write **load-bearing**, not "asymmetric": the second mark of a hinge, where other work rests on the decision.
+2. Write **subtle and consequential**, whole, not "subtle and load-bearing", "subtle, load-bearing", or "asymmetric": the two marks of a hinge. *Subtle and consequential* reads without explanation, and "load-bearing" is a building figure the reader has to translate. Do not write *consequential* alone for the second mark.
 3. Write **mechanical**, not "non-hinge": everything that is not a hinge, which the AI generates straight through.
 4. Write **cycle**, not "pass": one traversal of the loop.
 5. Write **wait**, not "gate" as a verb: what the loop does at a hinge. `gate` is the noun for the mechanism and takes no verb form.

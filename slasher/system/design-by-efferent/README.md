@@ -4,9 +4,9 @@
 
 The one-liner:
 
-> The AI **generates** straight through, and **waits** at the **hinges** — the **subtle**, **load-bearing** decisions — for the human to **deliberate**. Everything else is **mechanical**.
+> The AI **generates** straight through, and **waits** at the **hinges** — the **subtle and consequential** decisions — for the human to **deliberate**. Everything else is **mechanical**.
 
-**The vocabulary**. `vocabulary.md` is the method's lexicon: loop, hinge, gate, deliberation, mechanical, subtle, cradle, efferent, actuation, observation, load-bearing, and the DBE name itself. It carries the distributed-OODA framing (the human owns Orient, and the AI owns Observe and Act) and the discontinued terms. Read it first — the rules below use its words with its meanings.
+**The vocabulary**. `vocabulary.md` is the method's lexicon: loop, hinge, gate, deliberation, mechanical, subtle, cradle, efferent, actuation, observation, subtle and consequential, and the DBE name itself. It carries the distributed-OODA framing (the human owns Orient, and the AI owns Observe and Act) and the discontinued terms. Read it first — the rules below use its words with its meanings.
 
 **The method**
 - DBE is a design tool, not a testing ritual — the test is a **cradle** for code generation, not a pass/fail gate.

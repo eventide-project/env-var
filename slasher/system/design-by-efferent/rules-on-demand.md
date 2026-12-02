@@ -38,7 +38,7 @@ Trigger: When writing a loop record for a feature under slasher/local/logs/loops
 3. Declare the mode at the top, as **attended** or **unattended**, per the attended-or-unattended-is-chosen-when-the-work-is-started rule.
 4. State the mode once.
 5. Write one section per cycle, in order.
-6. Each cycle records a **Hinge**: the subtle, load-bearing decision the AI determined.
+6. Each cycle records a **Hinge**: the subtle and consequential decision the AI determined.
 7. Each cycle records **Options**: the candidates put to the engineer at the gate.
 8. When a hinge was handled without stopping, write Options explicitly as "none — no gate".
 9. Each cycle records **Decision / chat**: what the engineer chose, or the chat that ensued and how it resolved.
@@ -155,7 +155,7 @@ Trigger: When starting a feature or an experiment
 8. The actuation is still designed from the use site. Code generation is still steered toward solubility.
 9. Every hinge is still determined and run in both modes. Only who decides it changes, and whether the loop stops.
 10. Attended is small-batch: a wrong turn is caught at its hinge. Unattended is big-batch: a wrong turn is found with everything built on it.
-11. The choice is a judgment about this piece of work: how load-bearing it is, and how likely the first pass is to be right.
+11. The choice is a judgment about this piece of work: how much later work rests on it, and how likely the first pass is to be right.
 12. Ask the mode when the work is started, through the selection UI, beside the working-location selection.
 13. Put both decisions at the same gate. Do not add a separate gate.
 14. Ask the question in these exact words, with the agent's own figures:
