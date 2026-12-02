@@ -26,7 +26,7 @@ It is *also* a function of what the observation then reads about the result. So 
 
 The implementation leads, because it is what the hinge is about. The test and the feature's output are shown with it. See the after-any-implementation-hinge-show-the-test-output-for-the-current-feature rule.
 
-**Why:** each hinge is a distinct deliberation, and what is on screen decides what can be deliberated. Too little and the human is asked to judge something in isolation that has no meaning in isolation. The load-bearing linkage (do *these* controls, fed into *this* actuation, produce a result *this* observation reads, and does the whole thing exercise the outcome?) then has to be reconstructed mentally.
+**Why:** each hinge is a distinct deliberation, and what is on screen decides what can be deliberated. Too little and the human is asked to judge something in isolation that has no meaning in isolation. The linkage the test rests on (do *these* controls, fed into *this* actuation, produce a result *this* observation reads, and does the whole thing exercise the outcome?) then has to be reconstructed mentally.
 
 Too much and the hinge's own concern is buried in material already settled. The anchor principle fixes the first failure. The show-once principle fixes the second.
 
@@ -75,6 +75,7 @@ At hinge 4, show the implementation once a candidate is accepted, ahead of the t
 - 2026-10-24, compressed: compression 0.29, change 0.52, solubility 36 → 52, clarity 0.43 → 0.52, 13 directives, 13 kept, 0 less precise, 0 lost, after 2 repairs, re-checked kept
 - 2026-10-28, revised: How to apply removed, each directive only it carried moved to the section it belongs to, solubility 52 → 47, clarity 0.52 → 0.50; checked: 18 directives, 17 kept, 1 less precise, 0 lost, 2 repairs, re-checked kept
 - 2026-10-28, revised: Why points removed, solubility 47 → 50, clarity 0.50 → 0.47; checked: 14 directives, 14 kept, 0 less precise, 0 lost
+- 2026-12-02, revised: `subtle and consequential` replaces `subtle and load-bearing` as the two marks of a hinge, used whole, a term swap the engineer settled; not re-checked
 
 ## History
 
@@ -108,3 +109,4 @@ Changed by Scott Bellware on Sun Oct 25 2026 at 16:27:11 PT
 Changed by Scott Bellware on Mon Oct 26 2026 at 15:45:31 PT
 Changed by Scott Bellware on Mon Oct 26 2026 at 18:23:42 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
+Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT

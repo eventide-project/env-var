@@ -1,6 +1,6 @@
 # The human deliberates the hinges, never the pass/fail bar
 
-In DBE, place the human's attention only where design judgment lives — at the **hinges**. A hinge is a decision the design turns on, subtle and load-bearing (see the DBE vocabulary). Two hinges are the original pair: **setting the cradle** (the efferent shape of the actuation) and **judging solubility** (the result).
+In DBE, place the human's attention only where design judgment lives — at the **hinges**. A hinge is a decision the design turns on, subtle and consequential (see the DBE vocabulary). Two hinges are the original pair: **setting the cradle** (the efferent shape of the actuation) and **judging solubility** (the result).
 
 The loop **waits** at the hinges so the human can **deliberate** them. Everything between is code generation the agent does straight through. Never make the human wait at a red or green bar. That is the ceremony, and the ceremony only ever existed to insert human attention that now belongs at the hinges.
 
@@ -63,6 +63,7 @@ The loop, by turn:
 - 2026-10-27, re-checked: 29 directives, 28 kept, 1 less precise, 0 lost, 1 repair, re-checked kept
 - 2026-10-28, revised: How to apply removed, each directive only it carried moved to the section it belongs to, solubility 66 → 61, clarity 0.79 → 0.76; checked: 26 directives, 25 kept, 1 less precise, 0 lost, 2 repairs, re-checked kept
 - 2026-10-28, revised: Why points removed, solubility 61 → 64, clarity 0.76 → 0.76; checked: 24 directives, 23 kept, 1 less precise, 0 lost
+- 2026-12-02, revised: `subtle and consequential` replaces `subtle and load-bearing` as the two marks of a hinge, used whole, a term swap the engineer settled; not re-checked
 
 ## History
 
@@ -98,3 +99,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 15:45:31 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 16:42:17 PT
+Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT

@@ -11,7 +11,7 @@
 - A `# Loop record — <feature>` title and a one-paragraph summary of the feature.
 - **The mode, declared at the top** — **attended** or **unattended** (see the attended-or-unattended-is-chosen-when-the-work-is-started rule). It is stated once, because it changes how every cycle below is read.
 - One section per **cycle**, in order. Each cycle records:
-  - **Hinge** — the subtle, load-bearing decision the AI determined.
+  - **Hinge** — the subtle and consequential decision the AI determined.
   - **Options** — the candidates put to the engineer at the gate (or "none — no gate", explicitly, when a hinge was handled without stopping. Surfacing a skipped gate is part of the record's value).
   - **Decision / chat** — what the engineer chose, or the chat that ensued and how it resolved (record the substance of the chat, not just the outcome).
 - **Under an unattended mode, a cycle carries its hinge and the decision with its reasoning. No Options or Decision / chat line** — neither happened, and writing them would be a false record of a deliberation that never occurred. This is **not** the "none — no gate" form above: that marks a **skipped** gate in an attended run, which is a defect worth surfacing, where an unattended run has no gates, by decision. The mode declaration is what tells them apart.
@@ -42,7 +42,7 @@
 3. Declare the mode at the top, as **attended** or **unattended**, per the attended-or-unattended-is-chosen-when-the-work-is-started rule.
 4. State the mode once.
 5. Write one section per cycle, in order.
-6. Each cycle records a **Hinge**: the subtle, load-bearing decision the AI determined.
+6. Each cycle records a **Hinge**: the subtle and consequential decision the AI determined.
 7. Each cycle records **Options**: the candidates put to the engineer at the gate.
 8. When a hinge was handled without stopping, write Options explicitly as "none — no gate".
 9. Each cycle records **Decision / chat**: what the engineer chose, or the chat that ensued and how it resolved.
@@ -66,6 +66,7 @@
 - 2026-10-27, revised: the log is one file per entry, of short entries, not one line or one file per decision, a term the engineer settled; not checked
 - 2026-10-28, revised: How to apply removed, each directive only it carried moved to the section it belongs to, solubility 64 → 63, clarity 0.68 → 0.69; checked: 22 directives, 21 kept, 1 less precise, 0 lost, 1 repair, re-checked kept
 - 2026-10-28, revised: Why points removed, solubility 63 → 65, clarity 0.69 → 0.69; checked: 22 directives, 22 kept, 0 less precise, 0 lost
+- 2026-12-02, revised: `subtle and consequential` replaces `subtle and load-bearing` as the two marks of a hinge, used whole, a term swap the engineer settled; not re-checked
 
 ## History
 
@@ -118,3 +119,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 22:02:10 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 16:42:17 PT
+Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT
