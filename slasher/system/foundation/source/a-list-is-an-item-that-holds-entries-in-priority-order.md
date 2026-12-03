@@ -31,6 +31,8 @@
 Authored by …
 ```
 
+**A list tagged `[priorities-list]` beside `[list]` is the Priorities list.** One list in a project carries the tag. `/priorities`, `/ps`, and `/priority` act on it without its being named, as the priorities-and-priority-act-on-the-priorities-list rule says. In every other way it is a list as this rule describes.
+
 ## The states
 
 1. A list starts Open.
@@ -84,7 +86,9 @@ Related:
 - the the-open-command-opens-a-named-record-in-its-default-application rule — how a record is named
 - the dates-and-times-are-written-in-named-formats rule — the done date's format
 - the a-log-entry-is-written-for-an-item-on-creation-on-each-settled-resolution-and-on-a-change-of-state rule — the log entries a list takes
+- the priorities-and-priority-act-on-the-priorities-list rule — the commands that act on the list tagged `[priorities-list]`
 
 ---
 
 Authored by Scott Bellware on Wed Dec 2 2026 at 15:34:03 PT
+Changed by Scott Bellware on Thu Dec 3 2026 at 14:30:17 PT
