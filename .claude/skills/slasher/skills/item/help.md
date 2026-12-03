@@ -23,8 +23,7 @@ ITEMS
   /item problem, /problem          Create an item tagged [problem]
   /item brainstorm                 Create an item tagged [brainstorm]. A
                                    brainstorm that names no kind ends as one
-  /item list <state>, /list <state>
-                                   List items in a state
+  /item list <state>               List items in a state
                                    <state>: any item state, or "current"
                                    (Open, Active, and Progression)
   /item status [<item>]            The item's state, what exists, and what

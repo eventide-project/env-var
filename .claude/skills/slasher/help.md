@@ -35,8 +35,7 @@ ITEMS
   /item problem, /problem          Create an item tagged [problem]
   /item brainstorm                 Create an item tagged [brainstorm]. A
                                    brainstorm that names no kind ends as one
-  /item list <state>, /list <state>
-                                   List items in a state
+  /item list <state>               List items in a state
                                    <state>: any item state, or "current"
                                    (Open, Active, and Progression)
   /item status [<item>]            The item's state, what exists, and what
@@ -75,6 +74,25 @@ ITEMS
   A bare /idea is /idea new. A bare /note is /note new.
   A kind that is also a subcommand, such as list, is created with
   /item new list.
+
+LIST
+  A list holds entries in priority order, with a Done section of the
+  entries that are finished. Each entry may name the record that carries
+  its work.
+
+  /list new <title>                Create a list
+  /list <list>                     Print the list, and make it the current
+                                   list. <list>: its row in the last list,
+                                   as i6, a datetime, or words
+  /list add <title> [at <n>]       Add an entry to the current list, at the
+                                   bottom or at position n
+  /list move <n> to <m>            Move entry n to position m
+  /list top <n>                    Move entry n to the top
+  /list link <n> <record>          Name the record that carries entry n
+  /list done <n> [<date>]          Move entry n to the Done section, with
+                                   the date given or today's
+  /lists                           List the Open and Active lists
+  /list help                       Print this command's help
 
 FEATURES
   A feature builds something the project needs, on its own branch or worktree,
