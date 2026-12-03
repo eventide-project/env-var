@@ -1,6 +1,7 @@
 | Shortcut | Command | Does |
 |---|---|---|
 | `/i` | `/items current` | Lists the current items |
+| `/ps` | `/priorities` | Prints the Priorities list |
 | `/'` | `/current` | Lists the current items and progressions |
 | `/.` | `/recent` | Brief summary of recent work, and what's next |
 | `/ws` | `/work-status` | The status of the work under way, or of the record named |

@@ -11,6 +11,8 @@
 | `/item` | Items hold the project's thinking: ideas, plans, designs, notes, and work to be done, each with a state. |
 | `/list` | A list holds entries in priority order, with a Done section of the entries that are finished. Each entry may name the record that carries its work. |
 | `/lists` | Lists the Open and Active lists. |
+| `/priority` | These commands act on the Priorities list without naming it. The Priorities list is the list tagged [priorities-list]. |
+| `/priorities, /ps` | Print the priorities, without the Done section. |
 | `/feature` | A feature builds something the project needs, on its own branch or worktree, to a declared end. Features and experiments are both kinds of progressions. |
 | `/features` | Lists the current features. |
 | `/experiment` | An experiment tests a question on its own branch or worktree, to a declared end. Features and experiments are both kinds of progressions. |

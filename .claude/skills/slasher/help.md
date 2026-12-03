@@ -94,6 +94,24 @@ LIST
   /lists                           List the Open and Active lists
   /list help                       Print this command's help
 
+PRIORITY
+  These commands act on the Priorities list without naming it. The
+  Priorities list is the list tagged [priorities-list].
+
+  /priorities, /ps                 Print the priorities, without the Done
+                                   section
+  /priority add <title> [at <n>]   Add an entry, at the bottom or at
+                                   position n
+  /priority <title>                Add an entry at the bottom, as
+                                   /priority add does
+  /priority new <title> [at <n>]   An alias of /priority add
+  /priority move <n> to <m>        Move entry n to position m
+  /priority top <n>                Move entry n to the top
+  /priority link <n> <record>      Name the record that carries entry n
+  /priority done <n> [<date>]      Move entry n to the Done section, with
+                                   the date given or today's
+  /priority help                   Print this command's help
+
 FEATURES
   A feature builds something the project needs, on its own branch or worktree,
   to a declared end. Features and experiments are both kinds of progressions.
