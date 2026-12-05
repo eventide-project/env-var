@@ -9,10 +9,10 @@
 | `/next, /proceed` | Proceed to the next step in the current multi-step process or with the action that the agent is suggesting, or resume interrupted work |
 | `/next?` | "What are we doing?" or "what's next?" The next step in the current multi-step process, or the step that has been interrupted. |
 | `/item` | Items hold the project's thinking: ideas, plans, designs, notes, and work to be done, each with a state. |
-| `/list` | A list holds entries in priority order, with a Done section of the entries that are finished. Each entry may name the record that carries its work. |
+| `/list` | A list holds entries in priority order, with a Completed section of the entries that are finished. Each entry may name the record that carries its work. |
 | `/lists` | Lists the Open and Active lists. |
 | `/priority` | These commands act on the Priorities list without naming it. The Priorities list is the list tagged [priorities-list]. |
-| `/priorities, /ps` | Print the priorities, without the Done section. |
+| `/priorities, /ps` | Print the priorities, without the Completed section. |
 | `/feature` | A feature builds something the project needs, on its own branch or worktree, to a declared end. Features and experiments are both kinds of progressions. |
 | `/features` | Lists the current features. |
 | `/experiment` | An experiment tests a question on its own branch or worktree, to a declared end. Features and experiments are both kinds of progressions. |
