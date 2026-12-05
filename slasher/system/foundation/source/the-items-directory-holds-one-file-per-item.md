@@ -32,7 +32,7 @@
 - **`[mistake]`** — something done wrong, recorded with what went wrong and why. A problem may have no author. A mistake is an act that should have gone otherwise, and recording it keeps what was learned from it.
 - **`[brainstorm]`** — the points of a brainstorm begun with no kind, reframed, above the operator's own words. It starts Recorded and stays Recorded, as a note does. See the brainstorming rule.
 - **`[note]`** and **`[work]`** — each has a rule of its own: the notes rule, and the work-item section below.
-- **`[list]`** — entries in priority order, with a section of the entries that are done. Its rule is the a-list-is-an-item-that-holds-entries-in-priority-order rule.
+- **`[list]`** — entries in priority order, with a Completed section of the entries that are finished. Its rule is the a-list-is-an-item-that-holds-entries-in-priority-order rule.
 
 **A kind takes the states every item takes**, and starts and concludes as the table under *The states* gives. Where its own rule says otherwise, as the notes rule and the work-item section do, that rule decides.
 
@@ -187,7 +187,7 @@ Change the state line as the item reaches another word, leave the file's name as
 17. The tag set is open.
 18. An item may carry several tags.
 19. Tags are the ordinary square-bracket tags every working-state artifact takes (see the a-record-may-be-categorized-with-square-bracket-tags rule).
-20. `[note]` and `[work]` mean what their rules say: the notes rule, and the work-item section below. `[list]` holds entries in priority order, with a Done section of the entries that are finished, under the a-list-is-an-item-that-holds-entries-in-priority-order rule.
+20. `[note]` and `[work]` mean what their rules say: the notes rule, and the work-item section below. `[list]` holds entries in priority order, with a Completed section of the entries that are finished, under the a-list-is-an-item-that-holds-entries-in-priority-order rule.
 21. Create an item as a kind by tagging it with the kind's name. A kind needs no description beyond its name. A kind this rule does not list is as good as one it does. An item created with no kind is tagged `[idea]`.
 22. `[idea]` is a thought proposed and not yet settled. An idea proposes something new. `[improvement]` is a proposed change to something that already exists, not yet settled, and concludes Realized when the change exists. `[correction]` is a proposed change that puts right something that exists and is wrong. It carries `[correction]`, `[work]`, and `[rework]` together, and concludes `Corrected` when the fix exists. An improvement changes something that is not wrong. `[rework]` is work to redo something already produced that turned out wrong, and carries `[rework]`, `[work]`, and `[correction]` together. Of the two, the first tag names which was asked for. `[design]` is settled direction, as dated Settled resolutions. `[plan]` is a sequence of work, as checkbox tasks stating behavior, with no code.
 23. `[aspiration]` is an outcome hoped for, written only where one was asked for. `[goal]` is an outcome the project means to reach, which other items serve, open until reached or given up.
@@ -270,8 +270,11 @@ Change the state line as the item reaches another word, leave the file's name as
 - 2026-11-28, revised: the reply that creates an item gives its ordinal; checked: 94 directives, 90 kept, 4 less precise, 0 lost. Left less precise, untouched by this revision: where a reframed brainstorm sits, that the no-code-samples directive narrows to an item that sequences work, that a started item's progression is not called a feature, and the selection interface's tool name
 - 2026-11-29, revised: the item holds design and analysis while a progression carries its work, and takes a closing line at the conclusion; checked: 105 directives, 103 kept, 2 less precise, 0 lost. Left less precise, untouched by this revision: where a reframed brainstorm sits, and that the no-code-samples directive narrows to an item that sequences work
 - 2026-12-02, revised: the `[list]` kind; checked: 101 directives, 96 kept, 5 less precise, 0 lost, 1 repair, in the `[list]` point; re-checked: 101 directives, 97 kept, 4 less precise, 0 lost. The four left less precise were so before this revision: the brainstorm's place above the operator's words, the scope of the code-sample ban, what the progression holds, and the kinds Obsolete reaches
+- 2026-12-05, revised: a list's section of finished entries is named Completed, not Done, a swap of one term for another the engineer settled; not re-checked
 
 ## History
+
+Until Sat Dec 5 2026 a list's section of finished entries was named Done.
 
 Until Wed Dec 2 2026 no kind of item held a list of entries. The engineer settled the `[list]` kind in the articles list item.
 
@@ -410,3 +413,4 @@ Changed by Scott Bellware on Sat Nov 28 2026 at 11:30:40 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 09:36:20 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
 Changed by Scott Bellware on Wed Dec 2 2026 at 15:34:33 PT
+Changed by Scott Bellware on Sat Dec 5 2026 at 09:17:54 PT

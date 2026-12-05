@@ -735,6 +735,31 @@ migrate_work_state() {
   fi
 }
 
+# Name a project's list sections Completed. A list held its finished entries under a `## Done`
+# heading until 2026-12-05, when the engineer settled Completed, the word a work item concludes
+# with. So in each item tagged [list], a `## Done` heading line becomes `## Completed`. Nothing else
+# in the item changes, and an item that is not tagged [list] is not touched. The same narrow
+# semantics as migrate_work_tag.
+migrate_list_completed() {
+  items_dir="$own/items"
+  [ -d "$items_dir" ] || return 0
+
+  migrated=0
+  for item in "$items_dir"/*.md; do
+    [ -f "$item" ] || continue
+    grep -q '^\(- \)\{0,1\}\*\*Tags:\*\*.*\[list\]' "$item" || continue
+    grep -q '^## Done$' "$item" || continue
+    sed 's/^## Done$/## Completed/' "$item" > "$item.tmp"
+    mv "$item.tmp" "$item"
+    migrated=$((migrated + 1))
+  done
+
+  if [ "$migrated" -gt 0 ]; then
+    echo "Renamed the Done section of $migrated list(s) to Completed."
+    echo "Commit the change."
+  fi
+}
+
 # Take the state out of a project's record file names. An item's or an implementation record's
 # file name ended with its state in upper case, as -OPEN or -COMPLETED, until 2026-11-16, so a
 # state change renamed the file and broke every link to it. The State line is the only statement
@@ -1054,6 +1079,7 @@ if [ "$migrations" = yes ]; then
   migrate_note_state
   migrate_work_tag
   migrate_work_state
+  migrate_list_completed
   migrate_record_names
   migrate_progressions
   migrate_email_configuration

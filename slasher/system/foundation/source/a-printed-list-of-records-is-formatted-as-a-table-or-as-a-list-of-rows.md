@@ -94,7 +94,7 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 **Each current progression is one row: its letter ordinal, its date, its title, and its state.** Its title is the record's own, as in `Feature — The current command`. It takes no SHA columns, since the list is a summary below the items, not a list of its own. Its letters count from A, apart from the items' numbers.
 
-**The progressions sit under the heading *Progressions (feature, experiment, content)*.** **Where no progression is current, the summary is one line: *No current progression.*** It is printed under that heading, in place of the rows.
+**The progressions sit under the heading *Progressions (features, experiments, content)*.** **Where no progression is current, the summary is one line: *No current progression.*** It is printed under that heading, in place of the rows.
 
 **As the operator stated it:** No current feature or experiment.
 
@@ -209,7 +209,7 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 
 ## The current command
 
-1. `/current` lists the Open and Active items, then, under the heading *Progressions (feature, experiment, content)*, the current progressions. It leaves out Progression items, whose work the progressions show. `/items current` still lists them.
+1. `/current` lists the Open and Active items, then, under the heading *Progressions (features, experiments, content)*, the current progressions. It leaves out Progression items, whose work the progressions show. `/items current` still lists them.
 2. The current progressions are the progressions of every kind whose `**State:**` line reads Open, Active, or Suspended.
 3. Present each current progression as one row: its letter ordinal, its date, its title, and its state. The title is the record's own, as in `Feature — The current command`. Give it no SHA columns. Its letters count from A, apart from the items' numbers.
 4. Where no progression is current, print the one line *No current progression.* under that heading, in place of the rows.
@@ -288,8 +288,11 @@ A list of items takes the ordinal, a kind column, and no SHA columns:
 - 2026-11-22, revised: the short date is written with non-breaking spaces, so it does not break across lines; checked: 89 directives, 88 kept, 1 less precise, 0 lost, 1 repair: the full path of format-datetime.sh and its example; re-checked: 89 directives, 89 kept, 0 less precise, 0 lost
 - 2026-11-23, revised: an item's row prints as `i1` and a progression's as `pA`, and a reference takes the prefixed or bare ordinal, with or without `#`, in either case; checked: 94 directives, 94 kept, 0 less precise, 0 lost
 - 2026-11-28, revised: the ordinal a creating reply gives names the record until another list is printed; checked: 82 directives, 81 kept, 1 less precise, 0 lost, 1 repair: which list the ordinal comes from; re-checked: 82 directives, 82 kept, 0 less precise, 0 lost
+- 2026-12-04, revised: the heading names *features* and *experiments* in the plural, in the engineer's words, a swap of one term for another the engineer settled; not re-checked
 
 ## History
+
+Until Fri Dec 4 2026 the heading read *Progressions (feature, experiment, content)*.
 
 Until Wed Dec 2 2026 `/list` was an alias of `/item list`, and the trigger named it. The engineer discontinued the alias, so that `/list` could name a new kind of record.
 
@@ -428,3 +431,4 @@ Changed by Scott Bellware on Mon Nov 23 2026 at 22:55:10 PT
 Changed by Scott Bellware on Sat Nov 28 2026 at 11:30:40 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
 Changed by Scott Bellware on Wed Dec 2 2026 at 14:18:44 PT
+Changed by Scott Bellware on Fri Dec 4 2026 at 13:56:59 PT
