@@ -17,7 +17,7 @@ First the title, with the tagline under it:
 ```
 Slasher: Human in the Loop Harness
 
-The operator decides. The agent generates. Humanity rules.
+The operator decides. The agent generates. The human rules.
 ```
 
 **The tagline stands under it, and nothing else does.** The tagline is the line the root `README.md` gives under its title. No other subtitle or description is printed under it. What the system is belongs to the `README.md`, which a reader reaches deliberately. This display is read every session by someone who has read it before.
@@ -150,7 +150,7 @@ Then **one blank line**, then the block, which ends the loading part:
 ```
 Slasher: Human in the Loop Harness
 
-The operator decides. The agent generates. Humanity rules.
+The operator decides. The agent generates. The human rules.
 ```
 
 14. The title leads. It is the first line of the display, and nothing the agent writes stands ahead of it.
@@ -276,8 +276,11 @@ Slasher is pre-loading its rules... this could take a minute
 - 2026-11-08, revised: the title reads *Slasher: Human in the Loop Harness*, wording the engineer gave; not re-checked
 - 2026-11-12, revised: the loading line reads *Slasher is pre-loading its rules... this could take a minute*, wording the engineer gave; not re-checked
 - 2026-11-14, revised: the load line is left out where Claude Code was started with `/load`, as points 1 and 51; not re-checked
+- 2026-12-06, revised: the tagline's third clause reads *The human rules.*, wording the engineer gave; not re-checked
 
 ## History
+
+Until Sun Dec 6 2026 the tagline's third clause read *Humanity rules.*
 
 Until Sat Nov 14 2026 the load line printed at every session start, including one started with `/load`.
 
@@ -399,3 +402,4 @@ Changed by Scott Bellware on Sun Nov 8 2026 at 23:05:51 PT
 Changed by Scott Bellware on Thu Nov 12 2026 at 22:39:02 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 15:19:02 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Sun Dec 6 2026 at 20:03:26 PT
