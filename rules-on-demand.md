@@ -2068,7 +2068,7 @@ Trigger: When a session starts, or the operator types its first prompt, or when 
 ```
 Slasher: Human in the Loop Harness
 
-The operator decides. The agent generates. Humanity rules.
+The operator decides. The agent generates. The human rules.
 ```
 
 14. The title leads. It is the first line of the display, and nothing the agent writes stands ahead of it.
