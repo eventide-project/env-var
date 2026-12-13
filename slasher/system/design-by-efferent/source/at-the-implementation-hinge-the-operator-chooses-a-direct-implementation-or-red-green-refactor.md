@@ -1,8 +1,8 @@
-# At the implementation hinge, the engineer chooses a direct implementation or red-green-refactor
+# At the implementation hinge, the operator chooses a direct implementation or red-green-refactor
 
 **Trigger:** When reaching the implementation hinge of an outcome
 
-At the **implementation hinge** — the fourth of the five — the agent puts two candidates to the engineer:
+At the **implementation hinge** — the fourth of the five — the agent puts two candidates to the operator:
 
 1. **A complete implementation** — the code that satisfies the test, written directly.
 2. **An implementation that lets the test fail**, and then the complete **red, green, refactor** cycle.
@@ -11,15 +11,15 @@ At the **implementation hinge** — the fourth of the five — the agent puts tw
 
 **Each label ends with the agent's confidence in that option**, inside the parentheses after a dash. The confidence is 100% minus the option's rework risk, computed and not estimated.
 
-**As the engineer later stated it:** One batch (Agent generates full implementation - Confidence: 85%)
+**As the operator later stated it:** One batch (Agent generates full implementation - Confidence: 85%)
 
-**As the engineer stated it:** When the user makes the choice of one batch vs red, greeen , refactor, it would seem that the confidence estimate percentage should be presented in the labels.
+**As the operator stated it:** When the user makes the choice of one batch vs red, greeen , refactor, it would seem that the confidence estimate percentage should be presented in the labels.
 
 **Each option's description opens with the agent's estimate of its rework risk**, on a line of its own, in these words with the agent's own figure: *Rework risk: 30% (how likely it is that you will have to redo what this produces.)* The figure is the agent's estimate for this unit, made when it asks. It is an estimate, not a calculation: nothing yet records whether an accepted implementation was later redone. The labels' words stay as fixed.
 
-The two answer the hinge's question. The hinge asks *how does this implementation come about*. These are two ways of arriving at the same place, one directly and one through the cycle. That is what makes the second a genuine **candidate** rather than a sequencing step. An engineer may prefer it, and preferring it is a design judgment about this unit. It is not a procedure applied to every one.
+The two answer the hinge's question. The hinge asks *how does this implementation come about*. These are two ways of arriving at the same place, one directly and one through the cycle. That is what makes the second a genuine **candidate** rather than a sequencing step. An operator may prefer it, and preferring it is a design judgment about this unit. It is not a procedure applied to every one.
 
-**This is where the decision is made, and the only place.** A red is not offered at a separate hinge preceding the implementation. One gate asks, so an engineer who declines is not asked again by another mechanism.
+**This is where the decision is made, and the only place.** A red is not offered at a separate hinge preceding the implementation. One gate asks, so an operator who declines is not asked again by another mechanism.
 
 **The containment constraint governs the red, unchanged.** A deliberate red is permitted **only where its cause reaches no other stable test** — no existing, passing test may fail because of it. A red whose cause breaks working tests is breakage, not a driven test, and choosing the cycle at a gate does not make it otherwise. Before writing a deliberate red, know that its failure is local to the new test. Run the full suite after it. If a stable test failed, back it out and reach a passing implementation directly.
 
@@ -27,7 +27,7 @@ The two answer the hinge's question. The hinge asks *how does this implementatio
 
 **Choosing the cycle is not performing choreography.** The dbe-is-a-design-tool-not-a-testing-ritual rule opens by rejecting red-green-refactor **as choreography**. That is ritual performed because the form calls for it. The pre-implementation failure is treated as a checkpoint, and it teaches nothing.
 
-What that rejects is the **unchosen** case. An engineer selecting the cycle at a gate, for this unit, has made a design judgment, which is the opposite of ceremony. The loop stopped, a person weighed two real alternatives, and the decision was theirs. The rule and this one do not conflict, and the dbe-is-a-design-tool-not-a-testing-ritual rule says so in its own words.
+What that rejects is the **unchosen** case. An operator selecting the cycle at a gate, for this unit, has made a design judgment, which is the opposite of ceremony. The loop stopped, a person weighed two real alternatives, and the decision was theirs. The rule and this one do not conflict, and the dbe-is-a-design-tool-not-a-testing-ritual rule says so in its own words.
 
 **Refactor is part of the cycle, and is why it is worth choosing.** The cycle has three parts:
 
@@ -39,20 +39,20 @@ What that rejects is the **unchosen** case. An engineer selecting the cycle at a
 
 But it does not excuse the search. Where a hinge has a real second implementation, that is the option to surface. The cycle is not a substitute for looking.
 
-**Why:** whether to drive a unit's implementation through a failing test is a judgment about that unit. It turns on how confident the design is, whether the test's discrimination is in doubt, and whether the shape wants working out under a red. It is subtle and consequential: it cannot be read off the code, and the implementation rests on it. That is a hinge's definition, and it belongs at the hinge where the implementation is decided rather than as a procedure attached to every one. Offering it as one of two candidates puts the engineer in the position the gates exist to create. They compare real alternatives rather than ratifying a single proposal.
+**Why:** whether to drive a unit's implementation through a failing test is a judgment about that unit. It turns on how confident the design is, whether the test's discrimination is in doubt, and whether the shape wants working out under a red. It is subtle and consequential: it cannot be read off the code, and the implementation rests on it. That is a hinge's definition, and it belongs at the hinge where the implementation is decided rather than as a procedure attached to every one. Offering it as one of two candidates puts the operator in the position the gates exist to create. They compare real alternatives rather than ratifying a single proposal.
 
 **How to apply:** at the implementation hinge for a unit's **first** implementation, offer the two candidates through the selection UI. They are the complete implementation, and the red/green/refactor cycle. Where the cycle is chosen, write the red only if its cause reaches no stable test. Run the suite, then green, then refactor. Do not offer the cycle when covering behavior that already exists. Do not present a failing implementation as an option merely to reach the two-option floor.
 
 ## Compressed
 
-1. At the implementation hinge, the fourth of the five, put two candidates to the engineer through the selection UI.
+1. At the implementation hinge, the fourth of the five, put two candidates to the operator through the selection UI.
 2. The first candidate is **a complete implementation**: code that satisfies the test, written directly.
 3. The second candidate is **an implementation that lets the test fail**, followed by the complete **red, green, refactor** cycle.
 4. Both candidates answer the hinge's question: *how does this implementation come about*.
 5. Treat the cycle as a design judgment about this unit, not a procedure applied to every unit.
 6. This hinge is the only place the red decision is made.
 7. Do not offer a red at a separate hinge before the implementation.
-8. Do not ask again, by any other mechanism, an engineer who declined the cycle.
+8. Do not ask again, by any other mechanism, an operator who declined the cycle.
 
 ## The containment constraint governs the red, unchanged
 
@@ -73,8 +73,8 @@ But it does not excuse the search. Where a hinge has a real second implementatio
 ## Choosing the cycle is not performing choreography
 
 1. The dbe-is-a-design-tool-not-a-testing-ritual rule rejects only the unchosen cycle, performed as ritual.
-2. An engineer selecting the cycle at a gate for this unit has made a design judgment, which that rule permits.
-3. Perform the cycle only where the engineer selected it at the gate for that unit, never as unchosen choreography.
+2. An operator selecting the cycle at a gate for this unit has made a design judgment, which that rule permits.
+3. Perform the cycle only where the operator selected it at the gate for that unit, never as unchosen choreography.
 
 ## Refactor is part of the cycle
 
@@ -108,6 +108,7 @@ But it does not excuse the search. Where a hinge has a real second implementatio
 - 2026-11-09, revised: the first label is *One batch (Agent generates full implementation - Confidence: 85%)*, and the second takes the same form, at the engineer's direction; not re-checked
 - 2026-11-11, revised: the first candidate is a complete implementation, not a full implementation, a term swap the engineer settled; not re-checked
 - 2026-12-02, revised: `subtle and consequential` replaces `subtle and load-bearing` as the two marks of a hinge, used whole, a term swap the engineer settled; not re-checked
+- 2026-12-13, revised: *operator* replaces *engineer*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -124,6 +125,8 @@ Until Sun Nov 8 2026 the first candidate was named a working implementation. The
 Until Sun Oct 25 2026 this rule was named the-implementation-hinge-offers-the-red-green-refactor-cycle and titled "The implementation hinge offers two candidates: the working implementation, or the red/green/refactor cycle".
 
 Until Mon Oct 26 2026 this rule was named the-implementation-hinge-offers-the-working-implementation-or-the-red-green-refactor-cycle and titled "The implementation hinge offers the working implementation or the red-green-refactor cycle".
+
+Until Sun Dec 13 2026 this rule was named at-the-implementation-hinge-the-engineer-chooses-a-direct-implementation-or-red-green-refactor.
 
 Related:
 
@@ -167,3 +170,4 @@ Changed by Scott Bellware on Mon Nov 9 2026 at 23:28:31 PT
 Changed by Scott Bellware on Wed Nov 11 2026 at 13:34:22 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
 Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

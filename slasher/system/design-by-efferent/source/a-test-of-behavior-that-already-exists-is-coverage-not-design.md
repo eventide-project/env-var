@@ -8,11 +8,11 @@ In DBE, a test justifies itself by **driving** an implementation that did not ex
 
 **The tell is a no-op implementation hinge.** In the hinge cycle, the implementation hinge may degenerate to "nothing to write — the existing code already satisfies this". The outcome is then not a genuine design step. The loop moves on to the next outcome rather than writing a test to confirm this one.
 
-**The agent may suggest an increase to coverage.** Where the loop passes over such an outcome, the agent may put its test to the engineer as coverage, to accept or decline. It is offered as coverage, not as a design step.
+**The agent may suggest an increase to coverage.** Where the loop passes over such an outcome, the agent may put its test to the operator as coverage, to accept or decline. It is offered as coverage, not as a design step.
 
 **Why:** DBE is a design tool, not a coverage tool (see the DBE-as-design-tool and human-in-the-loop rules: *exit on solubility, not coverage*). An uncontested test, taken as a design step, reads as a driven outcome when it isn't. Such a test usually appears because the implementation ran **ahead** of its driving test. The cause is a default value, a conveyed keyword, or a prevention written incidentally while satisfying an earlier outcome. So the behavior was already present when its "own" outcome came up. The discipline is to notice that, and not take a confirming test as design.
 
-**How to apply:** an outcome's implementation hinge may be a no-op, meaning its test would be uncontested. Do not take it as a design step, and move to the next outcome. The agent may suggest the test as an increase to coverage. Adding it is the engineer's decision, and a decision about coverage rather than a DBE design step.
+**How to apply:** an outcome's implementation hinge may be a no-op, meaning its test would be uncontested. Do not take it as a design step, and move to the next outcome. The agent may suggest the test as an increase to coverage. Adding it is the operator's decision, and a decision about coverage rather than a DBE design step.
 
 **When the work is adding coverage, an uncontested test is expected and correct.** The activity is preventing a regression in existing behavior rather than designing new behavior. See the "TDD designs, coverage prevents" rule.
 
@@ -23,8 +23,8 @@ In DBE, a test justifies itself by **driving** an implementation that did not ex
 3. The tell is a no-op implementation hinge in the hinge cycle: "nothing to write — the existing code already satisfies this".
 4. At a no-op implementation hinge, do not take the outcome as a design step. Move to the next outcome, rather than writing a test to confirm this one.
 5. Behavior may already be present when its own outcome comes up. It may have come from a default value, a conveyed keyword, or a prevention written incidentally. Notice that the implementation ran ahead of its test, and do not take a confirming test as design.
-6. Adding a test of existing behavior is a decision about coverage, and it is the engineer's.
-7. The agent may suggest the test to the engineer as an increase to coverage, to accept or decline.
+6. Adding a test of existing behavior is a decision about coverage, and it is the operator's.
+7. The agent may suggest the test to the operator as an increase to coverage, to accept or decline.
 
 ## Compression
 
@@ -32,6 +32,7 @@ In DBE, a test justifies itself by **driving** an implementation that did not ex
 - 2026-10-27, re-checked: 10 directives, 7 kept, 3 less precise, 0 lost, 3 repairs, re-checked kept
 - 2026-10-27, revised: *uncontested* replaces "passes when first run", a term the engineer settled; not checked
 - 2026-10-28, revised: Why points removed, solubility 81 → 82, clarity 0.75 → 0.81; checked: 10 directives, 9 kept, 1 less precise, 0 lost
+- 2026-12-13, revised: *operator* replaces *engineer*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -74,3 +75,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 15:00:02 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 20:41:02 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

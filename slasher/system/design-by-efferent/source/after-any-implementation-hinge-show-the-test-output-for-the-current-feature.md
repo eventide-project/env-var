@@ -12,7 +12,7 @@ Run the feature's tests with verbose output, so the context tree, the `comment` 
 
 **Why:** the implementation hinge is where solubility is judged, and solubility is judged against behavior, not code. Showing the *feature's* output, all its outcomes together, keeps the growing efferent contract in view as it accumulates. The human then deliberates the new outcome in the context of the ones already established, rather than in isolation. Surfacing it automatically keeps the artifact the loop rests on present without the human asking each turn.
 
-**How to apply:** write an accepted implementation and run the suite. Then run the current feature's test files with verbose output. Include that output in the turn that reports the implementation. The engineer then judges solubility on what is shown. The each-hinge-displays-the-actuation-as-its-anchor-and-the-contexts-once rule shows the implementation and the just-satisfied test. This one requires the **feature's full test output** at **every** implementation hinge.
+**How to apply:** write an accepted implementation and run the suite. Then run the current feature's test files with verbose output. Include that output in the turn that reports the implementation. The operator then judges solubility on what is shown. The each-hinge-displays-the-actuation-as-its-anchor-and-the-contexts-once rule shows the implementation and the just-satisfied test. This one requires the **feature's full test output** at **every** implementation hinge.
 
 ## Compressed
 
@@ -64,3 +64,4 @@ Changed by Scott Bellware on Sun Oct 25 2026 at 16:25:53 PT
 Changed by Scott Bellware on Mon Oct 26 2026 at 15:45:31 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

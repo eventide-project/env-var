@@ -4,14 +4,14 @@
 
 Work designed through DBE runs in one of two modes, chosen when a feature or an experiment is started and held for its duration:
 
-- **Attended** — human-in-the-loop. The loop **waits** at every hinge, and the engineer deliberates each one. **This is the default.**
+- **Attended** — human-in-the-loop. The loop **waits** at every hinge, and the operator deliberates each one. **This is the default.**
 - **Unattended** — the loop does not wait. The agent determines each hinge and decides it, generating through to the end of the work.
 
 **DBE is in effect either way, and that is what makes this a cadence rather than a switch.** Unattended is not DBE off. The **cradle** still holds — the efferent test written before the implementation, the actuation designed from the use site, the code generation steered toward **solubility**. Every hinge is still determined.
 
 What changes is who decides it. The method is untouched. Only the stopping is.
 
-**The decision is batch size.** Attended is **small-batch**. The engineer's attention is spent continuously, and a wrong turn is caught at the hinge where it was taken. So rework stays near zero.
+**The decision is batch size.** Attended is **small-batch**. The operator's attention is spent continuously, and a wrong turn is caught at the hinge where it was taken. So rework stays near zero.
 
 Unattended is **big-batch**: no attention is spent until the end. A wrong turn is found with everything built on top of it. Rework is the cost.
 
@@ -34,18 +34,18 @@ with these options:
 >
 > **Attended (Confidence: 95%)** — You decide. The agent automates.
 
-**The question carries the agent's confidence in doing the work unattended, as three percentages, and the risk of redo that follows from them.** Each is on a line of its own, followed by a sentence in parentheses that says what it measures, so the engineer does not have to know the terms to read it. The question is plain text, with no `**` around a figure, because the selection UI does not render markdown and prints the asterisks as characters. The figures above are examples. Each is the agent's own estimate for this piece of work, made at the moment it asks.
+**The question carries the agent's confidence in doing the work unattended, as three percentages, and the risk of redo that follows from them.** Each is on a line of its own, followed by a sentence in parentheses that says what it measures, so the operator does not have to know the terms to read it. The question is plain text, with no `**` around a figure, because the selection UI does not render markdown and prints the asterisks as characters. The figures above are examples. Each is the agent's own estimate for this piece of work, made at the moment it asks.
 
-- **The overall score** comes first, labeled *Agent's confidence*. It is the agent's confidence that the unattended work comes out as the engineer would accept it: it works, and it is what the engineer would have done. It is the score the decision is made on.
-- **The risk of redo** comes second. It is 100% minus the overall score: the chance that the engineer has to redo some of the work. It is computed, not estimated. It puts the same figure in the terms of what the engineer stands to lose.
+- **The overall score** comes first, labeled *Agent's confidence*. It is the agent's confidence that the unattended work comes out as the operator would accept it: it works, and it is what the operator would have done. It is the score the decision is made on.
+- **The risk of redo** comes second. It is 100% minus the overall score: the chance that the operator has to redo some of the work. It is computed, not estimated. It puts the same figure in the terms of what the operator stands to lose.
 - **Works**, labeled *It'll work*, is the agent's confidence that the work it builds alone works: its tests pass, and it does what the work was started to do. Works is high when the work is well understood and the tests can say when it is done. It is low when the agent cannot know how something behaves until it is built.
-- **Voice**, labeled *Your approval*, is the agent's confidence that, working alone, it does what the engineer would do. It names things as the engineer would name them, shapes each actuation as the engineer would shape it, and decides each hinge as the engineer would decide it. Voice is high when the project already shows how the engineer decides work of this kind, in its code, its rules, and its records. It is low when the work makes decisions the engineer has not made before, or when the engineer's intent can be read more than one way.
+- **Voice**, labeled *Your approval*, is the agent's confidence that, working alone, it does what the operator would do. It names things as the operator would name them, shapes each actuation as the operator would shape it, and decides each hinge as the operator would decide it. Voice is high when the project already shows how the operator decides work of this kind, in its code, its rules, and its records. It is low when the work makes decisions the operator has not made before, or when the operator's intent can be read more than one way.
 
-**Works and voice are shown apart because they fail apart.** Work can pass every test and still be work the engineer would undo. A works failure is caught by the tests. A voice failure is caught only by the engineer, and under unattended work the engineer sees it only at the end, with everything built on top of it.
+**Works and voice are shown apart because they fail apart.** Work can pass every test and still be work the operator would undo. A works failure is caught by the tests. A voice failure is caught only by the operator, and under unattended work the operator sees it only at the end, with everything built on top of it.
 
 **The overall score is estimated directly, not computed.** It is not the product or the average of the other two. The two are often related. A misread intent, for example, lowers both. The agent is the party that can judge how they relate in this piece of work. The overall score is never higher than the lower of the two, because unattended work has to come out right in both ways.
 
-**Why the figures are in the question:** the decision rests on how likely the first pass is to be right, and the agent is the party that has looked at the work. Putting its estimate in the question puts that judgment in view where the engineer makes the decision. A low *voice* figure says the engineer would change what the agent decides alone.
+**Why the figures are in the question:** the decision rests on how likely the first pass is to be right, and the agent is the party that has looked at the work. Putting its estimate in the question puts that judgment in view where the operator makes the decision. A low *voice* figure says the operator would change what the agent decides alone.
 
 **When the overall score is 70% or lower, the question carries a warning, and Attended is the recommendation.** The warning is the question's last line, in these words:
 
@@ -57,23 +57,23 @@ and the Attended option is marked as the recommendation, and moves first:
 >
 > **Unattended** — The agent makes the decisions and generates through if you accept the plan it'll propose.
 
-Above 70%, the question carries no warning, neither option is marked, and Unattended is first. The engineer still chooses either way.
+Above 70%, the question carries no warning, neither option is marked, and Unattended is first. The operator still chooses either way.
 
-**The Attended option carries, in parentheses, the agent's confidence if the work is attended, after the word *Confidence:*.** Where Attended is the recommendation, the figure shares the parentheses: *Attended (Recommended, Confidence: 90%)*. Attended work removes most of the risk behind *Your approval*, since the engineer decides each point where the design could go more than one way. That leaves *It'll work* as the main limit, so the attended confidence is about that figure, and may be a little higher, since a wrong turn is caught when it is taken. It is estimated, not calculated, like the other figures.
+**The Attended option carries, in parentheses, the agent's confidence if the work is attended, after the word *Confidence:*.** Where Attended is the recommendation, the figure shares the parentheses: *Attended (Recommended, Confidence: 90%)*. Attended work removes most of the risk behind *Your approval*, since the operator decides each point where the design could go more than one way. That leaves *It'll work* as the main limit, so the attended confidence is about that figure, and may be a little higher, since a wrong turn is caught when it is taken. It is estimated, not calculated, like the other figures.
 
-**As the engineer stated it:** In each Attended option, put the confidence percentage in parentheses
+**As the operator stated it:** In each Attended option, put the confidence percentage in parentheses
 
 **The options are listed Unattended first and Attended second, except where Attended is the recommendation.** A first option reads as recommended. So where Attended is marked as the recommendation, it is listed first, and the order does not contradict the mark.
 
-**As the engineer stated it:** "Swap Attended and Unattended options"
+**As the operator stated it:** "Swap Attended and Unattended options"
 
 **Why 70%:** at about 70%, the expected cost of fixing a wrong unattended result is about what attended work costs in attention as it goes. The estimate is in the log entry `2026-11-06T09-23-01Z-the-attended-floor-is-estimated-at-about-70-percent`. It has not yet been checked against how the work turns out. The warning puts the agent's doubt in front of the decision, rather than leaving it to show in the work.
 
-**Neither the question nor an option names a hinge.** The words are fixed for that reason. The decision is put at a feature's or an experiment's **start**. An engineer meeting this system has not yet met a hinge, a gate, or the loop. So *the loop waits at each hinge* asks them to hold three reserved terms before they can answer. **Human in the loop** is a phrase an engineer knows before meeting this system, and it is the whole of what the decision settles.
+**Neither the question nor an option names a hinge.** The words are fixed for that reason. The decision is put at a feature's or an experiment's **start**. An operator meeting this system has not yet met a hinge, a gate, or the loop. So *the loop waits at each hinge* asks them to hold three reserved terms before they can answer. **Human in the loop** is a phrase an operator knows before meeting this system, and it is the whole of what the decision settles.
 
-**The option says what each party does, in that order.** *You decide. The agent automates.* names the engineer's part first, because that part is what the engineer is choosing to keep or to give up. The unattended option names what the agent does, and the one part left to the engineer: accepting the plan. After that, the engineer has no part. Naming the plan tells the engineer, while choosing, that they will see the intended path, and accept it, before any work is done.
+**The option says what each party does, in that order.** *You decide. The agent automates.* names the operator's part first, because that part is what the operator is choosing to keep or to give up. The unattended option names what the agent does, and the one part left to the operator: accepting the plan. After that, the operator has no part. Naming the plan tells the operator, while choosing, that they will see the intended path, and accept it, before any work is done.
 
-**The vocabulary is not being avoided, only deferred.** The hinges are named the moment the loop reaches the first one, where the engineer sees an actuation rather than a definition.
+**The vocabulary is not being avoided, only deferred.** The hinges are named the moment the loop reaches the first one, where the operator sees an actuation rather than a definition.
 
 **The mode is recorded in the two records.**
 
@@ -81,12 +81,12 @@ Above 70%, the question carries no warning, neither option is marked, and Unatte
 
   **The confirmation also records the five figures the question showed, and whether the warning was shown.** For example:
 
-  > - **2026-11-06** — Participation: Attended, selected by the engineer. Agent's confidence 60%, risk of redo 40%, It'll work 90%, Your approval 65%, attended confidence 90%. The warning was shown, and Attended was recommended.
+  > - **2026-11-06** — Participation: Attended, selected by the operator. Agent's confidence 60%, risk of redo 40%, It'll work 90%, Your approval 65%, attended confidence 90%. The warning was shown, and Attended was recommended.
 
   Recorded at the start, before the work, the figures can later be compared with how the work turned out. That comparison is the only way to learn whether the agent's estimates are accurate.
 - **The loop record declares it at the top**, because it changes how every cycle below is read.
 
-**An unattended cycle is not written as though an engineer was consulted.** A loop record's cycle ordinarily carries a hinge, the **options** put at the gate, and the **decision or chat** that resolved it. Under unattended work the last two did not happen. So:
+**An unattended cycle is not written as though an operator was consulted.** A loop record's cycle ordinarily carries a hinge, the **options** put at the gate, and the **decision or chat** that resolved it. Under unattended work the last two did not happen. So:
 
 - The record **declares the mode once**, at the top.
 - Each cycle records its **hinge** and **what was decided and why** — the reasoning the agent actually applied.
@@ -96,11 +96,11 @@ Above 70%, the question carries no warning, neither option is marked, and Unatte
 
 ## Unattended presents a plan before it generates
 
-**The engineer is out of the loop, so the plan is the only place they see the intended path before the work is done.** Attended needs no plan. The loop waits at every hinge, and the sequence of those waits is the plan.
+**The operator is out of the loop, so the plan is the only place they see the intended path before the work is done.** Attended needs no plan. The loop waits at every hinge, and the sequence of those waits is the plan.
 
 **This is the one cheap moment of attention in a big-batch arrangement.** Unattended spends no attention until the end, and a wrong turn is found with everything built on top of it. A plan read before the work costs one reading and can move the whole path.
 
-**The agent generates only once the engineer accepts the plan.** It presents the plan and waits. If the engineer does not accept it, the agent revises it as the engineer directs and presents it again. This acceptance is the one wait in unattended work. It is put where a wait costs least, before anything is built.
+**The agent generates only once the operator accepts the plan.** It presents the plan and waits. If the operator does not accept it, the agent revises it as the operator directs and presents it again. This acceptance is the one wait in unattended work. It is put where a wait costs least, before anything is built.
 
 **Acceptance is asked through the selection UI, with the plan inside the question.** The question opens with *Accept the plan?*, and the plan follows it, as its list. For example:
 
@@ -116,9 +116,9 @@ with these options:
 >
 > **Revise** — Say what to change. The agent revises the plan and shows it again.
 
-**The plan goes inside the question because a selection may hide the response above it.** While a selection is open, the response may not be on screen. A plan put only in the response could go unread at the moment it is accepted. Inside the question, it is in view while the engineer chooses.
+**The plan goes inside the question because a selection may hide the response above it.** While a selection is open, the response may not be on screen. A plan put only in the response could go unread at the moment it is accepted. Inside the question, it is in view while the operator chooses.
 
-The question's opening words and the options are fixed. The plan's steps are the agent's. The engineer says what to change in the selection's own text field, or in the reply after it.
+The question's opening words and the options are fixed. The plan's steps are the agent's. The operator says what to change in the selection's own text field, or in the reply after it.
 
 **The plan is a list.** Use an ordered list where each step rests on the one above it. Use a bullet list where the steps are independent. This is the `language` package's an-answer-is-a-list-and-prose-must-justify-itself rule, applied to a plan.
 
@@ -126,11 +126,11 @@ The question's opening words and the options are fixed. The plan's steps are the
 
 **This is not a planning record.** `foundation` governs the project's planning records, which are written to a directory and kept. This plan is presented inside the selection, before the agent generates, and it is not written to a file.
 
-**Why:** the engineer's attention is the scarce thing the whole method is arranged around. The arrangement assumes it is always worth spending at a hinge. For work whose rework cost is negligible that assumption is wrong, and five waits buy nothing. That is the ceremony this method exists to discontinue, arriving by a different route.
+**Why:** the operator's attention is the scarce thing the whole method is arranged around. The arrangement assumes it is always worth spending at a hinge. For work whose rework cost is negligible that assumption is wrong, and five waits buy nothing. That is the ceremony this method exists to discontinue, arriving by a different route.
 
 Making the cadence a decision puts the trade where it belongs, with the person who knows what the work is worth. Keeping DBE in force in the two modes is what stops the decision from being a way out of the method. Unattended work is still designed from the efferent side, still cradled by a test written first, and still judged by solubility.
 
-A record that showed options put to an engineer who was not there would be worse than no record. It would be believed, and recording the mode honestly is what prevents that.
+A record that showed options put to an operator who was not there would be worse than no record. It would be believed, and recording the mode honestly is what prevents that.
 
 **How to apply:** at a feature's or an experiment's start, ask **attended or unattended** through the selection UI. Ask it alongside the working location. Attended is the default.
 
@@ -144,7 +144,7 @@ Record the selection as a confirmation in the feature or experiment record, with
 
 1. Work designed through DBE runs in one of two modes: attended or unattended.
 2. Choose the mode when a feature or an experiment is started, not when it is created `Open`. Hold it for the work's whole duration.
-3. **Attended** is human-in-the-loop. The loop waits at every hinge, and the engineer deliberates each one.
+3. **Attended** is human-in-the-loop. The loop waits at every hinge, and the operator deliberates each one.
 4. Attended is the default.
 5. **Unattended**: the loop does not wait. The agent determines and decides each hinge, generating through to the end of the work.
 6. DBE is in effect in both modes. Unattended is not DBE off.
@@ -172,9 +172,9 @@ with these options:
 
 15. These words are fixed. The figures are examples.
 16. Put each figure on a line of its own, followed by its fixed sentence that says what it measures, in parentheses. Write no `**` around a figure. The selection UI prints them as characters.
-17. The first figure is the overall score, the agent's confidence that the unattended work works and is what the engineer would have done.
+17. The first figure is the overall score, the agent's confidence that the unattended work works and is what the operator would have done.
 18. **Works** is the agent's confidence that the work it builds alone works: its tests pass, and it does what the work was started to do.
-19. **Voice** is the agent's confidence that, working alone, it does what the engineer would do: names things, shapes each actuation, and decides each hinge as the engineer would.
+19. **Voice** is the agent's confidence that, working alone, it does what the operator would do: names things, shapes each actuation, and decides each hinge as the operator would.
 20. Give the agent's own three estimates for this piece of work, made at the moment it asks.
 21. The second line is the risk of redo: 100% minus the overall score. Compute it. Do not estimate it.
 22. Estimate the overall score directly. Do not compute it from works and voice.
@@ -190,28 +190,28 @@ with these options:
 > **Unattended** — The agent makes the decisions and generates through if you accept the plan it'll propose.
 
 26. Above 70%, give no warning, mark neither option, and list Unattended first.
-27. The engineer may choose either option, whatever the score.
+27. The operator may choose either option, whatever the score.
 28. Name no reserved term, such as hinge, gate, or loop, in the question or in any option.
 29. Name the hinges when the loop reaches the first one, not before.
 30. Record the mode in the feature or experiment record, as a confirmation at its start, beside the working-location selection.
 31. That confirmation records what was chosen, when, and by whom.
 32. That confirmation also records the five figures the question showed, whether the warning was shown, and whether Attended was recommended. Write it in this form, with the actual date and figures in place of the example ones:
 
-> - **2026-11-06** — Participation: Attended, selected by the engineer. Agent's confidence 60%, risk of redo 40%, It'll work 90%, Your approval 65%, attended confidence 90%. The warning was shown, and Attended was recommended.
+> - **2026-11-06** — Participation: Attended, selected by the operator. Agent's confidence 60%, risk of redo 40%, It'll work 90%, Your approval 65%, attended confidence 90%. The warning was shown, and Attended was recommended.
 
 33. Declare the mode once, at the top of the loop record. Do not infer it cycle by cycle.
 34. Under unattended work, the top-of-record declaration is what distinguishes the mode's ungated hinges from skipped gates.
 35. Under unattended work, each cycle records its hinge, and what was decided and why.
 36. The "why" is the reasoning the agent actually applied.
 37. Under unattended work, write no Options line and no Decision / chat line.
-38. Do not write an unattended cycle as though an engineer was consulted.
+38. Do not write an unattended cycle as though an operator was consulted.
 39. Do not mark unattended hinges with the a-loop-record-holds-the-cycles-through-the-loop-one-file-per-feature rule form *"none — no gate"*. That form surfaces a skipped gate in an attended run as a defect.
 40. Put the agent's estimate of its confidence if the work is attended in parentheses in the Attended option, as *Attended (Confidence: 95%)*, or *Attended (Recommended, Confidence: 90%)* where it is recommended. Estimate it as about the *It'll work* figure, or a little higher. Do not calculate it.
 
 ## Unattended presents a plan before it generates
 
 1. Under unattended work, present a plan before generating.
-2. Do not generate until the engineer accepts the plan. This is the one wait in unattended work.
+2. Do not generate until the operator accepts the plan. This is the one wait in unattended work.
 3. Ask for acceptance through the selection UI. Open the question with *Accept the plan?*, and put the plan inside the question, after those words, as its list. For example:
 
 > Accept the plan?
@@ -226,7 +226,7 @@ with these exact options:
 >
 > **Revise** — Say what to change. The agent revises the plan and shows it again.
 
-4. If the engineer selects Revise, revise the plan as the engineer directs, and present it again. Take what to change from the selection's own text field, or from the reply after it.
+4. If the operator selects Revise, revise the plan as the operator directs, and present it again. Take what to change from the selection's own text field, or from the reply after it.
 5. Attended work needs no plan. Do not present one for it.
 6. The plan is a list.
 7. Use an ordered list where each step rests on the one above it.
@@ -263,6 +263,7 @@ with these exact options:
 - 2026-11-14, revised: the mode is chosen when the work is created, and the rule is renamed to say so; not re-checked
 - 2026-11-22, revised: the mode is asked when the work is started, and the rule is renamed; checked: 34 directives, 34 kept, 0 less precise, 0 lost
 - 2026-12-02, revised: `subtle and consequential` replaces `subtle and load-bearing` as the two marks of a hinge, used whole, a term swap the engineer settled; not re-checked
+- 2026-12-13, revised: *operator* replaces *engineer*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -354,3 +355,4 @@ Changed by Scott Bellware on Sat Nov 14 2026 at 16:41:56 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 14:38:40 PT
 Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

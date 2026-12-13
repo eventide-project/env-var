@@ -2,7 +2,7 @@
 
 **Trigger:** When writing a loop record for a feature under slasher/local/logs/loops/
 
-`slasher/local/logs/loops/` holds **loop records** — one file per feature documenting the cycles through the **loop** (the distributed OODA cycle — see the DBE vocabulary). The log captures *what* was decided, one entry at a time. A loop record captures *how*. It is the deliberation history of a feature. That is the hinges the AI determined, and, in attended work, the options it put to the engineer. It is also the decisions the engineer made, or the chat that replaced them. In unattended work, it is the decisions the agent made, with its reasoning.
+`slasher/local/logs/loops/` holds **loop records** — one file per feature documenting the cycles through the **loop** (the distributed OODA cycle — see the DBE vocabulary). The log captures *what* was decided, one entry at a time. A loop record captures *how*. It is the deliberation history of a feature. That is the hinges the AI determined, and, in attended work, the options it put to the operator. It is also the decisions the operator made, or the chat that replaced them. In unattended work, it is the decisions the agent made, with its reasoning.
 
 **Purpose:** make the *how* of a feature's design recoverable — which hinges were found, what alternatives were weighed, and why the chosen path won. It is the narrative companion to the one-line log, which a loop record must not displace (the log stays one line per entry).
 
@@ -12,8 +12,8 @@
 - **The mode, declared at the top** — **attended** or **unattended** (see the attended-or-unattended-is-chosen-when-the-work-is-started rule). It is stated once, because it changes how every cycle below is read.
 - One section per **cycle**, in order. Each cycle records:
   - **Hinge** — the subtle and consequential decision the AI determined.
-  - **Options** — the candidates put to the engineer at the gate (or "none — no gate", explicitly, when a hinge was handled without stopping. Surfacing a skipped gate is part of the record's value).
-  - **Decision / chat** — what the engineer chose, or the chat that ensued and how it resolved (record the substance of the chat, not just the outcome).
+  - **Options** — the candidates put to the operator at the gate (or "none — no gate", explicitly, when a hinge was handled without stopping. Surfacing a skipped gate is part of the record's value).
+  - **Decision / chat** — what the operator chose, or the chat that ensued and how it resolved (record the substance of the chat, not just the outcome).
 - **Under an unattended mode, a cycle carries its hinge and the decision with its reasoning. No Options or Decision / chat line** — neither happened, and writing them would be a false record of a deliberation that never occurred. This is **not** the "none — no gate" form above: that marks a **skipped** gate in an attended run, which is a defect worth surfacing, where an unattended run has no gates, by decision. The mode declaration is what tells them apart.
 - An **Outcome** line: the resulting code/behavior, suite state, and commit.
 - A **provenance footer** ending the file (`Authored by … / Changed by …`), like every working-state artifact — see foundation's working-state-artifacts-carry-a-provenance-footer rule.
@@ -29,8 +29,8 @@
 1. `slasher/local/logs/loops/` holds loop records: one file per feature, recording its cycles through the loop.
 2. The loop is the distributed OODA cycle, as defined in the DBE vocabulary.
 3. A loop record captures how a feature was decided. The log captures what was decided.
-4. A loop record holds the hinges the AI determined and, in attended work, the options it put to the engineer.
-5. It also holds the engineer's decisions, or the chat that replaced them. In unattended work, it holds the agent's decisions, with its reasoning.
+4. A loop record holds the hinges the AI determined and, in attended work, the options it put to the operator.
+5. It also holds the operator's decisions, or the chat that replaced them. In unattended work, it holds the agent's decisions, with its reasoning.
 6. A loop record must not displace the log.
 7. The log stays one line per entry. Keep its entries separate and intact.
 8. When a feature's loop is worth preserving, add a file under `slasher/local/logs/loops/` in the format below.
@@ -43,9 +43,9 @@
 4. State the mode once.
 5. Write one section per cycle, in order.
 6. Each cycle records a **Hinge**: the subtle and consequential decision the AI determined.
-7. Each cycle records **Options**: the candidates put to the engineer at the gate.
+7. Each cycle records **Options**: the candidates put to the operator at the gate.
 8. When a hinge was handled without stopping, write Options explicitly as "none — no gate".
-9. Each cycle records **Decision / chat**: what the engineer chose, or the chat that ensued and how it resolved.
+9. Each cycle records **Decision / chat**: what the operator chose, or the chat that ensued and how it resolved.
 10. Record the substance of the chat, not just its outcome.
 11. Under an unattended mode, a cycle carries its hinge and the decision with its reasoning.
 12. Under an unattended mode, write no Options line and no Decision / chat line.
@@ -67,6 +67,7 @@
 - 2026-10-28, revised: How to apply removed, each directive only it carried moved to the section it belongs to, solubility 64 → 63, clarity 0.68 → 0.69; checked: 22 directives, 21 kept, 1 less precise, 0 lost, 1 repair, re-checked kept
 - 2026-10-28, revised: Why points removed, solubility 63 → 65, clarity 0.69 → 0.69; checked: 22 directives, 22 kept, 0 less precise, 0 lost
 - 2026-12-02, revised: `subtle and consequential` replaces `subtle and load-bearing` as the two marks of a hinge, used whole, a term swap the engineer settled; not re-checked
+- 2026-12-13, revised: *operator* replaces *engineer*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -120,3 +121,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 22:02:10 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 16:42:17 PT
 Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

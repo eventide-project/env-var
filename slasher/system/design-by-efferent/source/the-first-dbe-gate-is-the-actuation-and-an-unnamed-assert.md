@@ -2,7 +2,7 @@
 
 **Trigger:** When starting a feature by writing its first test file
 
-Start a feature by writing a test file, not implementation. The first turn produces that file and nothing more. It starts at the **first gate**, where responsibility first transfers to the human, and the file is assembled once the three test hinges are accepted — not before them, unless the engineer chose unattended work at the start.
+Start a feature by writing a test file, not implementation. The first turn produces that file and nothing more. It starts at the **first gate**, where responsibility first transfers to the human, and the file is assembled once the three test hinges are accepted — not before them, unless the operator chose unattended work at the start.
 
 What the first gate puts down is small and fixed:
 
@@ -46,7 +46,7 @@ Keeping the first gate to the actuation and a single unnamed assert keeps that g
 
 **Acceptance is separate gates, not one.** The *content* of turn one is as above. The human accepts it in separate hinges: **actuation, then observation, then controls**. The implementation is the fourth hinge, and the naming is the fifth, at the feature's close.
 
-Each is proposed and accepted before the next, per the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule. Do not present the whole test file for a single accept, unless the engineer chose unattended work at the start (see the attended-or-unattended-is-chosen-when-the-work-is-started rule). Settle the three test hinges first, then assemble and show the file.
+Each is proposed and accepted before the next, per the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule. Do not present the whole test file for a single accept, unless the operator chose unattended work at the start (see the attended-or-unattended-is-chosen-when-the-work-is-started rule). Settle the three test hinges first, then assemble and show the file.
 
 ## Compressed
 
@@ -97,7 +97,7 @@ end
 23. Propose each hinge and get it accepted before the next, per the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule.
 24. Do not present the whole test file for a single accept.
 25. Settle the three test hinges first, then assemble and show the file.
-26. The exception to points 24 and 25 is when the engineer chose unattended work at the start, per the attended-or-unattended-is-chosen-when-the-work-is-started rule.
+26. The exception to points 24 and 25 is when the operator chose unattended work at the start, per the attended-or-unattended-is-chosen-when-the-work-is-started rule.
 
 ## Compression
 
@@ -105,6 +105,7 @@ end
 - 2026-10-28, revised: Why points removed, solubility 59 → 61, clarity 0.76 → 0.76; checked: 21 directives, 21 kept, 0 less precise, 0 lost
 - 2026-11-14, revised: *start* replaces *begin*; not re-checked
 - 2026-11-15, revised: *conclude* replaces *finish*; not re-checked
+- 2026-12-13, revised: *operator* replaces *engineer*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -145,3 +146,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 16:03:08 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 16:42:17 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 17:36:24 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT
