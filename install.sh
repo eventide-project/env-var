@@ -736,7 +736,7 @@ migrate_work_state() {
 }
 
 # Name a project's list sections Completed. A list held its finished entries under a `## Done`
-# heading until 2026-12-05, when the engineer settled Completed, the word a work item concludes
+# heading until 2026-12-05, when the operator settled Completed, the word a work item concludes
 # with. So in each item tagged [list], a `## Done` heading line becomes `## Completed`. Nothing else
 # in the item changes, and an item that is not tagged [list] is not touched. The same narrow
 # semantics as migrate_work_tag.

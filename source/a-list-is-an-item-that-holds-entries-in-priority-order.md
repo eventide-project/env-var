@@ -2,13 +2,13 @@
 
 **Trigger:** When the operator types `/list` or `/lists`, or creates or changes an item tagged `[list]`
 
-**As the engineer stated it:** An articles/reports/contents list or collection
+**As the operator stated it:** An articles/reports/contents list or collection
 
-**As the engineer later stated it:** In i1, change "collection" to "list"
+**As the operator later stated it:** In i1, change "collection" to "list"
 
-**As the engineer later stated it:** It needs to be a "Completed" list. The rules that control the display need to be updated so that completed entries are move to the Completed list.
+**As the operator later stated it:** It needs to be a "Completed" list. The rules that control the display need to be updated so that completed entries are move to the Completed list.
 
-**As the engineer later stated it:** Yes, "/list complete"
+**As the operator later stated it:** Yes, "/list complete"
 
 **A list is an item tagged `[list]` that holds entries in priority order.** It lives in `slasher/local/items/` and is an item in every way the the-items-directory-holds-one-file-per-item rule says: a file named with the ISO-8601-UTC prefix, a `# <title>`, a `**State:**` line, a `**Tags:**` line, and a provenance footer. Its body is a numbered list, and an entry's number is its priority, 1 first. Reorder the entries to change their priority.
 
@@ -101,3 +101,4 @@ Related:
 Authored by Scott Bellware on Wed Dec 2 2026 at 15:34:03 PT
 Changed by Scott Bellware on Thu Dec 3 2026 at 14:30:17 PT
 Changed by Scott Bellware on Sat Dec 5 2026 at 09:17:35 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT
