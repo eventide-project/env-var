@@ -1,8 +1,8 @@
-# A private journal is read only when the engineer commands it
+# A private journal is read only when the operator commands it
 
 Source: system/journal/source/a-private-journal-is-read-only-on-command.md
 
-Trigger: When the engineer commands the private journal read (`/journal read private`, `Read private journal entries`, or `Read private journal`)
+Trigger: When the operator commands the private journal read (`/journal read private`, `Read private journal entries`, or `Read private journal`)
 
 1. Do not read a private journal when a project loads. The session-start read reaches the project journal and nothing outside the project.
 2. Read it on one of three commands: `/journal read private`, `Read private journal entries`, or `Read private journal`.
@@ -140,11 +140,11 @@ journal = "private"
 4. Log nothing about a private entry: not its creation, a change the writer directs to it, its being read, or its move to the project journal.
 5. This holds where another rule asks for a log entry. A change the writer directs to a private entry is made exactly as named, and not recorded in the log or anywhere beside the entry.
 6. A private entry takes no commit.
-7. Whether the private journal is under version control is the engineer's decision. Neither ask for it nor forbid it.
+7. Whether the private journal is under version control is the operator's decision. Neither ask for it nor forbid it.
 
 ## Moving a private entry
 
-1. A private entry moves to the project journal only on the engineer's command.
+1. A private entry moves to the project journal only on the operator's command.
 2. Move the file into `slasher/local/journal/<username>/` with its filename and content unchanged, and remove it from the private journal.
 3. It is then a project journal entry, committed as `Journal: <subject>` like any other.
 4. Nothing else moves an entry. Do not offer to move one.
@@ -156,7 +156,7 @@ journal = "private"
 
 ## Confirming a move
 
-1. `/journal publish-private` moves a private entry to the project journal only after the engineer confirms it.
+1. `/journal publish-private` moves a private entry to the project journal only after the operator confirms it.
 2. Name the entry and ask, through the selection interface, whether to move it, since the move publishes it to every reader of the repository.
 
 # The journal is the record the writer keeps
