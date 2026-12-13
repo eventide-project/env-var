@@ -2,15 +2,15 @@
 
 Source: system/design-by-efferent/source/a-hinge-question-carries-no-decision-marker.md
 
-Trigger: When presenting a hinge to the engineer
+Trigger: When presenting a hinge to the operator
 
-**Trigger:** When presenting a hinge to the engineer
+**Trigger:** When presenting a hinge to the operator
 
-**A question put at a hinge carries no `decision` marker.** Do not set the selection's `metadata.source` to `decision` when the question puts a hinge to the engineer: the actuation, the observation, the controls, the implementation, or the naming. The foundation package's a-process-question-and-its-answer-are-logged rule logs a marked question, and a hinge question is not logged.
+**A question put at a hinge carries no `decision` marker.** Do not set the selection's `metadata.source` to `decision` when the question puts a hinge to the operator: the actuation, the observation, the controls, the implementation, or the naming. The foundation package's a-process-question-and-its-answer-are-logged rule logs a marked question, and a hinge question is not logged.
 
-**The loop record holds the hinge.** A hinge, its options, and the engineer's selection are recorded in the feature's loop record, one cycle to a section, per the a-loop-record-holds-the-cycles-through-the-loop-one-file-per-feature rule. A log entry for the same selection repeats the loop record in the log, and the loop record must not displace the log.
+**The loop record holds the hinge.** A hinge, its options, and the operator's selection are recorded in the feature's loop record, one cycle to a section, per the a-loop-record-holds-the-cycles-through-the-loop-one-file-per-feature rule. A log entry for the same selection repeats the loop record in the log, and the loop record must not displace the log.
 
-**A design decision made before the loop is not a hinge.** Where the engineer settles the design of a feature before its first hinge, such as what a configuration file is named or where a value is kept, that question is a process question, and it carries the marker.
+**A design decision made before the loop is not a hinge.** Where the operator settles the design of a feature before its first hinge, such as what a configuration file is named or where a value is kept, that question is a process question, and it carries the marker.
 
 **Why:** the log records what was decided, one entry to a decision. The loop record records how a feature was decided, cycle by cycle. A hinge selection logged by the hook puts a turn of the work in the log, and the log then holds the same selection twice, once as an entry and once in the loop record. The foundation rule names a design as a process question, and a hinge is a design decision, so without this rule a hinge question reads as one that is marked.
 
@@ -25,8 +25,8 @@ Trigger: When writing a loop record for a feature under slasher/local/logs/loops
 1. `slasher/local/logs/loops/` holds loop records: one file per feature, recording its cycles through the loop.
 2. The loop is the distributed OODA cycle, as defined in the DBE vocabulary.
 3. A loop record captures how a feature was decided. The log captures what was decided.
-4. A loop record holds the hinges the AI determined and, in attended work, the options it put to the engineer.
-5. It also holds the engineer's decisions, or the chat that replaced them. In unattended work, it holds the agent's decisions, with its reasoning.
+4. A loop record holds the hinges the AI determined and, in attended work, the options it put to the operator.
+5. It also holds the operator's decisions, or the chat that replaced them. In unattended work, it holds the agent's decisions, with its reasoning.
 6. A loop record must not displace the log.
 7. The log stays one line per entry. Keep its entries separate and intact.
 8. When a feature's loop is worth preserving, add a file under `slasher/local/logs/loops/` in the format below.
@@ -39,9 +39,9 @@ Trigger: When writing a loop record for a feature under slasher/local/logs/loops
 4. State the mode once.
 5. Write one section per cycle, in order.
 6. Each cycle records a **Hinge**: the subtle and consequential decision the AI determined.
-7. Each cycle records **Options**: the candidates put to the engineer at the gate.
+7. Each cycle records **Options**: the candidates put to the operator at the gate.
 8. When a hinge was handled without stopping, write Options explicitly as "none — no gate".
-9. Each cycle records **Decision / chat**: what the engineer chose, or the chat that ensued and how it resolved.
+9. Each cycle records **Decision / chat**: what the operator chose, or the chat that ensued and how it resolved.
 10. Record the substance of the chat, not just its outcome.
 11. Under an unattended mode, a cycle carries its hinge and the decision with its reasoning.
 12. Under an unattended mode, write no Options line and no Decision / chat line.
@@ -65,8 +65,8 @@ Trigger: When the test at an implementation hinge passes before any code is writ
 3. The tell is a no-op implementation hinge in the hinge cycle: "nothing to write — the existing code already satisfies this".
 4. At a no-op implementation hinge, do not take the outcome as a design step. Move to the next outcome, rather than writing a test to confirm this one.
 5. Behavior may already be present when its own outcome comes up. It may have come from a default value, a conveyed keyword, or a prevention written incidentally. Notice that the implementation ran ahead of its test, and do not take a confirming test as design.
-6. Adding a test of existing behavior is a decision about coverage, and it is the engineer's.
-7. The agent may suggest the test to the engineer as an increase to coverage, to accept or decline.
+6. Adding a test of existing behavior is a decision about coverage, and it is the operator's.
+7. The agent may suggest the test to the operator as an increase to coverage, to accept or decline.
 
 # After any implementation hinge, show the test output for the current feature
 
@@ -82,20 +82,20 @@ Trigger: When an implementation is accepted at the implementation hinge
 6. Put the output in the turn that reports the implementation.
 7. The each-hinge-displays-the-actuation-as-its-anchor-and-the-contexts-once rule shows the implementation and the new outcome's test. This rule adds the feature's full output.
 
-# At the implementation hinge, the engineer chooses a direct implementation or red-green-refactor
+# At the implementation hinge, the operator chooses a direct implementation or red-green-refactor
 
-Source: system/design-by-efferent/source/at-the-implementation-hinge-the-engineer-chooses-a-direct-implementation-or-red-green-refactor.md
+Source: system/design-by-efferent/source/at-the-implementation-hinge-the-operator-chooses-a-direct-implementation-or-red-green-refactor.md
 
 Trigger: When reaching the implementation hinge of an outcome
 
-1. At the implementation hinge, the fourth of the five, put two candidates to the engineer through the selection UI.
+1. At the implementation hinge, the fourth of the five, put two candidates to the operator through the selection UI.
 2. The first candidate is **a complete implementation**: code that satisfies the test, written directly.
 3. The second candidate is **an implementation that lets the test fail**, followed by the complete **red, green, refactor** cycle.
 4. Both candidates answer the hinge's question: *how does this implementation come about*.
 5. Treat the cycle as a design judgment about this unit, not a procedure applied to every unit.
 6. This hinge is the only place the red decision is made.
 7. Do not offer a red at a separate hinge before the implementation.
-8. Do not ask again, by any other mechanism, an engineer who declined the cycle.
+8. Do not ask again, by any other mechanism, an operator who declined the cycle.
 
 ## The containment constraint governs the red, unchanged
 
@@ -116,8 +116,8 @@ Trigger: When reaching the implementation hinge of an outcome
 ## Choosing the cycle is not performing choreography
 
 1. The dbe-is-a-design-tool-not-a-testing-ritual rule rejects only the unchosen cycle, performed as ritual.
-2. An engineer selecting the cycle at a gate for this unit has made a design judgment, which that rule permits.
-3. Perform the cycle only where the engineer selected it at the gate for that unit, never as unchosen choreography.
+2. An operator selecting the cycle at a gate for this unit has made a design judgment, which that rule permits.
+3. Perform the cycle only where the operator selected it at the gate for that unit, never as unchosen choreography.
 
 ## Refactor is part of the cycle
 
@@ -147,7 +147,7 @@ Trigger: When starting a feature or an experiment
 
 1. Work designed through DBE runs in one of two modes: attended or unattended.
 2. Choose the mode when a feature or an experiment is started, not when it is created `Open`. Hold it for the work's whole duration.
-3. **Attended** is human-in-the-loop. The loop waits at every hinge, and the engineer deliberates each one.
+3. **Attended** is human-in-the-loop. The loop waits at every hinge, and the operator deliberates each one.
 4. Attended is the default.
 5. **Unattended**: the loop does not wait. The agent determines and decides each hinge, generating through to the end of the work.
 6. DBE is in effect in both modes. Unattended is not DBE off.
@@ -175,9 +175,9 @@ with these options:
 
 15. These words are fixed. The figures are examples.
 16. Put each figure on a line of its own, followed by its fixed sentence that says what it measures, in parentheses. Write no `**` around a figure. The selection UI prints them as characters.
-17. The first figure is the overall score, the agent's confidence that the unattended work works and is what the engineer would have done.
+17. The first figure is the overall score, the agent's confidence that the unattended work works and is what the operator would have done.
 18. **Works** is the agent's confidence that the work it builds alone works: its tests pass, and it does what the work was started to do.
-19. **Voice** is the agent's confidence that, working alone, it does what the engineer would do: names things, shapes each actuation, and decides each hinge as the engineer would.
+19. **Voice** is the agent's confidence that, working alone, it does what the operator would do: names things, shapes each actuation, and decides each hinge as the operator would.
 20. Give the agent's own three estimates for this piece of work, made at the moment it asks.
 21. The second line is the risk of redo: 100% minus the overall score. Compute it. Do not estimate it.
 22. Estimate the overall score directly. Do not compute it from works and voice.
@@ -193,28 +193,28 @@ with these options:
 > **Unattended** — The agent makes the decisions and generates through if you accept the plan it'll propose.
 
 26. Above 70%, give no warning, mark neither option, and list Unattended first.
-27. The engineer may choose either option, whatever the score.
+27. The operator may choose either option, whatever the score.
 28. Name no reserved term, such as hinge, gate, or loop, in the question or in any option.
 29. Name the hinges when the loop reaches the first one, not before.
 30. Record the mode in the feature or experiment record, as a confirmation at its start, beside the working-location selection.
 31. That confirmation records what was chosen, when, and by whom.
 32. That confirmation also records the five figures the question showed, whether the warning was shown, and whether Attended was recommended. Write it in this form, with the actual date and figures in place of the example ones:
 
-> - **2026-11-06** — Participation: Attended, selected by the engineer. Agent's confidence 60%, risk of redo 40%, It'll work 90%, Your approval 65%, attended confidence 90%. The warning was shown, and Attended was recommended.
+> - **2026-11-06** — Participation: Attended, selected by the operator. Agent's confidence 60%, risk of redo 40%, It'll work 90%, Your approval 65%, attended confidence 90%. The warning was shown, and Attended was recommended.
 
 33. Declare the mode once, at the top of the loop record. Do not infer it cycle by cycle.
 34. Under unattended work, the top-of-record declaration is what distinguishes the mode's ungated hinges from skipped gates.
 35. Under unattended work, each cycle records its hinge, and what was decided and why.
 36. The "why" is the reasoning the agent actually applied.
 37. Under unattended work, write no Options line and no Decision / chat line.
-38. Do not write an unattended cycle as though an engineer was consulted.
+38. Do not write an unattended cycle as though an operator was consulted.
 39. Do not mark unattended hinges with the a-loop-record-holds-the-cycles-through-the-loop-one-file-per-feature rule form *"none — no gate"*. That form surfaces a skipped gate in an attended run as a defect.
 40. Put the agent's estimate of its confidence if the work is attended in parentheses in the Attended option, as *Attended (Confidence: 95%)*, or *Attended (Recommended, Confidence: 90%)* where it is recommended. Estimate it as about the *It'll work* figure, or a little higher. Do not calculate it.
 
 ## Unattended presents a plan before it generates
 
 1. Under unattended work, present a plan before generating.
-2. Do not generate until the engineer accepts the plan. This is the one wait in unattended work.
+2. Do not generate until the operator accepts the plan. This is the one wait in unattended work.
 3. Ask for acceptance through the selection UI. Open the question with *Accept the plan?*, and put the plan inside the question, after those words, as its list. For example:
 
 > Accept the plan?
@@ -229,7 +229,7 @@ with these exact options:
 >
 > **Revise** — Say what to change. The agent revises the plan and shows it again.
 
-4. If the engineer selects Revise, revise the plan as the engineer directs, and present it again. Take what to change from the selection's own text field, or from the reply after it.
+4. If the operator selects Revise, revise the plan as the operator directs, and present it again. Take what to change from the selection's own text field, or from the reply after it.
 5. Attended work needs no plan. Do not present one for it.
 6. The plan is a list.
 7. Use an ordered list where each step rests on the one above it.
@@ -245,7 +245,7 @@ with these exact options:
 
 Source: system/design-by-efferent/source/each-hinge-displays-the-actuation-as-its-anchor-and-the-contexts-once.md
 
-Trigger: When presenting a hinge to the engineer
+Trigger: When presenting a hinge to the operator
 
 1. Each hinge shows the human a specific amount of the test on screen.
 2. The the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule owns the sequence of hinges and the acceptance mechanism. This rule owns what is displayed at each hinge.
@@ -388,7 +388,7 @@ end
 23. Propose each hinge and get it accepted before the next, per the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule.
 24. Do not present the whole test file for a single accept.
 25. Settle the three test hinges first, then assemble and show the file.
-26. The exception to points 24 and 25 is when the engineer chose unattended work at the start, per the attended-or-unattended-is-chosen-when-the-work-is-started rule.
+26. The exception to points 24 and 25 is when the operator chose unattended work at the start, per the attended-or-unattended-is-chosen-when-the-work-is-started rule.
 
 # The hinge cycle is actuation, observation, controls, implementation, and naming
 
@@ -405,7 +405,7 @@ Trigger: When starting the DBE loop on an outcome, before the first hinge
 7. The observation hinge asks which effect the test reads, and how it reads it. It does not assume the return.
 8. **Controls** are the example constants the test is built from. That covers control form, nested vs. top-level, inner constants, Array vs. Hash seeding, and literals vs. controls. The controls are a hinge in their own right, and their example must discriminate.
 9. **Implementation** is the code that satisfies the test.
-10. The implementation hinge always has two candidates. One is the complete implementation written directly. The other is the red/green/refactor cycle (see the at-the-implementation-hinge-the-engineer-chooses-a-direct-implementation-or-red-green-refactor rule).
+10. The implementation hinge always has two candidates. One is the complete implementation written directly. The other is the red/green/refactor cycle (see the at-the-implementation-hinge-the-operator-chooses-a-direct-implementation-or-red-green-refactor rule).
 11. **Naming** is the outcome `context` that names what the observation establishes (the test's name).
 12. The first three hinges concern the test (turn one). The fourth is the implementation (turn two).
 13. Assemble and show the turn-one test file only after the actuation, observation, and controls are accepted, per the first-turn rule.
@@ -449,7 +449,7 @@ Trigger: When starting the DBE loop on an outcome, before the first hinge
 
 4. Give the account once, when the loop starts on a piece of work.
 5. Do not repeat it at each cycle or at each outcome.
-6. The account does not apply under unattended work, where no hinge is put to the engineer. There the plan takes its place (see the attended-or-unattended-is-chosen-when-the-work-is-started rule).
+6. The account does not apply under unattended work, where no hinge is put to the operator. There the plan takes its place (see the attended-or-unattended-is-chosen-when-the-work-is-started rule).
 7. Give the account after the participation decision, not before it.
 8. Place the account immediately ahead of the first hinge.
 9. The participation decision names no hinge, on purpose.

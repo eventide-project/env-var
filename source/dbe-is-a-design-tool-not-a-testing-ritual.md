@@ -4,7 +4,7 @@ Design By Efferent is a design tool. Do not perform red-green-refactor as choreo
 
 A test written before its implementation exists is trivially going to fail. That failure teaches nothing — do not stop to observe it, and do not treat the red bar as a checkpoint. The point of the test was never the failure.
 
-**What this rejects is the *unchosen* cycle, performed because the form calls for it.** An engineer may **choose** the red/green/refactor cycle at the implementation hinge, for a particular unit. They choose it where the design wants working out under a red, or where the test's discrimination is in doubt. See the at-the-implementation-hinge-the-engineer-chooses-a-direct-implementation-or-red-green-refactor rule. That is not choreography — the loop stopped, a person weighed two real alternatives, and the decision was theirs. Choreography is the cycle nobody decided to run.
+**What this rejects is the *unchosen* cycle, performed because the form calls for it.** An operator may **choose** the red/green/refactor cycle at the implementation hinge, for a particular unit. They choose it where the design wants working out under a red, or where the test's discrimination is in doubt. See the at-the-implementation-hinge-the-operator-chooses-a-direct-implementation-or-red-green-refactor rule. That is not choreography — the loop stopped, a person weighed two real alternatives, and the decision was theirs. Choreography is the cycle nobody decided to run.
 
 The point is the cradle. Approach every unit from the efferent side first — the test is the first efferent reference. Authoring the actuation before the implementation exists forces the unit's interface to be designed from the use site. What the efferent view discovers is the unit's **solubility**: how readily it dissolves into the reader's understanding. The target is the greatest simplicity possible — maximum solubility, minimal necessary complexity, found rather than presumed.
 
@@ -23,9 +23,9 @@ Do not regress to the average of the code you have seen. Most code is poorly des
 3. A test written before its implementation will trivially fail. Do not stop to observe that failure.
 4. Do not treat the red bar as a checkpoint.
 5. What is rejected is the unchosen cycle, the one performed because the form calls for it.
-6. An engineer may choose the red/green/refactor cycle at the implementation hinge, for a particular unit. See the at-the-implementation-hinge-the-engineer-chooses-a-direct-implementation-or-red-green-refactor rule.
+6. An operator may choose the red/green/refactor cycle at the implementation hinge, for a particular unit. See the at-the-implementation-hinge-the-operator-chooses-a-direct-implementation-or-red-green-refactor rule.
 7. They choose it where the design wants working out under a red, or where the test's discrimination is in doubt.
-8. A cycle the engineer chose after weighing two real alternatives is not choreography. Only the engineer's choice makes the cycle legitimate.
+8. A cycle the operator chose after weighing two real alternatives is not choreography. Only the operator's choice makes the cycle legitimate.
 9. Approach every unit from the efferent side first. The test is the first efferent reference.
 10. Aim for the unit's greatest **solubility**.
 11. Treat the efferent test as a **cradle**.
@@ -40,6 +40,7 @@ Do not regress to the average of the code you have seen. Most code is poorly des
 
 - 2026-10-24, compressed: compression 0.28, change 0.51, solubility 59 → 79, clarity 0.65 → 0.84, 16 directives, 15 kept, 1 less precise, 0 lost, after 4 repairs, re-checked kept; directive 16 less precise, judged immaterial
 - 2026-10-28, revised: Why points removed, solubility 79 → 78, clarity 0.84 → 0.83; checked: 15 directives, 14 kept, 1 less precise, 0 lost
+- 2026-12-13, revised: *operator* replaces *engineer*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -76,3 +77,4 @@ Changed by Scott Bellware on Sun Oct 25 2026 at 16:21:05 PT
 Changed by Scott Bellware on Sun Oct 25 2026 at 16:25:53 PT
 Changed by Scott Bellware on Mon Oct 26 2026 at 18:28:05 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

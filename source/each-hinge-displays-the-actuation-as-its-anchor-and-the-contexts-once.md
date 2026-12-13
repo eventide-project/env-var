@@ -1,6 +1,6 @@
 # Each hinge displays the actuation as its anchor, and the contexts once
 
-**Trigger:** When presenting a hinge to the engineer
+**Trigger:** When presenting a hinge to the operator
 
 Each hinge of the cycle is handed to the human with a specific amount of the test on screen. The the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule owns the *sequence* of hinges and the acceptance mechanism. This rule owns what is *displayed* at each one.
 
@@ -22,7 +22,7 @@ It is *also* a function of what the observation then reads about the result. So 
 
 **The contexts are shown once, where they are decided, and elided after.** The actuation hinge is where the outcome's **structural placement** is established — which class/feature contexts it nests under, mirroring the test's folder path. Seeing the nesting at hinge 1 lets the human judge *where* the outcome lives before anything else is built. Once settled there, the contexts are fixed, and repeating them at the observation and controls hinges buries each hinge's actual concern in noise. The full nesting returns when the turn-one test file is assembled and shown after the three test hinges.
 
-**The implementation is shown before the loop moves on from its hinge.** The implementation hinge is where **solubility** is judged, and an awkward implementation is the tell that the actuation is wrong. That tell is in the code. Showing the run alone reports that the behavior arrived, and withholds the thing the judgment is made on. The engineer would then be asked for a solubility verdict on an artifact they have not seen.
+**The implementation is shown before the loop moves on from its hinge.** The implementation hinge is where **solubility** is judged, and an awkward implementation is the tell that the actuation is wrong. That tell is in the code. Showing the run alone reports that the behavior arrived, and withholds the thing the judgment is made on. The operator would then be asked for a solubility verdict on an artifact they have not seen.
 
 The implementation leads, because it is what the hinge is about. The test and the feature's output are shown with it. See the after-any-implementation-hinge-show-the-test-output-for-the-current-feature rule.
 
@@ -110,3 +110,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 15:45:31 PT
 Changed by Scott Bellware on Mon Oct 26 2026 at 18:23:42 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

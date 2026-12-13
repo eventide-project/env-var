@@ -5,7 +5,7 @@ Tests serve two different purposes in two different processes, and conflating th
 - **TDD is a design activity.** The failing-test-then-implement cycle is an instrument for *designing* behavior — tests used as **proofs for design**. The red is what drives the implementation into existence. This is the genus DBE belongs to, and the reason the methodology's name says *Design*.
 - **Adding test coverage is a separate activity** — **preventing a regression in existing behavior**. It happens *past* the point TDD is concerned with: the behavior is already designed and correct. Here tests are **regression prevention**, not design proofs. It is a testing / final-inspection process, not TDD.
 
-**When adding coverage, an uncontested test, one that passes without any implementation written to meet it, is inevitable and correct.** The behavior already exists, so the test passes immediately. That *is the point* — a regression in that behavior is now prevented. It is the nature of coverage, not a defect to engineer around, and the stance that such a test is coverage rather than design is a DBE concern that does not apply here.
+**When adding coverage, an uncontested test, one that passes without any implementation written to meet it, is inevitable and correct.** The behavior already exists, so the test passes immediately. That *is the point* — a regression in that behavior is now prevented. It is the nature of coverage, not a defect to operator around, and the stance that such a test is coverage rather than design is a DBE concern that does not apply here.
 
 **Never break, mutate, or otherwise invalidate a working implementation to introduce a test.** Do not do it to "see it go red first." That inverts the relationship, making correct code fail a ritual. It forces unnatural changes to shipped code, and muddies the distinction between designing with tests and preventing regression with tests. There is no red to manufacture when covering behavior that already exists.
 
@@ -72,3 +72,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 16:34:57 PT
 Changed by Scott Bellware on Mon Oct 26 2026 at 18:28:05 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 15:00:02 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

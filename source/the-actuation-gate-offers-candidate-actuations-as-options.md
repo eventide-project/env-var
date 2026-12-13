@@ -4,7 +4,7 @@
 
 At the actuation gate — the first gate, where the cradle is set — the AI does not commit a single actuation and proceed. It presents the human a small set of **candidate actuations** as options to choose among. The human then **chooses** the option that reads as the more soluble use.
 
-This is how the highest-leverage hinge is handed over for deliberation, that hinge being the efferent shape of the actuation. The engineer compares concrete alternatives.
+This is how the highest-leverage hinge is handed over for deliberation, that hinge being the efferent shape of the actuation. The operator compares concrete alternatives.
 
 The form is deliberate. It is the form every hinge takes, and the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule states it and the result it rests on: the human produces the answer rather than approving one.
 
@@ -114,3 +114,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 13:34:54 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 13:40:05 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

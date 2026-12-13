@@ -30,9 +30,9 @@ Source: system/design-by-efferent/source/dbe-is-a-design-tool-not-a-testing-ritu
 3. A test written before its implementation will trivially fail. Do not stop to observe that failure.
 4. Do not treat the red bar as a checkpoint.
 5. What is rejected is the unchosen cycle, the one performed because the form calls for it.
-6. An engineer may choose the red/green/refactor cycle at the implementation hinge, for a particular unit. See the at-the-implementation-hinge-the-engineer-chooses-a-direct-implementation-or-red-green-refactor rule.
+6. An operator may choose the red/green/refactor cycle at the implementation hinge, for a particular unit. See the at-the-implementation-hinge-the-operator-chooses-a-direct-implementation-or-red-green-refactor rule.
 7. They choose it where the design wants working out under a red, or where the test's discrimination is in doubt.
-8. A cycle the engineer chose after weighing two real alternatives is not choreography. Only the engineer's choice makes the cycle legitimate.
+8. A cycle the operator chose after weighing two real alternatives is not choreography. Only the operator's choice makes the cycle legitimate.
 9. Approach every unit from the efferent side first. The test is the first efferent reference.
 10. Aim for the unit's greatest **solubility**.
 11. Treat the efferent test as a **cradle**.
@@ -76,7 +76,7 @@ Source: system/design-by-efferent/source/test-first-is-the-default-so-never-ask-
 ## What this does not cover: the human's level of participation
 
 1. Test-first is the method's substance: design is driven from the efferent side, and the test is written before the implementation.
-2. Test-first is never put to the engineer.
+2. Test-first is never put to the operator.
 3. Attended or unattended is a different question. It asks how often the loop stops, not what it builds.
 4. The choice neither confirms nor declines the method.
 5. A question with a genuinely situational answer is a decision, not a settled default. This rule does not forbid asking it.
@@ -107,7 +107,7 @@ Source: system/design-by-efferent/source/the-human-deliberates-the-hinges-never-
 5. **The three test hinges produce turn one.** Put the actuation, the observation, and the controls to the human in turn, per the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule.
 6. Assemble the test file once all three are accepted.
 7. Never produce the whole test file at an earlier hinge.
-8. The exception is when the engineer chose unattended work at the start. Then the agent decides each hinge and generates through (see the attended-or-unattended-is-chosen-when-the-work-is-started rule).
+8. The exception is when the operator chose unattended work at the start. Then the agent decides each hinge and generates through (see the attended-or-unattended-is-chosen-when-the-work-is-started rule).
 9. The human deliberates whether the actuation reads as soluble use, not the test mechanics: the testing framework and the ceremonies of using it. The actuation, observation, and controls, as well as the naming of things, are the test's content, not its mechanics.
 10. If it does not, fix the cradle now, before any implementation exists.
 11. **AI generates the implementation inside the cradle, straight through.**

@@ -15,13 +15,13 @@ The one-liner:
 - Never ask whether to start test-first — it is the standing default.
 
 **Attended or unattended**
-- The human's level of participation is chosen at a feature's or experiment's start, beside the working location. Attended is the default. The question is **Human in the loop**, followed by the agent's unattended confidence: an overall score, then *works* and *voice*. At an overall score of 70% or lower, it warns and recommends Attended. Neither it nor an option names a hinge — the engineer has not met one yet.
+- The human's level of participation is chosen at a feature's or experiment's start, beside the working location. Attended is the default. The question is **Human in the loop**, followed by the agent's unattended confidence: an overall score, then *works* and *voice*. At an overall score of 70% or lower, it warns and recommends Attended. Neither it nor an option names a hinge — the operator has not met one yet.
 - DBE is in effect either way — the cradle, the efferent-first actuation, and the solubility standard all hold. Only the stopping changes.
 - An unattended cycle is recorded with its hinge and the decision's reasoning, and no options or decision line, since neither happened.
 
 **The hinge cycle**
 - Five hinges, each accepted before the next: actuation → observation → controls → implementation → naming.
-- The five are **named once, ahead of the first one**, so the engineer knows what is coming and what the loop does between them.
+- The five are **named once, ahead of the first one**, so the operator knows what is coming and what the loop does between them.
 - An option **is the artifact** — `assert(retries == 3)`, not `Accept — assert the returned count against 3`. A hinge with one candidate shows it the same way, and never as an accept prompt.
 - The observation reads the **side effect the actuation produces**. A returned value is one such effect, and a case rather than the rule.
 - What each hinge displays:
@@ -84,3 +84,4 @@ Changed by Scott Bellware on Wed Aug 12 2026 at 13:12:44 PT
 Changed by Scott Bellware on Thu Aug 13 2026 at 08:22:31 PT
 Changed by Scott Bellware on Thu Aug 13 2026 at 09:04:18 PT
 Changed by Scott Bellware on Tue Aug 18 2026 at 16:22:08 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

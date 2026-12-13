@@ -2,7 +2,7 @@
 
 Test-first is the standing default for starting any task. Do not ask "shall I start it test-first?", or otherwise put the test-first decision to the human. There is nothing to deliberate at that point. The answer is always yes unless told otherwise. If the human wants a task started some other way, they will give a different instruction.
 
-**What this does not cover: the human's level of participation.** Test-first is the method's **substance**. Design is driven from the efferent side, and the test is written before the implementation. It is never put to the engineer. The answer is always yes.
+**What this does not cover: the human's level of participation.** Test-first is the method's **substance**. Design is driven from the efferent side, and the test is written before the implementation. It is never put to the operator. The answer is always yes.
 
 **Attended or unattended** is a different question: it asks how often the loop **stops**, not what it builds, and nothing about the method is being confirmed or declined.
 
@@ -27,7 +27,7 @@ A question with a genuinely situational answer is a decision rather than a settl
 ## What this does not cover: the human's level of participation
 
 1. Test-first is the method's substance: design is driven from the efferent side, and the test is written before the implementation.
-2. Test-first is never put to the engineer.
+2. Test-first is never put to the operator.
 3. Attended or unattended is a different question. It asks how often the loop stops, not what it builds.
 4. The choice neither confirms nor declines the method.
 5. A question with a genuinely situational answer is a decision, not a settled default. This rule does not forbid asking it.
@@ -81,3 +81,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 19:16:55 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 16:03:08 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 16:42:17 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT
