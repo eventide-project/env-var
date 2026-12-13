@@ -3,13 +3,13 @@
 **A project's tests sit under `test/`, in one of two directories**, and a project may hold either or both:
 
 - **`test/automated/`** — tests a machine runs and a machine judges. This is the **suite** every other rule in this package means.
-- **`test/interactive/`** — tests the **engineer** runs, human-in-the-loop. A person drives the run and a person judges what came back.
+- **`test/interactive/`** — tests the **operator** runs, human-in-the-loop. A person drives the run and a person judges what came back.
 
 **Only `test/automated/` runs before a commit.** The `git` package's run-the-test-suite-after-changes-before-considering-whether-to-commit rule makes a passing suite a precondition of the commit decision, and the suite it means is the automated one.
 
-## An interactive test is the engineer's to run
+## An interactive test is the operator's to run
 
-**Do not run one on your own initiative**, and do not run one as part of a suite run. Run it when the engineer asks for it.
+**Do not run one on your own initiative**, and do not run one as part of a suite run. Run it when the operator asks for it.
 
 **What makes a test interactive is that a person is part of the run.** It needs a judgment a machine cannot make, or it reaches something the project does not control — a network, a remote repository, an installer that writes outside the working tree, a rendering someone has to look at. The cost of the run is a person's attention, which is why nothing spends it automatically.
 
@@ -31,11 +31,11 @@
 
 **Why:** a suite is trusted in proportion to what happens when it is red. A run that sometimes needs a person, sometimes reaches a network, and sometimes cannot be judged by its exit status is a run whose failures get explained rather than fixed. Separating the two by directory keeps the automated suite mechanically true — it passes or it does not — and gives the tests that genuinely need a person a place to be, rather than being deleted for not fitting.
 
-The engineer's attention is the scarce thing, which is the same reason the `design-by-efferent` package places it at the hinges and nowhere else. A test that spends it runs when they say so.
+The operator's attention is the scarce thing, which is the same reason the `design-by-efferent` package places it at the hinges and nowhere else. A test that spends it runs when they say so.
 
 **How to apply:** put a test a machine runs and judges in `test/automated/`. Put a test that needs a person in `test/interactive/`.
 
-Run `test/automated/` before weighing a commit, and run nothing from `test/interactive/` unless the engineer asks. When reporting a run, say the automated tests passed rather than that the tests passed, and say the interactive tests were not run where the project has any.
+Run `test/automated/` before weighing a commit, and run nothing from `test/interactive/` unless the operator asks. When reporting a run, say the automated tests passed rather than that the tests passed, and say the interactive tests were not run where the project has any.
 
 Where a project has no automated suite, run nothing and report nothing missing.
 
@@ -44,17 +44,17 @@ Where a project has no automated suite, run nothing and report nothing missing.
 1. A project's tests sit under `test/`, in `test/automated/`, `test/interactive/`, or both.
 2. Put a test that a machine runs and a machine judges in `test/automated/`.
 3. `test/automated/` is the suite that every other rule in this package means.
-4. Put a test that needs a person in `test/interactive/`. The engineer runs it, with a person in the loop.
+4. Put a test that needs a person in `test/interactive/`. The operator runs it, with a person in the loop.
 5. In an interactive test, a person drives the run and a person judges what came back.
 6. Only `test/automated/` runs before a commit. Run it before weighing a commit.
 7. The suite that the `git` run-the-test-suite-after-changes-before-considering-whether-to-commit rule requires to pass is the automated one.
 8. This rule applies in full in a project that does not install the `git` package.
 
-## An interactive test is the engineer's to run
+## An interactive test is the operator's to run
 
 1. Do not run an interactive test on your own initiative.
 2. Do not run an interactive test as part of a suite run.
-3. Run an interactive test when the engineer asks for it.
+3. Run an interactive test when the operator asks for it.
 4. A test is interactive when a person is part of the run.
 5. A test is interactive when it needs a judgment that a machine cannot make.
 6. A test is also interactive when it reaches something the project does not control.
@@ -81,6 +81,7 @@ Where a project has no automated suite, run nothing and report nothing missing.
 
 - 2026-10-24, compressed: compression 0.38, change 0.65, solubility 26 → 70, clarity 0.28 → 0.85, 23 directives, 22 kept, 1 less precise, 0 lost, after 1 repair, re-checked kept
 - 2026-10-28, revised: Why points removed, solubility 70 → 73, clarity 0.85 → 0.90; checked: 16 directives, 16 kept, 0 less precise, 0 lost
+- 2026-12-13, revised: *operator* replaces *engineer*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -111,3 +112,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:19:36 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 20:06:23 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

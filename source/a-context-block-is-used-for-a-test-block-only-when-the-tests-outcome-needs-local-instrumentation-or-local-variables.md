@@ -10,11 +10,11 @@ Use a named **`context`** to enclose a `test` when that outcome needs local inst
 
 The outcome may be a **single assertion over values already in scope**, meaning the shared controls and actuation at the top of the feature context. There, **name the `test` directly and use no context**. A context that only holds a bare test adds a nesting level that carries no information. The name belongs on the test itself.
 
-**This is how the tests the agent writes are shaped. It is not a ban on a context that holds only a test.** It is a preference, and another engineer may hold a different one. So where the agent finds such a context, in a test it reads or is asked to change, it does not flatten it on its own. It warns the engineer instead:
+**This is how the tests the agent writes are shaped. It is not a ban on a context that holds only a test.** It is a preference, and another operator may hold a different one. So where the agent finds such a context, in a test it reads or is asked to change, it does not flatten it on its own. It warns the operator instead:
 
 - **The warning names the file and the context**, and says that the context holds only a test, whose name could sit on the test.
 - **It offers two choices:** flatten the context, or suppress these warnings from then on. Several such contexts found in one turn take one warning.
-- **A suppression is a local rule.** On the engineer's choice, the agent writes `local/rules/<timestamp>-a-lone-test-context-is-not-warned-about.md`, saying that this project gives no warning of a context that holds only a test. Local rules are read at every session start, so the suppression holds from then on. Deleting the file restores the warnings.
+- **A suppression is a local rule.** On the operator's choice, the agent writes `local/rules/<timestamp>-a-lone-test-context-is-not-warned-about.md`, saying that this project gives no warning of a context that holds only a test. Local rules are read at every session start, so the suppression holds from then on. Deleting the file restores the warnings.
 - **Where that local rule exists, give no warning.** The tests the agent writes still take the shape this rule describes.
 - **A leading `When …` condition context is never warned of**, since it is not a context that holds only a test in this rule's sense.
 
@@ -34,7 +34,7 @@ context "Status" do
 end
 ```
 
-**Why:** a context should *mean something*, namely "there is local instrumentation here." A bare `test` inside a `context "name"` wastes the context, where its only content is the assertion. The name could sit on the `test`. Reserving contexts for outcomes that actually use a local variable or add local narration keeps the structure honest and flatter. That is a preference about structure, not a defect in the test, so the context another engineer wrote is theirs to keep, and the warning leaves the choice with them.
+**Why:** a context should *mean something*, namely "there is local instrumentation here." A bare `test` inside a `context "name"` wastes the context, where its only content is the assertion. The name could sit on the `test`. Reserving contexts for outcomes that actually use a local variable or add local narration keeps the structure honest and flatter. That is a preference about structure, not a defect in the test, so the context another operator wrote is theirs to keep, and the warning leaves the choice with them.
 
 **How to apply:** when writing a test, name the `test` directly. Use a `context` only where the outcome:
 
@@ -42,7 +42,7 @@ end
 - adds an outcome-local `comment` or `detail`
 - is a leading `When …` condition
 
-On finding a context that holds only a test, warn as above, unless the local rule suppresses it. Flatten only on the engineer's choice. When flattening an over-nested test, flatten **only** where there is no code between the context and the `test`. The context then holds nothing but the test. The context must **also** not be a leading `When …` condition.
+On finding a context that holds only a test, warn as above, unless the local rule suppresses it. Flatten only on the operator's choice. When flattening an over-nested test, flatten **only** where there is no code between the context and the `test`. The context then holds nothing but the test. The context must **also** not be a leading `When …` condition.
 
 ## Compressed
 
@@ -77,11 +77,11 @@ end
 12. When flattening an over-nested test, flatten only where there is no code between the context and the `test`, so the context holds nothing but the test.
 13. Do not flatten a context that is a leading `When …` condition.
 14. This is how the tests the agent writes are shaped. It is not a ban on a context that holds only a test.
-15. Where the agent finds such a context, in a test it reads or is asked to change, it does not flatten it on its own. It warns the engineer instead.
+15. Where the agent finds such a context, in a test it reads or is asked to change, it does not flatten it on its own. It warns the operator instead.
 16. The warning names the file and the context. It says that the context holds only a test, whose name could sit on the test.
 17. The warning offers two choices: flatten the context, or suppress these warnings from then on.
 18. Several such contexts found in one turn take one warning.
-19. Flatten only on the engineer's choice.
+19. Flatten only on the operator's choice.
 20. On the choice to suppress, write `local/rules/<timestamp>-a-lone-test-context-is-not-warned-about.md`. It says that this project gives no warning of a context that holds only a test.
 21. Local rules are read at every session start, so the suppression holds from then on. Deleting the file restores the warnings.
 22. Where that local rule exists, give no warning. The tests the agent writes still take this rule's shape.
@@ -93,6 +93,7 @@ end
 - 2026-10-24, revised: the rule warns of a context that holds only a test, rather than banning it; checked: 19 directives, 19 kept, 0 less precise, 0 lost
 - 2026-10-27, re-checked: 21 directives, 21 kept, 0 less precise, 0 lost
 - 2026-10-28, revised: Why points removed, solubility 72 → 63, clarity 0.70 → 0.81; checked: 22 directives, 22 kept, 0 less precise, 0 lost
+- 2026-12-13, revised: *operator* replaces *engineer*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -130,3 +131,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 18:11:22 PT
 Changed by Scott Bellware on Mon Oct 26 2026 at 18:23:42 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 20:06:23 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT
