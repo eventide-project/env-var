@@ -5,7 +5,7 @@ argument-hint: "[help]"
 disable-model-invocation: true
 ---
 
-The engineer typed `/push $ARGUMENTS`.
+The operator typed `/push $ARGUMENTS`.
 
 1. Where the first word is `help`, print the text of `help.md`, in this skill's directory, and do nothing more.
 2. Where any other words were typed, say that this command takes none but `help`, and push nothing.

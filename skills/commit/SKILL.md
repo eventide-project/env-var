@@ -5,7 +5,7 @@ argument-hint: "[help]"
 disable-model-invocation: true
 ---
 
-The engineer typed `/commit $ARGUMENTS`.
+The operator typed `/commit $ARGUMENTS`.
 
 1. Where the first word is `help`, say that this command takes no `help`, and that `/push help` prints the help of its command domain. Do nothing more.
 2. Where any other words were typed, say that this command takes none, and commit nothing.
