@@ -2,13 +2,13 @@
 
 **Trigger:** When the operator types `/priorities`, `/ps`, or `/priority`
 
-**As the engineer stated it:** A priorities and priority management tool for the foundation package that is copied from the system project. If there is no list called "Priorities", then create one, and record which file it is so that the priorities commands can work on it. If there is a priorities list, then prompt the user whether to use it, or to create a new one. If there are already many priorities lists, then ask the user which is the one to use with the priorities commands, or whether to create a new one.
+**As the operator stated it:** A priorities and priority management tool for the foundation package that is copied from the system project. If there is no list called "Priorities", then create one, and record which file it is so that the priorities commands can work on it. If there is a priorities list, then prompt the user whether to use it, or to create a new one. If there are already many priorities lists, then ask the user which is the one to use with the priorities commands, or whether to create a new one.
 
-**As the engineer later stated it:** It creates an individual priority. A bare "/priority" with non-subcommand text does the same. If there is no underlying priorities item, then one is created.
+**As the operator later stated it:** It creates an individual priority. A bare "/priority" with non-subcommand text does the same. If there is no underlying priorities item, then one is created.
 
-**As the engineer later stated it:** A tag is prefered, but I don't know whether [priorities] is specific enough. Asked which tag, the engineer selected `[priorities-list]`.
+**As the operator later stated it:** A tag is prefered, but I don't know whether [priorities] is specific enough. Asked which tag, the operator selected `[priorities-list]`.
 
-**As the engineer later stated it:** A priorities list is not created when querying priorities and no backing list exists. In that case, the user is told that there are no recorded priorities.
+**As the operator later stated it:** A priorities list is not created when querying priorities and no backing list exists. In that case, the user is told that there are no recorded priorities.
 
 **`/priorities` prints the Priorities list, and `/priority` changes it, without the list being named.** The Priorities list is the list that carries the tag `[priorities-list]` beside `[list]`. One list in a project carries it. Each subcommand does what the `/list` subcommand of the same name does, under the a-list-is-an-item-that-holds-entries-in-priority-order rule, with the Priorities list as the current list.
 
@@ -63,3 +63,4 @@ Related:
 Authored by Scott Bellware on Thu Dec 3 2026 at 14:27:06 PT
 Changed by Scott Bellware on Sat Dec 5 2026 at 09:17:35 PT
 Changed by Scott Bellware on Sat Dec 5 2026 at 09:30:49 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

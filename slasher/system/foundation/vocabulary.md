@@ -28,7 +28,7 @@ The distinguishing question: **deferred** is *not yet*, **suspended** is *no lon
 - **Priorities list** — the list tagged `[priorities-list]` beside `[list]`. One list in a project carries the tag, and `/priorities` and `/priority` act on it without its being named. A list titled *Priorities* that carries no such tag is an ordinary list. **STE: absent as a compound. `list` is reserved as a technical noun in its own entry. Technical noun, ETE agent artifacts, with its meaning fixed here per the ete-fixes-the-meaning-of-a-word-in-its-category rule.**
 - **progression** — a bounded piece of work on its own branch, carried to a declared end: a feature or an experiment. Its kind is a tag, and its title names the kind, as in `Feature — The current command`. A progression names the work, whether or not it merges or produces anything. It is not the implementation hinge, where code is written to satisfy a test, and not *implementation* meaning that code.
 - **progression record** — the file in `slasher/local/progressions/` that carries a progression from its creation to its declared end: its question or intent, its state, its branch, and its confirmations.
-- **operator** — the person Slasher works with and for, where no kind of work applies: at the loop, at a hinge, and as the reader its records are written for. Code work calls the operator the **engineer**, and content work, as a content progression and the records and replies about it, the **writer**. The word follows the kind of work, not the project, so one project uses each word for its own work.
+- **operator** — the person Slasher works with and for: at the loop, at a hinge, and as the reader its records are written for. Content work, as a content progression and the records and replies about it, calls the operator the **writer**. The word follows the kind of work, not the project, so one project uses each word for its own work.
 - **projection** — a **derived** artifact that reads a record **without destroying it**. A summary generated at read-time is a projection of the log. A work session record is a projection of the records it is reconstituted from. The term exists to name the alternative to consolidation: where the impulse is to merge, rewrite, or tidy a record into something more readable, a projection gives the readability and leaves the record as written. A projection is regenerated, never maintained — which is why the record it derives from is **not back-edited** to suit it. **STE: absent from the STE dictionary. Technical noun, ETE evented systems and autonomous components.**
 - **reconcile** — to correct the **live, forward-looking** artifacts that cite something which has changed, moved, or been deleted. Reconciling is directed at what points *at* a thing, not at the thing itself, and it is confined to artifacts read as current: a note, an item, another deferred item, a progression record. **Historical records are left as written**, the one exception being a record that discloses what should not have been disclosed. A design is reconciled **against** the records rather than **regenerated from** them: it is a source of truth a plan points back at, so rebuilding it from downstream work would invert the direction of authority. **STE: absent from the STE dictionary. Technical verb, ETE engineering, design, process, and method.**
 - **working-state artifact** — a file holding the project's **own work** rather than an installed rule. It is everything under `slasher/local/` except `rules/`: log entries, deferred items, notes, designs, plans, work session records, loop records, feature records, experiments, migration records, and suspended things. The class exists because a single set of obligations falls on all of them: the ISO-8601-UTC filename prefix, and the `Authored by … / Changed by …` provenance footer. **STE: absent from the STE dictionary. Technical noun, ETE agent artifacts.**
@@ -50,6 +50,7 @@ Foundation-domain word substitutions. When the impulse is a word in the **Don't 
 | **superseded** | "overtaken" | a record, a claim, or a rule that a later one has replaced or left behind — see below |
 | **Slasher project** | "consuming project" | a project that installs Slasher's packages. "Consuming" names the project by what the Slasher source sees it do with the packages, and "Slasher project" names it by what it has |
 | **progression** | "implementation" | a feature or an experiment, and the bounded work on its own branch; *implementation* stays for the code that satisfies a test |
+| **operator** | "engineer" | the person Slasher works with and for |
 
 ### Finer distinctions
 
@@ -96,7 +97,7 @@ A word taken out of use with **nothing in its place**. This is not a substitutio
 16. **private session** — the part of a session from `/private session` until the session ends, until `/private session end`, or until the operator ends it when it times out after 4 minutes with no prompt. In a private session, every record the agent writes goes to the private directory, and none goes into the project. A file that is not a record, such as code or a rule, still changes in the project.
 17. **progression** — a bounded piece of work on its own branch, carried to a declared end: a feature or an experiment. Its kind is a tag, and its title names the kind. A progression names the work, whether or not it merges or produces anything. It is not the implementation hinge, and not *implementation* meaning the code that satisfies a test.
 18. **progression record** — the file in `slasher/local/progressions/` that carries a progression from its creation to its declared end: its question or intent, its state, its branch, and its confirmations.
-19. **operator** — the person Slasher works with and for, where no kind of work applies. Code work calls the operator the **engineer**, and content work the **writer**: a content progression, and the records and replies about it. The word follows the kind of work, not the project.
+19. **operator** — the person Slasher works with and for. Content work calls the operator the **writer**: a content progression, and the records and replies about it. The word follows the kind of work, not the project.
 20. **list** — an item tagged `[list]` that holds entries in priority order, with a Completed section of the entries that are finished. In writing about records, a bare *list* names this record. A command's output is a **printed list**, and an entry in a bulleted or numbered list is a **list item**, in full.
 21. **entry** — one line of a list: a title, and the path of the record that carries its work, where one does. Its number in the list is its priority. A log entry and a journal entry keep their full names.
 22. **Priorities list** — the list tagged `[priorities-list]` beside `[list]`. One list in a project carries the tag, and `/priorities` and `/priority` act on it without its being named. A list titled *Priorities* without the tag is an ordinary list.
@@ -110,6 +111,7 @@ A word taken out of use with **nothing in its place**. This is not a substitutio
 | **superseded** | "overtaken" | a record, a claim, or a rule that a later one has replaced or left behind |
 | **Slasher project** | "consuming project" | a project that installs Slasher's packages |
 | **progression** | "implementation" | a feature or an experiment, and the bounded work on its own branch; *implementation* stays for the code that satisfies a test |
+| **operator** | "engineer" | the person Slasher works with and for |
 
 1. Do not write `escape` for the free-text option.
 2. Write **superseded**, not "overtaken", for a record, a claim, or a rule that a later one replaced. It is ordinary vocabulary, not reserved, and takes no ETE category. `overtake` and `supersede` are both absent from the STE dictionary.
@@ -135,6 +137,7 @@ A word taken out of use with **nothing in its place**. This is not a substitutio
 - 2026-12-02, revised: the *list* and *entry* entries; checked: 87 directives, 69 kept, 1 less precise, 17 lost. The new entries are kept but for their STE notes. Every directive not kept was left out by an earlier revision at the engineer's direction, the opening lines, the STE notes, and the `escape` and discontinuation background, and is left as it is
 - 2026-12-03, revised: the *Priorities list* entry; checked: 187 directives, 124 kept, 17 less precise, 46 lost. The new entry is kept but for its STE note. Every directive not kept was left out by an earlier revision at the engineer's direction, the opening lines, the STE notes, and the `escape` and discontinuation background, and is left as it is
 - 2026-12-05, revised: a list's section of finished entries is named Completed, not Done, a swap of one term for another the engineer settled; not re-checked
+- 2026-12-13, revised: *operator* replaces *engineer*, and the *operator* entry no longer names a word for code work; a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -192,3 +195,4 @@ Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
 Changed by Scott Bellware on Wed Dec 2 2026 at 15:34:53 PT
 Changed by Scott Bellware on Thu Dec 3 2026 at 14:30:17 PT
 Changed by Scott Bellware on Sat Dec 5 2026 at 09:17:54 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

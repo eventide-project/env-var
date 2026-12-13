@@ -34,11 +34,11 @@ Trigger: When writing or changing a Slasher command, its help, or a shortcut ali
 
 **A shortcut alias changes three files together.** Change its row in `command-table-header.md` or beside its skill, its shortcut row in `plugin/shortcuts.md` or beside its skill, and `plugin/command-table-startup.md` where it names the alias, in the same commit.
 
-**As the engineer later stated it:** Order the "other commands" section at startup in alphabetical order. Keep shortcut aliases with their commands.
+**As the operator later stated it:** Order the "other commands" section at startup in alphabetical order. Keep shortcut aliases with their commands.
 
 **The startup table's four rows stand in `plugin/command-table-startup.md`.** The `/slasher help` row also names `/help`. The `/commands, /;` row reads *Print the list of Slasher commands*. The `/recent, /.` row takes `/recent`'s description from the help. The `/current, /'` row reads *Lists the current items, features, and experiments.* The plugin build writes the sentence below them, naming every other command in alphabetical order, read without the slash and without regard to case, so the sentence is never written by hand. In the sentence, each shortcut alias stands in parentheses after its command, as `/commit (/c)`, `/clarify (/?)`, and `/shortcuts (/sc, /:)`, and keeps its place with it. The joined shortcuts table says which names are shortcut aliases. The sentence names root commands only, so a shortcut alias of a subcommand, as `/le` for `/prose line-edit`, is not in it.
 
-**As the engineer later stated it:** Put the shortcuts next to their comand names in the startup. EG: "/?" is not printed with "/clarify".
+**As the operator later stated it:** Put the shortcuts next to their comand names in the startup. EG: "/?" is not printed with "/clarify".
 
 **Each table is followed by the help line:** *Type /help for all of Slasher's help, or /<command> help for one command's.* The plugin build adds it.
 
@@ -83,13 +83,13 @@ Trigger: When the operator types `/list` or `/lists`, or creates or changes an i
 
 **Trigger:** When the operator types `/list` or `/lists`, or creates or changes an item tagged `[list]`
 
-**As the engineer stated it:** An articles/reports/contents list or collection
+**As the operator stated it:** An articles/reports/contents list or collection
 
-**As the engineer later stated it:** In i1, change "collection" to "list"
+**As the operator later stated it:** In i1, change "collection" to "list"
 
-**As the engineer later stated it:** It needs to be a "Completed" list. The rules that control the display need to be updated so that completed entries are move to the Completed list.
+**As the operator later stated it:** It needs to be a "Completed" list. The rules that control the display need to be updated so that completed entries are move to the Completed list.
 
-**As the engineer later stated it:** Yes, "/list complete"
+**As the operator later stated it:** Yes, "/list complete"
 
 **A list is an item tagged `[list]` that holds entries in priority order.** It lives in `slasher/local/items/` and is an item in every way the the-items-directory-holds-one-file-per-item rule says: a file named with the ISO-8601-UTC prefix, a `# <title>`, a `**State:**` line, a `**Tags:**` line, and a provenance footer. Its body is a numbered list, and an entry's number is its priority, 1 first. Reorder the entries to change their priority.
 
@@ -1350,13 +1350,13 @@ Trigger: When the operator types `/priorities`, `/ps`, or `/priority`
 
 **Trigger:** When the operator types `/priorities`, `/ps`, or `/priority`
 
-**As the engineer stated it:** A priorities and priority management tool for the foundation package that is copied from the system project. If there is no list called "Priorities", then create one, and record which file it is so that the priorities commands can work on it. If there is a priorities list, then prompt the user whether to use it, or to create a new one. If there are already many priorities lists, then ask the user which is the one to use with the priorities commands, or whether to create a new one.
+**As the operator stated it:** A priorities and priority management tool for the foundation package that is copied from the system project. If there is no list called "Priorities", then create one, and record which file it is so that the priorities commands can work on it. If there is a priorities list, then prompt the user whether to use it, or to create a new one. If there are already many priorities lists, then ask the user which is the one to use with the priorities commands, or whether to create a new one.
 
-**As the engineer later stated it:** It creates an individual priority. A bare "/priority" with non-subcommand text does the same. If there is no underlying priorities item, then one is created.
+**As the operator later stated it:** It creates an individual priority. A bare "/priority" with non-subcommand text does the same. If there is no underlying priorities item, then one is created.
 
-**As the engineer later stated it:** A tag is prefered, but I don't know whether [priorities] is specific enough. Asked which tag, the engineer selected `[priorities-list]`.
+**As the operator later stated it:** A tag is prefered, but I don't know whether [priorities] is specific enough. Asked which tag, the operator selected `[priorities-list]`.
 
-**As the engineer later stated it:** A priorities list is not created when querying priorities and no backing list exists. In that case, the user is told that there are no recorded priorities.
+**As the operator later stated it:** A priorities list is not created when querying priorities and no backing list exists. In that case, the user is told that there are no recorded priorities.
 
 **`/priorities` prints the Priorities list, and `/priority` changes it, without the list being named.** The Priorities list is the list that carries the tag `[priorities-list]` beside `[list]`. One list in a project carries it. Each subcommand does what the `/list` subcommand of the same name does, under the a-list-is-an-item-that-holds-entries-in-priority-order rule, with the Priorities list as the current list.
 
