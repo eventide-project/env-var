@@ -30,9 +30,9 @@ Trigger: When choosing, writing, or proposing a package version or cutting a rel
 18. A project that carries a generation carries it in every version.
 19. A project without a generation never acquires one at a release.
 
-# The next version is put to the engineer, never decided by the agent
+# The next version is put to the operator, never decided by the agent
 
-Source: system/versioning/source/the-next-version-is-put-to-the-engineer-never-decided-by-the-agent.md
+Source: system/versioning/source/the-next-version-is-put-to-the-operator-never-decided-by-the-agent.md
 
 Trigger: When cutting a release or determining the next version of a package
 
@@ -40,7 +40,7 @@ Trigger: When cutting a release or determining the next version of a package
 2. The agent presents the candidates through the **AskUserQuestion** selection UI.
 3. Present one option per segment that could be increased.
 4. Each option shows the version that would result.
-5. The engineer chooses.
+5. The operator chooses.
 6. For a package at `2.2.3.1`, the options are:
 
 ```
@@ -54,5 +54,5 @@ Major  → 2.3.0.0   existing use may not survive
 9. The generation is not among the candidates. It is not a release-time decision. See the a-version-is-semver-optionally-prefixed-by-a-product-generation-number rule.
 10. Each option states the compatibility claim it makes, not only the number.
 11. The resulting version is shown too, since it is what will be written and committed.
-12. Offer candidates rather than asking the engineer for a version outright.
+12. Offer candidates rather than asking the operator for a version outright.
 13. Do not propose a version and ask for confirmation. The decision is put at a gate.
