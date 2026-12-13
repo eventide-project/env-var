@@ -8,7 +8,7 @@ Format each as a single bullet, `- **<datetime>** — <title>`. The `<datetime>`
 
 **A list may be asked for within a timespan, as with `/journal list <timespan>`, and then holds only the entries whose datetime falls within it.** A timespan is a date, a range of dates, or a phrase the writer would say, such as *last week* or *since October*, read in the writer's local time. Both ends of a range are included. The count and date span at the end describe the entries listed.
 
-**As the engineer stated it:** “/journal timeline” should be “/journal list”. It should take an optional timespan.
+**As the operator stated it:** “/journal timeline” should be “/journal list”. It should take an optional timespan.
 
 **The view is computed every time it is asked for, and it is stored nowhere.** Not the bullets, not the count, and not the date span. There is no `TIMELINE.md` and none is written.
 
@@ -87,3 +87,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 19:01:39 PT
 Changed by Scott Bellware on Mon Nov 2 2026 at 21:02:21 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 13:08:40 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

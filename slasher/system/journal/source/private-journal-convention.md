@@ -40,11 +40,11 @@ journal = "private"
 
 **Nothing about a private entry is logged.** Not its creation, not a change the writer directs to it, not its being read, and not its move to the project journal. The project's log is committed with the project, so any log entry about a private entry would show that the entry exists, which is the one thing kept out of the repository. This holds where another rule asks for a log entry: the an-entry-is-the-writers-words rule records a directed change in the log, and for a private entry it is not recorded. A directed change is made exactly as the writer named it, and nothing beside the entry records it.
 
-**A private entry takes no commit.** It is not in the project's repository. Whether the private journal is under version control is the engineer's decision, and nothing here asks for it or forbids it.
+**A private entry takes no commit.** It is not in the project's repository. Whether the private journal is under version control is the operator's decision, and nothing here asks for it or forbids it.
 
 ## A private entry moves to the project journal only on command
 
-**A private entry moves from the private journal to the project journal only on the engineer's command.** The file moves into `slasher/local/journal/<username>/` with its filename and content unchanged, and it is removed from the private journal. It is then a project journal entry, committed as `Journal: <subject>` like any other.
+**A private entry moves from the private journal to the project journal only on the operator's command.** The file moves into `slasher/local/journal/<username>/` with its filename and content unchanged, and it is removed from the private journal. It is then a project journal entry, committed as `Journal: <subject>` like any other.
 
 **Nothing else moves an entry, and the agent does not offer to.** Moving an entry publishes it to every reader of the project's repository.
 
@@ -62,11 +62,11 @@ Keeping the private journal outside the repository, rather than in an ignored fi
 
 Make a change the writer directs to a private entry exactly as named. Write no log entry about a private entry, for any reason.
 
-Move a private entry to the project journal only on the engineer's command, unchanged, and remove it from the private journal. Do not offer to move one.
+Move a private entry to the project journal only on the operator's command, unchanged, and remove it from the private journal. Do not offer to move one.
 
 ## Confirming a move
 
-**`/journal publish-private` moves a private entry to the project journal, after the engineer confirms it.** The agent names the entry and asks, through the selection interface, whether to move it, since the move publishes it to every reader of the repository. It moves the entry only on the engineer's confirmation.
+**`/journal publish-private` moves a private entry to the project journal, after the operator confirms it.** The agent names the entry and asks, through the selection interface, whether to move it, since the move publishes it to every reader of the repository. It moves the entry only on the operator's confirmation.
 
 ## Compressed
 
@@ -106,11 +106,11 @@ journal = "private"
 4. Log nothing about a private entry: not its creation, a change the writer directs to it, its being read, or its move to the project journal.
 5. This holds where another rule asks for a log entry. A change the writer directs to a private entry is made exactly as named, and not recorded in the log or anywhere beside the entry.
 6. A private entry takes no commit.
-7. Whether the private journal is under version control is the engineer's decision. Neither ask for it nor forbid it.
+7. Whether the private journal is under version control is the operator's decision. Neither ask for it nor forbid it.
 
 ## Moving a private entry
 
-1. A private entry moves to the project journal only on the engineer's command.
+1. A private entry moves to the project journal only on the operator's command.
 2. Move the file into `slasher/local/journal/<username>/` with its filename and content unchanged, and remove it from the private journal.
 3. It is then a project journal entry, committed as `Journal: <subject>` like any other.
 4. Nothing else moves an entry. Do not offer to move one.
@@ -122,7 +122,7 @@ journal = "private"
 
 ## Confirming a move
 
-1. `/journal publish-private` moves a private entry to the project journal only after the engineer confirms it.
+1. `/journal publish-private` moves a private entry to the project journal only after the operator confirms it.
 2. Name the entry and ask, through the selection interface, whether to move it, since the move publishes it to every reader of the repository.
 
 ## Compression
@@ -162,3 +162,4 @@ Changed by Scott Bellware on Sun Nov 15 2026 at 22:09:38 PT
 Changed by Scott Bellware on Sun Nov 15 2026 at 23:44:42 PT
 Changed by Scott Bellware on Sun Nov 15 2026 at 23:54:23 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 13:08:40 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

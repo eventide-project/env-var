@@ -1,6 +1,6 @@
-# A private journal is read only when the engineer commands it
+# A private journal is read only when the operator commands it
 
-**Trigger:** When the engineer commands the private journal read (`/journal read private`, `Read private journal entries`, or `Read private journal`)
+**Trigger:** When the operator commands the private journal read (`/journal read private`, `Read private journal entries`, or `Read private journal`)
 
 **A private journal is not read when a project loads.** The session-start read reaches the project journal and nothing outside the project.
 
@@ -43,3 +43,4 @@ Authored by Scott Bellware on Wed Oct 28 2026 at 15:55:30 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 17:52:32 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 12:58:37 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

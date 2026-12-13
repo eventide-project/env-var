@@ -8,7 +8,7 @@
 
 **Another writer's journal is not read.** A project may hold several, and each is one writer's thinking carried across their own sessions. The agent reads the journal of the writer whose session this is.
 
-**The writer's private journal is not read either.** It is kept outside the project and read only on the engineer's command. See the a-private-journal-is-read-only-on-command rule.
+**The writer's private journal is not read either.** It is kept outside the project and read only on the operator's command. See the a-private-journal-is-read-only-on-command rule.
 
 **One thing under `slasher/local/journal/` is not an entry, and is not read.** `writers.toml` overrides a writer's display name for this project, and carries nothing an entry does.
 
@@ -51,7 +51,7 @@ Reading one writer's journal alone follows from the same thing. An entry carries
 17. Give no summary of it.
 18. Give no count of its entries.
 19. Do not name what the writer was last thinking about.
-20. Do not read the writer's private journal. It is kept outside the project and read only on the engineer's command, per the a-private-journal-is-read-only-on-command rule.
+20. Do not read the writer's private journal. It is kept outside the project and read only on the operator's command, per the a-private-journal-is-read-only-on-command rule.
 
 ## Compression
 
@@ -59,6 +59,7 @@ Reading one writer's journal alone follows from the same thing. An entry carries
 - 2026-10-28, revised: Why points removed, solubility 76 → 73, clarity 0.70 → 0.69; checked: 14 directives, 14 kept, 0 less precise, 0 lost
 - 2026-10-29, merge from master re-checked: 14 directives, 13 kept, 0 less precise, 1 lost, 1 repair
 - 2026-11-20, revised: progression replaces implementation in the record sense, a term swap the engineer settled; not re-checked
+- 2026-12-13, revised: *operator* replaces *engineer*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -105,3 +106,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Wed Oct 28 2026 at 15:55:30 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:11 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

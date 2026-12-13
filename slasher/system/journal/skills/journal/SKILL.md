@@ -5,7 +5,7 @@ argument-hint: "[new | entry | private | read private | list [<timespan>] | publ
 disable-model-invocation: true
 ---
 
-The engineer typed `/journal $ARGUMENTS`.
+The operator typed `/journal $ARGUMENTS`.
 
 1. Load each rule this skill names with the loader. From the project root, run `slasher/system/foundation/load-rules.sh <rule-name>`. Where the project has no `slasher/` directory, run `system/foundation/load-rules.sh <rule-name>`. Follow the rule it prints, and the rules its triggers then name.
 2. Read the first word typed as the subcommand. `read private` is one subcommand. The words after it are its arguments.
