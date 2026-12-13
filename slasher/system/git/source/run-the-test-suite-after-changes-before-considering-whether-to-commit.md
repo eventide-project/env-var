@@ -2,17 +2,17 @@
 
 After making any code change, run the full test suite and confirm it passes **before** considering whether to commit. The suite run is a precondition of the commit decision, not a step taken after deciding to commit. A failing or incomplete suite means there is nothing to weigh — don't reach the question of committing until the suite passes.
 
-**When the agent can tell that it is a good time to commit, it offers the commit through the selection interface.** A good time is a piece of work concluded and the suite passing. The prompt offers to commit and not to commit, and the agent does not commit until the engineer selects it. Where the agent cannot tell, it waits to be asked.
+**When the agent can tell that it is a good time to commit, it offers the commit through the selection interface.** A good time is a piece of work concluded and the suite passing. The prompt offers to commit and not to commit, and the agent does not commit until the operator selects it. Where the agent cannot tell, it waits to be asked.
 
-**As the engineer stated it:** if the agent can know whether it's an appropriate time to commit, then it should prompt with an option to commit.
+**As the operator stated it:** if the agent can know whether it's an appropriate time to commit, then it should prompt with an option to commit.
 
 **The prompt also offers `Snooze this question`.** Selecting it means the agent commits at each good time from then on, without the prompt, for as long as the working tree stays on the branch it was selected on. When the working tree leaves that branch, the prompt returns. The suite still has to pass before each commit.
 
-**The question is never snoozed on `master`.** On `master` the prompt does not offer `Snooze this question`, and every commit there waits for the engineer's selection.
+**The question is never snoozed on `master`.** On `master` the prompt does not offer `Snooze this question`, and every commit there waits for the operator's selection.
 
-**As the engineer stated it:** the prompt should never be able to be snoozed on master.
+**As the operator stated it:** the prompt should never be able to be snoozed on master.
 
-**As the engineer stated it:** an option in the commit prompt should be: Snooze this prompt. That option will cause the agent to commit rather than prompt. Then: "Prompt" is the wrong word. It should say, "Snooze this question".
+**As the operator stated it:** an option in the commit prompt should be: Snooze this prompt. That option will cause the agent to commit rather than prompt. Then: "Prompt" is the wrong word. It should say, "Snooze this question".
 
 **How the suite is run is the project's stack's concern, not this rule's.** What command runs it, and what its output reads when nothing failed, differ by language and test framework. So they are settled where a stack is settled. For a Ruby project that is the `ext/ruby-lang` package's rule on running the suite. This rule fixes only *when* the run happens relative to the commit decision, which holds for any stack.
 
@@ -39,10 +39,10 @@ After making any code change, run the full test suite and confirm it passes **be
 15. Run the full suite before commit anyway.
 16. The commit waits on the suite passing, not on the human's attention.
 17. When the agent can tell it is a good time to commit, a piece of work concluded and the suite passing, it offers the commit through the selection interface: commit, or do not commit.
-18. Commit only when the engineer selects it. Where the agent cannot tell, wait to be asked.
+18. Commit only when the operator selects it. Where the agent cannot tell, wait to be asked.
 19. The prompt also offers `Snooze this question`. Once it is selected, commit at each good time without the prompt, while the working tree stays on the branch it was selected on. The suite still passes before each commit.
 20. When the working tree leaves that branch, offer the prompt again.
-21. On `master`, do not offer `Snooze this question`. Every commit on `master` waits for the engineer's selection.
+21. On `master`, do not offer `Snooze this question`. Every commit on `master` waits for the operator's selection.
 
 ## Compression
 
@@ -53,6 +53,7 @@ After making any code change, run the full test suite and confirm it passes **be
 - 2026-10-29, revised: the commit prompt offers Snooze this question, lasting while the working tree stays on its branch; checked: 18 directives, 17 kept, 1 less precise, 0 lost. Left less precise: the run framed as verification rather than ceremony, a reason the compressed text does not carry. The option's wording was then swapped, a term the engineer settled, so no re-check
 - 2026-10-29, revised: the question is never snoozed on master; checked: 21 directives, 21 kept, 0 less precise, 0 lost
 - 2026-11-15, revised: *conclude* replaces *finish*; not re-checked
+- 2026-12-13, revised: *operator* replaces *engineer*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -93,3 +94,4 @@ Changed by Scott Bellware on Thu Oct 29 2026 at 22:07:48 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 22:54:36 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 22:58:00 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 17:36:24 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

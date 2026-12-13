@@ -2,9 +2,9 @@
 
 **Trigger:** When writing a commit message
 
-The subject of a commit message is **the thing that changed** — the software, or a piece of content such as an article — never the engineer. A commit log is a record of the changes made to the project and their effects, not an account of what the engineer did. So the first line leads with *the thing that changed and its new state*, stated as a fact in passive voice and indicative mood.
+The subject of a commit message is **the thing that changed** — the software, or a piece of content such as an article — never the operator. A commit log is a record of the changes made to the project and their effects, not an account of what the operator did. So the first line leads with *the thing that changed and its new state*, stated as a fact in passive voice and indicative mood.
 
-Engineers gravitate toward recounting their exploits — "Fixed the parser", "Added the tests", "Refactored the module". A leading verb, whether an imperative ("Fix…") or a past-tense report ("Fixed…"), puts the engineer's work first. The subject must put the thing that changed first.
+Operators gravitate toward recounting their exploits — "Fixed the parser", "Added the tests", "Refactored the module". A leading verb, whether an imperative ("Fix…") or a past-tense report ("Fixed…"), puts the operator's work first. The subject must put the thing that changed first.
 
 - **State the change, don't narrate the work.** "Widget reconciliation is corrected" — not "Fix widget reconciliation" and not "Fixed widget reconciliation".
 - **"is corrected"** for a defect. **"is clarified"** for a refactor or readability change.
@@ -17,14 +17,14 @@ Engineers gravitate toward recounting their exploits — "Fixed the parser", "Ad
 
 **The two rules pull against each other, and that is the point.** Naming the thing that changed and then its new state costs words a leading verb would not. Where the subject will not fit, the answer is to split the commit rather than to drop the subject and lead with a verb.
 
-**Why:** the log records the history of the project: its software, and its content where it has any. It is scanned rather than read. Leading with the changed thing rather than the engineer's action is truer to what the log is for, and easier to review. It is the Eventide house style, and it composes with the commit-wording rule — "Task 9 is done" already states the fact, thing-first.
+**Why:** the log records the history of the project: its software, and its content where it has any. It is scanned rather than read. Leading with the changed thing rather than the operator's action is truer to what the log is for, and easier to review. It is the Eventide house style, and it composes with the commit-wording rule — "Task 9 is done" already states the fact, thing-first.
 
-**How to apply:** name the software or the content that changed, then state its new state in passive, indicative voice, subject leading. Never lead with a verb, because a verb puts the engineer's work ahead of the thing that changed. That is imperative and past tense alike.
+**How to apply:** name the software or the content that changed, then state its new state in passive, indicative voice, subject leading. Never lead with a verb, because a verb puts the operator's work ahead of the thing that changed. That is imperative and past tense alike.
 
 ## Compressed
 
-1. The subject of a commit message is **the thing that changed**: the software, or a piece of content such as an article. It is never the engineer.
-2. The log records changes to the project and their effects. It is not an account of what the engineer did.
+1. The subject of a commit message is **the thing that changed**: the software, or a piece of content such as an article. It is never the operator.
+2. The log records changes to the project and their effects. It is not an account of what the operator did.
 3. The first line leads with the thing that changed and its new state.
 4. State it as a fact, in passive voice and indicative mood.
 5. **State the change, don't narrate the work.** "Widget reconciliation is corrected" — not "Fix widget reconciliation" and not "Fixed widget reconciliation".
@@ -48,6 +48,7 @@ Engineers gravitate toward recounting their exploits — "Fixed the parser", "Ad
 - 2026-10-24, revised: written as a numbered list; checked twice, every directive kept
 - 2026-10-28, revised: Why points removed, solubility 81 → 79, clarity 0.72 → 0.75; checked: 13 directives, 13 kept, 0 less precise, 0 lost
 - 2026-11-20, revised: the subject is the thing that changed, the software or content, which the engineer accepted; checked: 17 directives, 17 kept, 0 less precise, 0 lost
+- 2026-12-13, revised: *operator* replaces *engineer*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -88,3 +89,4 @@ Changed by Scott Bellware on Sun Oct 25 2026 at 16:24:09 PT
 Changed by Scott Bellware on Sun Oct 25 2026 at 16:24:14 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 12:21:16 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

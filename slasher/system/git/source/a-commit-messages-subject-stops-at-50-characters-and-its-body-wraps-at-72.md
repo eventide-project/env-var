@@ -24,7 +24,7 @@
 
 ## What still governs the subject
 
-**The write-subject-first-commit-messages rule is unchanged.** The subject is the software and never the engineer, stated as a fact in passive voice and indicative mood. The a-commit-message-states-that-a-task-is-done-never-that-it-is-marked-done rule is unchanged too.
+**The write-subject-first-commit-messages rule is unchanged.** The subject is the software and never the operator, stated as a fact in passive voice and indicative mood. The a-commit-message-states-that-a-task-is-done-never-that-it-is-marked-done rule is unchanged too.
 
 **Those rules push length up, and that tension is real.** Naming the software and then its new state costs words that a leading verb would not. It is accepted: the limit is a budget the subject is written within, not a licence to drop the subject and lead with a verb.
 
@@ -67,7 +67,7 @@ Wrapping the body in the message itself rather than leaving it to the terminal k
 ## What still governs the subject
 
 1. The write-subject-first-commit-messages rule is unchanged.
-2. The subject is the software, never the engineer.
+2. The subject is the software, never the operator.
 3. The subject is a fact stated in passive voice and indicative mood.
 4. The a-commit-message-states-that-a-task-is-done-never-that-it-is-marked-done rule is unchanged too.
 5. Those rules push length up, and that is accepted.
@@ -120,3 +120,4 @@ Changed by Scott Bellware on Sun Oct 25 2026 at 16:24:35 PT
 Changed by Scott Bellware on Mon Oct 26 2026 at 19:02:14 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

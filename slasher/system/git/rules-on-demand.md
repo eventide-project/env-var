@@ -50,7 +50,7 @@ Trigger: When writing a commit message
 ## What still governs the subject
 
 1. The write-subject-first-commit-messages rule is unchanged.
-2. The subject is the software, never the engineer.
+2. The subject is the software, never the operator.
 3. The subject is a fact stated in passive voice and indicative mood.
 4. The a-commit-message-states-that-a-task-is-done-never-that-it-is-marked-done rule is unchanged too.
 5. Those rules push length up, and that is accepted.
@@ -68,9 +68,9 @@ Trigger: When writing a commit message
 
 Source: system/git/source/a-commits-sha-refers-to-the-work-the-commit-carries.md
 
-Trigger: When the engineer gives a commit SHA
+Trigger: When the operator gives a commit SHA
 
-1. A commit SHA from the engineer asks about the work the commit carries.
+1. A commit SHA from the operator asks about the work the commit carries.
 2. That work is the item, the progression, the rule, or the code change.
 3. The SHA does not ask about the commit's mechanics.
 4. The mechanics are the commit's message, its file list, its diff statistics, and the log entry that came with it.
@@ -105,7 +105,7 @@ BRANCH SWITCHED
 ```
 
 3. Print it on every switch.
-4. Print it when the engineer asked for the switch.
+4. Print it when the operator asked for the switch.
 5. Print it when the switch was made to reach a file.
 6. Print it when the switch goes back to the branch the session started on.
 7. Print it before reporting anything else about the work.
@@ -153,13 +153,13 @@ Trigger: When creating a commit
 
 Source: system/git/source/commit-and-push-commits-the-work-then-pushes-the-current-branch.md
 
-Trigger: When the engineer types `/commit-and-push` or `/cp`
+Trigger: When the operator types `/commit-and-push` or `/cp`
 
-**Trigger:** When the engineer types `/commit-and-push` or `/cp`
+**Trigger:** When the operator types `/commit-and-push` or `/cp`
 
-**As the engineer stated it:** Commit and push command and shortcut
+**As the operator stated it:** Commit and push command and shortcut
 
-**`/commit-and-push` commits the work, then pushes the current branch.** `/cp` is its shortcut alias, and does exactly what it does. Typing it is the engineer's request for both the commit and the push. Do not ask again whether to commit or whether to push. This holds on `master` too, since the engineer typed the request.
+**`/commit-and-push` commits the work, then pushes the current branch.** `/cp` is its shortcut alias, and does exactly what it does. Typing it is the operator's request for both the commit and the push. Do not ask again whether to commit or whether to push. This holds on `master` too, since the operator typed the request.
 
 **The automated suite runs first.** Run it as the run-the-test-suite-after-changes-before-considering-whether-to-commit rule says. Where anything fails or is aborted, say so, and commit nothing and push nothing.
 
@@ -175,7 +175,7 @@ Trigger: When the engineer types `/commit-and-push` or `/cp`
 
 **`/commit-and-push` is in the PUSH command domain.** `/push help` prints its help. `/commit-and-push help` and `/cp help` say that the command takes no `help`, name `/push help`, and do nothing more.
 
-**Why:** the engineer often ends a piece of work with a commit and a push, in that order. One command for both saves a step, and keeps the suite run and the commit-message rules in front of the push.
+**Why:** the operator often ends a piece of work with a commit and a push, in that order. One command for both saves a step, and keeps the suite run and the commit-message rules in front of the push.
 
 **How to apply:** on `/commit-and-push` or `/cp`, run the automated suite, commit the working tree's changes, and push the current branch. Ask only about changes the session did not make.
 
@@ -183,13 +183,13 @@ Trigger: When the engineer types `/commit-and-push` or `/cp`
 
 Source: system/git/source/commit-commits-the-work-on-the-current-branch.md
 
-Trigger: When the engineer types `/commit` or `/c`
+Trigger: When the operator types `/commit` or `/c`
 
-**Trigger:** When the engineer types `/commit` or `/c`
+**Trigger:** When the operator types `/commit` or `/c`
 
-**As the engineer stated it:** Add a "/commit" command with "/c" alias.
+**As the operator stated it:** Add a "/commit" command with "/c" alias.
 
-**`/commit` commits the working tree's changes on the current branch, and pushes nothing.** `/c` is its shortcut alias, and does exactly what it does. Typing it is the engineer's request for the commit. Do not ask again whether to commit. This holds on `master` too, since the engineer typed the request.
+**`/commit` commits the working tree's changes on the current branch, and pushes nothing.** `/c` is its shortcut alias, and does exactly what it does. Typing it is the operator's request for the commit. Do not ask again whether to commit. This holds on `master` too, since the operator typed the request.
 
 **The automated suite runs first.** Run it as the run-the-test-suite-after-changes-before-considering-whether-to-commit rule says. Where anything fails or is aborted, say so, and commit nothing.
 
@@ -205,7 +205,7 @@ Trigger: When the engineer types `/commit` or `/c`
 
 **`/commit` is in the PUSH command domain.** `/push help` prints its help. `/commit help` and `/c help` say that the command takes no `help`, name `/push help`, and do nothing more.
 
-**Why:** the engineer commits work many times a day without pushing it. One command with one meaning removes the question of whether to commit, and keeps the suite run and the commit-message rules in front of the commit.
+**Why:** the operator commits work many times a day without pushing it. One command with one meaning removes the question of whether to commit, and keeps the suite run and the commit-message rules in front of the commit.
 
 **How to apply:** on `/commit` or `/c`, run the automated suite, and commit the working tree's changes on the current branch. Ask only about changes the session did not make. Push nothing.
 
@@ -213,12 +213,12 @@ Trigger: When the engineer types `/commit` or `/c`
 
 Source: system/git/source/push-pushes-the-current-branch-to-its-remote.md
 
-Trigger: When the engineer types `/push` or `/p`
+Trigger: When the operator types `/push` or `/p`
 
-**Trigger:** When the engineer types `/push` or `/p`
+**Trigger:** When the operator types `/push` or `/p`
 
 1. `/push` pushes the branch the working tree is on to its upstream branch on the remote. `/p` is its alias, and does exactly what it does.
-2. Typing `/push` is the engineer's request for the push. Do not ask again whether to push.
+2. Typing `/push` is the operator's request for the push. Do not ask again whether to push.
 3. Push only the current branch. Push no other branch and no tag.
 4. Where the branch has no upstream branch, push it to `origin` under its own name, and set that as its upstream. Say that the branch is now on the remote.
 5. Where the repository has no remote, say so, and push nothing.
@@ -227,17 +227,17 @@ Trigger: When the engineer types `/push` or `/p`
 
 ## A refused push
 
-1. Never force a push. A force-push is made only where another rule calls for it and the engineer selects it.
+1. Never force a push. A force-push is made only where another rule calls for it and the operator selects it.
 2. Where the remote refuses the push, as when it holds commits the branch does not, say so, and stop.
-3. Do not pull, merge, or rebase to make the push go through. Say what the remote holds that the branch does not, and wait for the engineer.
+3. Do not pull, merge, or rebase to make the push go through. Say what the remote holds that the branch does not, and wait for the operator.
 
 ## The report
 
 1. Report the push in one line: the branch, the remote, and the range of commits pushed, as `master` pushed to `origin`, `599bae8b..e3ab6817`.
 
-**Why:** the engineer asks for a push many times a day, and the word *push* is a request the agent can read wrongly: which branch, whether to force, whether to pull first. One command with one meaning removes the doubt, and the shortcut makes it quick to type. A push publishes work to every reader of the remote, so the command does only what it says, and a refused push stops rather than being made to go through.
+**Why:** the operator asks for a push many times a day, and the word *push* is a request the agent can read wrongly: which branch, whether to force, whether to pull first. One command with one meaning removes the doubt, and the shortcut makes it quick to type. A push publishes work to every reader of the remote, so the command does only what it says, and a refused push stops rather than being made to go through.
 
-**How to apply:** when the engineer types `/push` or `/p`, push the current branch to its upstream, set one where there is none, never force, and report the result in one line.
+**How to apply:** when the operator types `/push` or `/p`, push the current branch to its upstream, set one where there is none, never force, and report the result in one line.
 
 # Write subject-first commit messages
 
@@ -245,8 +245,8 @@ Source: system/git/source/write-subject-first-commit-messages.md
 
 Trigger: When writing a commit message
 
-1. The subject of a commit message is **the thing that changed**: the software, or a piece of content such as an article. It is never the engineer.
-2. The log records changes to the project and their effects. It is not an account of what the engineer did.
+1. The subject of a commit message is **the thing that changed**: the software, or a piece of content such as an article. It is never the operator.
+2. The log records changes to the project and their effects. It is not an account of what the operator did.
 3. The first line leads with the thing that changed and its new state.
 4. State it as a fact, in passive voice and indicative mood.
 5. **State the change, don't narrate the work.** "Widget reconciliation is corrected" — not "Fix widget reconciliation" and not "Fixed widget reconciliation".

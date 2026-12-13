@@ -1,8 +1,8 @@
 # A commit's SHA refers to the work the commit carries
 
-**Trigger:** When the engineer gives a commit SHA
+**Trigger:** When the operator gives a commit SHA
 
-**When the engineer names a commit by its SHA, they are asking about the substance the commit carries.** That is the item, the progression, the rule, or the change to the code. They are not asking about the commit's own mechanics — its message, its file list, its diff statistics, or the log entry that travelled with it.
+**When the operator names a commit by its SHA, they are asking about the substance the commit carries.** That is the item, the progression, the rule, or the change to the code. They are not asking about the commit's own mechanics — its message, its file list, its diff statistics, or the log entry that travelled with it.
 
 **Answer from what the commit added or changed.** Where it carries an item, a progression record, or a rule, read that file and answer from its content. Where it changes code, answer from what the code now does. The SHA is the handle nearest to hand for a piece of work, and it is used because it is unambiguous rather than because the commit object is the subject.
 
@@ -16,9 +16,9 @@
 
 **Where it is genuinely unclear, ask.** A SHA in a sentence with no verb — just the SHA — is the ordinary case this rule governs, and the substance is what to give.
 
-**Why:** a SHA is the shortest unambiguous name for a piece of work, so it is what an engineer reaches for when they want to talk about that work. Answering with the commit's own bookkeeping answers a question nobody asked, and it costs a second turn to get to the one that was.
+**Why:** a SHA is the shortest unambiguous name for a piece of work, so it is what an operator reaches for when they want to talk about that work. Answering with the commit's own bookkeeping answers a question nobody asked, and it costs a second turn to get to the one that was.
 
-The failure is easy to miss because the answer is correct. A file list and a commit message are true statements about the SHA. They are simply about the wrong thing, and the engineer has to ask again in different words.
+The failure is easy to miss because the answer is correct. A file list and a commit message are true statements about the SHA. They are simply about the wrong thing, and the operator has to ask again in different words.
 
 **How to apply:** when a SHA appears in a question, read what the commit introduced and answer from that. Open the files it added or changed rather than reporting their names.
 
@@ -26,7 +26,7 @@ Give the message, the stat, or the log entry when the question is about the comm
 
 ## Compressed
 
-1. A commit SHA from the engineer asks about the work the commit carries.
+1. A commit SHA from the operator asks about the work the commit carries.
 2. That work is the item, the progression, the rule, or the code change.
 3. The SHA does not ask about the commit's mechanics.
 4. The mechanics are the commit's message, its file list, its diff statistics, and the log entry that came with it.
@@ -46,6 +46,7 @@ Give the message, the stat, or the log entry when the question is about the comm
 - 2026-10-24, revised: written as a numbered list; checked twice, every directive kept
 - 2026-10-28, revised: Why points removed, solubility 79 → 89, clarity 0.67 → 0.92; checked: 9 directives, 8 kept, 1 less precise, 0 lost
 - 2026-11-20, revised: progression replaces implementation in the record sense, a term swap the engineer settled; not re-checked
+- 2026-12-13, revised: *operator* replaces *engineer*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -72,3 +73,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 14:38:01 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:14 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

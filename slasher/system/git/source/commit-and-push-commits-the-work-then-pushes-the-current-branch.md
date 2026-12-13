@@ -1,10 +1,10 @@
 # Commit-and-push commits the work, then pushes the current branch
 
-**Trigger:** When the engineer types `/commit-and-push` or `/cp`
+**Trigger:** When the operator types `/commit-and-push` or `/cp`
 
-**As the engineer stated it:** Commit and push command and shortcut
+**As the operator stated it:** Commit and push command and shortcut
 
-**`/commit-and-push` commits the work, then pushes the current branch.** `/cp` is its shortcut alias, and does exactly what it does. Typing it is the engineer's request for both the commit and the push. Do not ask again whether to commit or whether to push. This holds on `master` too, since the engineer typed the request.
+**`/commit-and-push` commits the work, then pushes the current branch.** `/cp` is its shortcut alias, and does exactly what it does. Typing it is the operator's request for both the commit and the push. Do not ask again whether to commit or whether to push. This holds on `master` too, since the operator typed the request.
 
 **The automated suite runs first.** Run it as the run-the-test-suite-after-changes-before-considering-whether-to-commit rule says. Where anything fails or is aborted, say so, and commit nothing and push nothing.
 
@@ -20,7 +20,7 @@
 
 **`/commit-and-push` is in the PUSH command domain.** `/push help` prints its help. `/commit-and-push help` and `/cp help` say that the command takes no `help`, name `/push help`, and do nothing more.
 
-**Why:** the engineer often ends a piece of work with a commit and a push, in that order. One command for both saves a step, and keeps the suite run and the commit-message rules in front of the push.
+**Why:** the operator often ends a piece of work with a commit and a push, in that order. One command for both saves a step, and keeps the suite run and the commit-message rules in front of the push.
 
 **How to apply:** on `/commit-and-push` or `/cp`, run the automated suite, commit the working tree's changes, and push the current branch. Ask only about changes the session did not make.
 
@@ -34,3 +34,4 @@ Related:
 
 Authored by Scott Bellware on Sun Nov 15 2026 at 16:09:35 PT
 Changed by Scott Bellware on Thu Nov 19 2026 at 16:38:32 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT
