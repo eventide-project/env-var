@@ -35,11 +35,11 @@ end
 12. When flattening an over-nested test, flatten only where there is no code between the context and the `test`, so the context holds nothing but the test.
 13. Do not flatten a context that is a leading `When …` condition.
 14. This is how the tests the agent writes are shaped. It is not a ban on a context that holds only a test.
-15. Where the agent finds such a context, in a test it reads or is asked to change, it does not flatten it on its own. It warns the engineer instead.
+15. Where the agent finds such a context, in a test it reads or is asked to change, it does not flatten it on its own. It warns the operator instead.
 16. The warning names the file and the context. It says that the context holds only a test, whose name could sit on the test.
 17. The warning offers two choices: flatten the context, or suppress these warnings from then on.
 18. Several such contexts found in one turn take one warning.
-19. Flatten only on the engineer's choice.
+19. Flatten only on the operator's choice.
 20. On the choice to suppress, write `local/rules/<timestamp>-a-lone-test-context-is-not-warned-about.md`. It says that this project gives no warning of a context that holds only a test.
 21. Local rules are read at every session start, so the suppression holds from then on. Deleting the file restores the warnings.
 22. Where that local rule exists, give no warning. The tests the agent writes still take this rule's shape.
@@ -441,13 +441,13 @@ Trigger: When the user asks for a test report, as with `/test report` or `/test-
 
 Source: system/testing/source/a-test-run-asked-for-runs-the-automated-suite-or-the-interactive-test-named.md
 
-Trigger: When the engineer asks for a test run, as with `/test` or `/test interactive`
+Trigger: When the operator asks for a test run, as with `/test` or `/test interactive`
 
 1. `/test` runs the automated suite, every test under `test/automated/`, by the command the project's stack sets. Skip a file whose name begins with an underscore.
 2. Report the automated tests passing or failing, never *the tests*. Where there are interactive tests, say they were not run. Report a failure with the test that failed and what it reported.
 3. `/test interactive <test>` runs the one interactive test named, from `test/interactive/`. With none named, list them through the selection interface and ask which to run.
-4. Run an interactive test only when the engineer asks for it. No other command runs one.
-5. Report what an interactive test brought back. The engineer judges whether it passed.
+4. Run an interactive test only when the operator asks for it. No other command runs one.
+5. Report what an interactive test brought back. The operator judges whether it passed.
 6. `/test report` and `/test tree` run the test-report and test-tree commands. `/test-report` and `/test-tree` are their aliases.
 7. With no automated suite, `/test` runs nothing, and says the project has no automated tests. That is not a failure.
 

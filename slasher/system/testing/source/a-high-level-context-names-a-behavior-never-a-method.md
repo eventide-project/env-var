@@ -10,7 +10,7 @@ A test's high-level context is expressed in terms of a **behavior**. A method na
 
 ## The requirement is firm at the top and relaxes with depth
 
-**As the engineer stated it:** the rule applies more vigorously at higher-level contexts, and is more permissive in deeper contexts that begin to describe implementation elements. Ideally, contexts describe behavior, but deeper contexts may be more permissive.
+**As the operator stated it:** the rule applies more vigorously at higher-level contexts, and is more permissive in deeper contexts that begin to describe implementation elements. Ideally, contexts describe behavior, but deeper contexts may be more permissive.
 
 **The higher a context sits, the more firmly it names a behavior.** The unit's own context and the contexts directly under it are what a reader meets first, and they decide what the reader takes the test to be about. A method name there is the case this rule exists to stop.
 
@@ -98,3 +98,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 18:11:22 PT
 Changed by Scott Bellware on Mon Oct 26 2026 at 18:23:08 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 20:06:23 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT

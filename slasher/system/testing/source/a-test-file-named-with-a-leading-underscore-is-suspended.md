@@ -22,9 +22,9 @@
 
 **A dot-prefixed name would be self-excluding and is deliberately not used.** It hides the file from an ordinary directory listing and from most editors' file trees, which is the opposite of what a paused test wants: visible, and passed over.
 
-**Why:** a test that cannot pass right now has two bad remedies and one good one. Deleting it loses the work and the intent. Leaving it in the suite makes every run report a failure the engineer has already accounted for, which is how a suite stops being read — an expected red teaches nothing and hides the next real one.
+**Why:** a test that cannot pass right now has two bad remedies and one good one. Deleting it loses the work and the intent. Leaving it in the suite makes every run report a failure the operator has already accounted for, which is how a suite stops being read — an expected red teaches nothing and hides the next real one.
 
-Renaming keeps the file, keeps it visible, and takes it out of the report. What it costs is that a suspended test is invisible to the pass count, so a file can stay suspended indefinitely with nothing announcing it. That is accepted: the name is in the directory listing, where an engineer looking at the suite meets it.
+Renaming keeps the file, keeps it visible, and takes it out of the report. What it costs is that a suspended test is invisible to the pass count, so a file can stay suspended indefinitely with nothing announcing it. That is accepted: the name is in the directory listing, where an operator looking at the suite meets it.
 
 **How to apply:** to suspend a test, rename its file with a leading underscore. Change nothing inside it. To take it back, remove the underscore.
 
@@ -99,3 +99,4 @@ Changed by Scott Bellware on Mon Oct 26 2026 at 15:03:07 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 21:42:16 PT
+Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT
