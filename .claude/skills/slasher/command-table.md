@@ -37,11 +37,11 @@
 | `/commit, /c` | Commits the work on the current branch, and pushes nothing. |
 | `/commit-and-push, /cp` | Commits the work, then pushes the current branch. |
 | `/projects` | Lists the Slasher projects registered on this machine. The list helps move ideas, new patterns, and corrections into other projects. |
-| `/release` | Presents the candidates for a package's next version, for the engineer to choose. |
+| `/release` | Presents the candidates for a package's next version, for the operator to choose. |
 | `/package` | These commands manage the installed packages: which are active, updating them, and installing Slasher. |
 | `/packages` | These commands list the installed packages, update them, and act on one package. |
 | `/language` | These commands work on language: reserving a word, ETE, Slasher's implementation of STE and its extensions, and clarifying language, often the agent's. |
-| `/clarify, /?` | Explain the previous answer again using what the agent knows of the engineer's understanding |
+| `/clarify, /?` | Explain the previous answer again using what the agent knows of the operator's understanding |
 | `/pros-and-cons, /??` | Give each option of the agent's last question with its pros and cons |
 | `/ask-again, /aa` | Repeat the agent's previous multiple-choice question |
 | `/estimate-confidence, /%` | The agent's confidence of proceeding unattended from where the work stands |

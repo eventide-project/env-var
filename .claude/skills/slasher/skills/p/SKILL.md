@@ -5,7 +5,7 @@ argument-hint: "[help]"
 disable-model-invocation: true
 ---
 
-The engineer typed `/p $ARGUMENTS`. `/p` is an alias of `/push`, and does exactly what it does.
+The operator typed `/p $ARGUMENTS`. `/p` is an alias of `/push`, and does exactly what it does.
 
 1. Where the first word is `help`, print the text of `help.md` in the `push` skill's directory, beside this skill's, and do nothing more.
 2. Where any other words were typed, say that this command takes none but `help`, and push nothing.

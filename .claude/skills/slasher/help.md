@@ -473,7 +473,7 @@ PROJECTS
 
 RELEASE
   This command presents the candidates for a package's next version, for the
-  engineer to choose.
+  operator to choose.
 
   /release                         Choose the next version
   /release help                    Print this command's help
@@ -516,7 +516,7 @@ LANGUAGE
   agent's.
 
   /clarify                         Explain the previous answer again using
-                                   what the agent knows of the engineer's
+                                   what the agent knows of the operator's
                                    understanding
   /?                               An alias of /clarify
   /expand                          Expand the previous answer
