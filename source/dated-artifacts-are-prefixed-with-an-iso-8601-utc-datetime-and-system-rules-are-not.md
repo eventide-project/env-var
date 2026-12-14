@@ -4,14 +4,14 @@
 
 The datetime prefix marks a **dated artifact** — something a project accrues over time, ordered by when it was made. These take it:
 
-- The **working-state** directories: the contemporaneous, historical records under `logs/` — the log (`logs/log/`), `logs/loops/`, and `logs/work-sessions/` — and the work-artifact directories `items/`, `progressions/`, and `migration/`.
+- The **working-state** directories: the contemporaneous, historical records under `logs/` — the log (`logs/log/`), `logs/loops/`, and `logs/work-sessions/` — and the work-artifact directories `items/`, `implementations/`, and `migration/`.
 - A Slasher project's **own local rules** — the rules that project adds to its `slasher/local/rules/`. A local rule is a dated decision in that project's history.
 
 The prefix is an **ISO 8601 datetime normalized to UTC**, followed by a dash-separated, lower-case name and `.md`.
 
 **Format:** `YYYY-MM-DDTHH-MM-SSZ-<name>.md`. The date and time are joined by `T`, and the trailing `Z` marks UTC. The time's colons are written as dashes for filesystem safety, as in `2026-07-01T20-40-00Z-some-name.md`. The prefix is the iso-full format in UTC, under the dates-and-times-are-written-in-named-formats rule. The name is dash-separated and lower-case.
 
-**The name carries no state.** An item's or a progression record's name is the prefix and a dash-separated, lower-case name, with nothing after it. See the a-records-file-name-carries-no-state rule.
+**The name carries no state.** An item's or an implementation record's name is the prefix and a dash-separated, lower-case name, with nothing after it. See the a-records-file-name-carries-no-state rule.
 
 **System rules do not take the prefix.** A rule in a distributed package (`foundation`, `language`, `testing`, …) is named by a dash-separated, lower-case name alone — `write-subject-first-commit-messages.md`, not `2026-…-subject-first-commit-messages.md`. A system rule is a curated, durable convention identified by *what it says*, not by when it was written. A datetime on it is noise and buries the rule's name.
 
@@ -30,7 +30,7 @@ That is the distinction between the two kinds of rule: a **system rule** ships i
 ## What takes the prefix
 1. A dated artifact takes the datetime prefix. A dated artifact is something a project accrues over time, ordered by when it was made.
 2. The contemporaneous, historical records under `logs/` take it: the log (`logs/log/`), `logs/loops/`, and `logs/work-sessions/`.
-3. The work-artifact directories `items/`, `progressions/`, and `migration/` take it.
+3. The work-artifact directories `items/`, `implementations/`, and `migration/` take it.
 4. A Slasher project's own local rules, the ones it adds to its `slasher/local/rules/`, take it. A local rule is a dated decision in that project's history.
 5. Prefix every new working-state artifact with the full `YYYY-MM-DDTHH-MM-SSZ-` UTC datetime.
 6. Prefix every local rule a project adds the same way.
@@ -110,3 +110,4 @@ Changed by Scott Bellware on Sun Nov 15 2026 at 23:44:42 PT
 Changed by Scott Bellware on Mon Nov 16 2026 at 18:36:15 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:14 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 13:01:15 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT

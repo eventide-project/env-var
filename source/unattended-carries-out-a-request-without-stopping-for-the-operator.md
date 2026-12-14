@@ -12,7 +12,7 @@
 
 **A commit on `master` and a push still wait for the operator.** The agent puts each one through the selection interface, as it would without the command. A commit on `master` lands where every reader reads, and a push sends the work outside the machine.
 
-**The request decides where the work is done.** Where the request names a feature to build, the agent starts a feature for it. Where it names an item to start or do, without naming a kind, the agent starts an implementation for it, as the the-items-directory-holds-one-file-per-item rule says. The progression runs unattended, and the agent chooses its working location, and records it as its own selection. It states no forecast unless the operator gave one in the request. The verdict question at its end still waits for the operator, since a verdict is the operator's declaration. Otherwise the agent works where the working tree already is, and creates no branch.
+**The request decides where the work is done.** Where the request names a feature to build, the agent starts a feature for it. Where it names an item to start or do, without naming a kind, the agent starts an implementation for it, as the the-items-directory-holds-one-file-per-item rule says. The implementation runs unattended, and the agent chooses its working location, and records it as its own selection. It states no forecast unless the operator gave one in the request. The verdict question at its end still waits for the operator, since a verdict is the operator's declaration. Otherwise the agent works where the working tree already is, and creates no branch.
 
 **It holds for the one request.** When the request is done, the next prompt is attended again, unless it too begins with `/unattended`.
 
@@ -49,7 +49,7 @@ Until Sun Nov 8 2026 the agent chose whether an unattended feature reached a ver
 Related:
 
 - the `design-by-efferent` package's attended-or-unattended-is-chosen-when-the-work-is-started rule — the plan's form, and unattended work in a feature
-- the a-progression-runs-on-a-branch-to-a-declared-end rule — a feature's start, which the agent decides here
+- the an-implementation-runs-on-a-branch-to-a-declared-end rule — a feature's start, which the agent decides here
 - the `git` package's run-the-test-suite-after-changes-before-considering-whether-to-commit rule — the commit on `master` that still waits
 - the present-every-prompt-to-the-operator-through-the-selection-ui rule — the prompts the agent decides instead of putting
 
@@ -62,3 +62,4 @@ Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 12:38:10 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 18:14:21 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:20:30 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT

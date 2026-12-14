@@ -18,10 +18,11 @@ Related:
 
 - the a-projects-binding-rules-are-recorded-in-its-packages-and-its-local-rules-directory rule — what the local directory holds
 - the a-project-does-not-name-its-downstream-consumers-in-its-own-files rule — the per-machine configuration outside the repository
-- the a-progression-runs-on-a-branch-to-a-declared-end rule — where a record is first written, which a relocated directory changes
+- the an-implementation-runs-on-a-branch-to-a-declared-end rule — where a record is first written, which a relocated directory changes
 
 ---
 
 Authored by Scott Bellware on Mon Nov 16 2026 at 20:50:16 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT

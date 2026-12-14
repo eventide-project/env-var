@@ -26,11 +26,11 @@
 
 ## Brainstorming into a record
 
-**`/brainstorm into <record>` starts brainstorming with an existing record as the destination.** The record is an item or a progression record. The words after `into` name it as `/open` names a record: by its ordinal from the list of records printed last, as `i3` or `pA`, by its file name prefix, by its path, or by words from its title. Where the words match more than one record, ask which through the selection interface.
+**`/brainstorm into <record>` starts brainstorming with an existing record as the destination.** The record is an item or an implementation record. The words after `into` name it as `/open` names a record: by its ordinal from the list of records printed last, as `i3` or `pA`, by its file name prefix, by its path, or by words from its title. Where the words match more than one record, ask which through the selection interface.
 
 **As the operator stated it:** An argument to "/brainstorm [<record>]"
 
-**A record that has concluded is not named.** An item can be named where its state is Open, Active, Recorded, or Progression, and a progression record where its state is Open, Active, or Suspended. Where the words name no record, or a record in any other state, say so, and start nothing.
+**A record that has concluded is not named.** An item can be named where its state is Open, Active, Recorded, or Implementation, and an implementation record where its state is Open, Active, or Suspended. Where the words name no record, or a record in any other state, say so, and start nothing.
 
 **At the end, the reframed points are added at the end of the record's body**, below everything the record already holds and above its provenance footer. They sit under a heading `## Brainstorm`, followed by the date in the date format, as `## Brainstorm, Sat Dec 5 2026`. The operator's own words follow the reframed version, as they do in a new item. The record keeps its state. Its footer takes a `Changed by` line, and the addition takes no log entry, since no state changes and nothing is settled. The collection file is renamed for the record: its own prefix, then the record's name.
 
@@ -76,8 +76,8 @@
 10. `/brainstorm suspend` stops recording without ending. Do not reframe the points or write an item. Leave the collection file as it is, named by its prefix alone. Answer what is said after it as ordinary conversation.
 11. `/brainstorm <text>` starts a brainstorm, records the text word for word as its one point, and ends it, in one reply. The end is the one `/brainstorm end` makes.
 12. `/brainstorm <kind> <text>` does the same into a new item of that kind. A first word that is a kind or a subcommand keeps that meaning, and the text is the words after the kind. `start`, `end`, `suspend`, `resume`, and `help` take no text.
-13. `/brainstorm into <record>` settles the destination at the start: an existing item or progression record, named as `/open` names one. Where the words match more than one record, ask which through the selection interface.
-14. Name no concluded record. An item must be Open, Active, Recorded, or Progression, and a progression record Open, Active, or Suspended. Where the words name no record, or a record in any other state, say so, and start nothing.
+13. `/brainstorm into <record>` settles the destination at the start: an existing item or implementation record, named as `/open` names one. Where the words match more than one record, ask which through the selection interface.
+14. Name no concluded record. An item must be Open, Active, Recorded, or Implementation, and an implementation record Open, Active, or Suspended. Where the words name no record, or a record in any other state, say so, and start nothing.
 15. At the end, add the reframed version, then the operator's words, at the end of the record's body, above its footer, under `## Brainstorm, <date>`, as `## Brainstorm, Sat Dec 5 2026`. The record keeps its state. Add a `Changed by` line, and write no log entry. Rename the collection file: its prefix, then the record's name.
 16. `into` takes no text and no kind.
 17. At the next end of a resumed `into` brainstorm, add the new reframed version in the record after the earlier one, under its own heading, and leave the earlier one in the record as written.
@@ -94,6 +94,7 @@
 - 2026-11-14, revised: `/brainstorm start` replaces `/brainstorm begin`, and *start* replaces *begin*; not re-checked
 - 2026-11-18, revised: `/brainstorm <text>` and `/brainstorm <kind> <text>` brainstorm one line, in one reply; checked by a fresh lister and a fresh checker: 45 directives, 43 kept, 2 less precise, 0 lost. Left less precise: point 5 names the `[brainstorm]` tag and not the brainstorm kind, as before, since the items rule creates an item as a kind by its tag
 - 2026-12-05, revised: `/brainstorm into <record>` brainstorms into an existing item or progression record; checked by a fresh lister and a fresh checker: 75 directives, 71 kept, 4 less precise, 0 lost, 3 repairs: the selection interface for a record matched more than once, a record in a state not named, and a resumed brainstorm's addition tied to `into` and the record; re-checked: 75 directives, 75 kept, 0 less precise, 0 lost
+- 2026-12-14, revised: *implementation* replaces *progression*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -120,7 +121,7 @@ Related:
 - the the-items-directory-holds-one-file-per-item rule — the items brainstorming writes to
 - the dated-artifacts-are-prefixed-with-an-iso-8601-utc-datetime-and-system-rules-are-not rule — the collection file's prefix
 - the the-open-command-opens-a-named-record-in-its-default-application rule — how `into` names a record
-- the the-progressions-directory-holds-one-record-per-progression rule — the progression records `into` writes to
+- the the-implementations-directory-holds-one-record-per-implementation rule — the implementation records `into` writes to
 - the dates-and-times-are-written-in-named-formats rule — the date in the `## Brainstorm` heading
 
 ---
@@ -137,3 +138,4 @@ Changed by Scott Bellware on Sat Nov 14 2026 at 16:02:57 PT
 Changed by Scott Bellware on Wed Nov 18 2026 at 13:08:47 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
 Changed by Scott Bellware on Sat Dec 5 2026 at 09:58:07 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT

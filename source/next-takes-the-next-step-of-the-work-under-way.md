@@ -6,7 +6,7 @@
 
 **As the operator stated it:** any kind of multi-step process. It stops me from having to say: What's next?
 
-**The work under way is any work with steps still to take.** A plan's unchecked tasks, a progression's phases, the design hinges of an outcome, a list of steps the agent gave, a procedure part done: each is one. Work that was interrupted, as by other requests, is still work under way, and `/next` resumes it at the step where it stopped. The next step is the first one not yet taken.
+**The work under way is any work with steps still to take.** A plan's unchecked tasks, an implementation's phases, the design hinges of an outcome, a list of steps the agent gave, a procedure part done: each is one. Work that was interrupted, as by other requests, is still work under way, and `/next` resumes it at the step where it stopped. The next step is the first one not yet taken.
 
 **`/next?` names the next step and does not take it.** Where the work was interrupted, that is the step where it stopped. It says what the step is and what it would do, in a sentence or two.
 
@@ -25,7 +25,7 @@
 ## Compressed
 
 1. `/next?` asks what the next step is, as the operator asking *What's next?* would. `/next` takes it, as the operator saying *proceed* would. `/proceed` is an alias of `/next`.
-2. The work under way is any work with steps still to take: a plan's unchecked tasks, a progression's phases, an outcome's design hinges, a list of steps the agent gave, a procedure part done. Interrupted work is still under way, and `/next` resumes it where it stopped. The next step is the first not yet taken.
+2. The work under way is any work with steps still to take: a plan's unchecked tasks, an implementation's phases, an outcome's design hinges, a list of steps the agent gave, a procedure part done. Interrupted work is still under way, and `/next` resumes it where it stopped. The next step is the first not yet taken.
 3. On `/next?`, name the next step, or the step where interrupted work stopped, and what it would do, in a sentence or two, and do not take it.
 4. On `/next`, take the next step and nothing beyond it, then stop. Where the agent is suggesting an action, one its last response offered, that action is the next step.
 5. Follow the work the conversation is on. Where that is not clear, ask which, through the selection interface. Where no work is under way, say so.
@@ -44,6 +44,7 @@
 - 2026-11-15, revised: the shortcut of `/next` is `/.`, a term swap the engineer settled; not re-checked
 - 2026-11-20, revised: progression replaces implementation in the record sense, a term swap the engineer settled; not re-checked
 - 2026-11-30, revised: `/.` is no longer an alias of `/next`, a change the engineer settled; not re-checked
+- 2026-12-14, revised: *implementation* replaces *progression*, a swap of one term for another the operator settled; not re-checked
 
 ## History
 
@@ -86,3 +87,4 @@ Changed by Scott Bellware on Sun Nov 15 2026 at 13:29:39 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:10 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
 Changed by Scott Bellware on Mon Nov 30 2026 at 22:17:42 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT

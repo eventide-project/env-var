@@ -1,6 +1,6 @@
 # Disclosure is the one reason to edit a historical record
 
-**Trigger:** When about to edit a historical record (a log entry, work session record, progression record, or completed migration record), or when the operator says a record discloses something it should not
+**Trigger:** When about to edit a historical record (a log entry, work session record, implementation record, or completed migration record), or when the operator says a record discloses something it should not
 
 A historical record states what was true when it was written, and is **not** revised to suit a later convention. That is a log entry, a work session record, an experiment record, a feature record, or a completed migration record. That is the standing rule. It holds against renaming, reformatting, and correcting a term the project has since replaced. It holds against every other reason a reader might want a record to read differently.
 
@@ -115,3 +115,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:06:51 PT
 Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:14 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT

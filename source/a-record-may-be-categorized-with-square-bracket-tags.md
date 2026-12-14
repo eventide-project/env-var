@@ -50,7 +50,7 @@ Related:
 - the the-log-holds-one-file-per-entry-with-a-one-line-title rule — where a log entry's `**Tags:**` line goes
 - the a-log-entry-recording-an-operators-decision-is-tagged-decision rule — what `[decision]` means
 - the a-suspension-is-a-log-entry-tagged-suspended-and-nothing-is-moved rule — what `[suspended]` means
-- the the-progressions-directory-holds-one-record-per-progression rule — the states of `[experiment]` and `[feature]`
+- the the-implementations-directory-holds-one-record-per-implementation rule — the states of `[experiment]` and `[feature]`
 - the the-items-directory-holds-one-file-per-item rule — the states of an item, and of `[work]`
 - the a-note-is-a-remark-worth-keeping-whose-one-state-recorded-never-changes rule — the one state of `[note]`
 - the `journal` package's journal-entries-are-recorded-in-the-writers-journal-directory-one-file-per-entry rule — where a journal entry's `**Tags:**` line sits
@@ -88,3 +88,4 @@ Changed by Scott Bellware on Wed Nov 11 2026 at 10:44:56 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 13:08:40 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT
