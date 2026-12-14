@@ -126,7 +126,7 @@ Until Thu Oct 29 2026 the figures were listed as compression, change, size rank,
 Related:
 
 - the a-projects-binding-rules-are-recorded-in-its-packages-and-its-local-rules-directory rule — a package's `source/` and its rules file
-- the a-progression-runs-on-a-branch-to-a-declared-end rule — the rule-reduction experiment, which brings this rule to master when it merges
+- the an-implementation-runs-on-a-branch-to-a-declared-end rule — the rule-reduction experiment, which brings this rule to master when it merges
 
 ---
 
@@ -137,3 +137,4 @@ Changed by Scott Bellware on Thu Oct 29 2026 at 18:24:12 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 18:31:12 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT

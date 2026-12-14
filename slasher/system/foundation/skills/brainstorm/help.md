@@ -14,7 +14,7 @@ BRAINSTORMING
                                    aspiration, goal, note, mistake,
                                    or problem
   /brainstorm into <record>        Brainstorm and add it at the end of an
-                                   existing item or progression record
+                                   existing item or implementation record
                                    <record>: its row in the last list, as
                                    i3, a datetime, or words
   /brainstorm <text>               Brainstorm the text as one point, and end

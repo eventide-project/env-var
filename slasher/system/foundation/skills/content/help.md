@@ -1,6 +1,6 @@
 CONTENT
   Content is a piece of writing, built on its own branch or worktree to a
-  declared end. It is a kind of progression, without the steps that serve
+  declared end. It is a kind of implementation, without the steps that serve
   only code.
 
   /content new                     Write an Open record. start creates

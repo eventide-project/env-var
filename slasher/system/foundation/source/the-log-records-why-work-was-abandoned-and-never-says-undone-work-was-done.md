@@ -70,9 +70,9 @@ Until Mon Oct 26 2026 this rule called the log "the decision log". The engineer 
 Related:
 
 - the the-log-holds-one-file-per-entry-with-a-one-line-title rule — the entry's shape, and when it takes a body
-- the a-log-entry-is-written-for-a-progression-record-and-the-concluding-entry-depends-on-whether-the-work-merged rule — the substance an unmerged **experiment's verdict** carries, which this holds apart from abandoned work
+- the a-log-entry-is-written-for-an-implementation-record-and-the-concluding-entry-depends-on-whether-the-work-merged rule — the substance an unmerged **experiment's verdict** carries, which this holds apart from abandoned work
 - the a-log-entry-is-written-for-an-item-on-creation-on-each-settled-resolution-and-on-a-change-of-state rule — the same prohibition for an item, stated as the mood an entry is written in
-- the a-progression-runs-on-a-branch-to-a-declared-end rule — the branch deletion that leaves the log as the only durable trace
+- the an-implementation-runs-on-a-branch-to-a-declared-end rule — the branch deletion that leaves the log as the only durable trace
 
 ---
 
@@ -93,3 +93,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 14:29:24 PT
 Changed by Scott Bellware on Sat Nov 14 2026 at 17:36:24 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT

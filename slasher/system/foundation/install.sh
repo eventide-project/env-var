@@ -92,7 +92,7 @@ the working directory, branch, and any uncommitted, untracked, or unpushed work.
 is this project's own. `slasher/system/` is installed and never edited in place.
 `slasher/local/` is everything this project writes: `rules/` and `vocabulary.md`
 alongside the working state — `logs/` (holding `log/`, `loops/`, and
-`work-sessions/`), `items/`, `progressions/`, and `migration/` — each worked with as
+`work-sessions/`), `items/`, `implementations/`, and `migration/` — each worked with as
 its convention describes, and only `rules/` and `vocabulary.md` read as binding at
 session start.
 EOF
@@ -883,21 +883,19 @@ migrate_datetimes() {
   fi
 }
 
-# Carry a project's implementations to progressions. Progression replaced implementation on
-# 2026-11-20 as the name of a bounded piece of work on its own branch, and its file became a
-# progression record. A rule change cannot reach a project's own records, so the installer does,
-# and within a migration the migration rule permits it to conform historical records.
+# Carry a project's progressions to implementations. Implementation replaced progression on
+# 2026-12-14 as the name of a bounded piece of work on its own branch, and its file became an
+# implementation record. A rule change cannot reach a project's own records, so the installer
+# does, and within a migration the migration rule permits it to conform historical records.
 #
-# It acts only on forms whose sense is the record, since a script cannot tell the record sense
-# from the other, the code that satisfies a test, in a sentence. implementations/ moves to
-# progressions/ only where progressions/ is absent, and a clash is reported and left alone. In
-# every record except the journal's, implementations/, the Implementation branch line, and
-# implementation record change, and an item's Implementation state and Implementation line
-# change. A log entry named for the Implementation state is renamed, only where the new name
-# is absent. Plain mv rather than git mv, for records that were never committed.
-migrate_progressions() {
-  old_dir="$own/implementations"
-  new_dir="$own/progressions"
+# It acts only on the mechanical forms, which a script can find without reading a sentence:
+# progressions/ moves to implementations/ only where implementations/ is absent, and a clash is
+# reported and left alone. In every record except the journal's, the path progressions/, the
+# Progression branch line, an item's Progression state and Progression line, the Progression
+# title, and the [progression] tag change. A branch's name and the prose stay as written.
+migrate_implementations() {
+  old_dir="$own/progressions"
+  new_dir="$own/implementations"
 
   if [ -d "$old_dir" ]; then
     if [ -d "$new_dir" ]; then
@@ -906,7 +904,7 @@ migrate_progressions() {
       return 0
     fi
     mv "$old_dir" "$new_dir"
-    echo "Moved $old_dir/ to $new_dir/ — an implementation is now called a progression."
+    echo "Moved $old_dir/ to $new_dir/ — a progression is now called an implementation."
   fi
 
   [ -d "$own" ] || return 0
@@ -918,13 +916,12 @@ migrate_progressions() {
   # with a space in it is read whole.
   while IFS= read -r record; do
     sed \
-      -e 's|implementations/|progressions/|g' \
-      -e 's/^\(- \)\{0,1\}\*\*Implementation branch:\*\*/\1**Progression branch:**/' \
-      -e 's/^\(- \)\{0,1\}\*\*Implementation:\*\*/\1**Progression:**/' \
-      -e 's/^\(\(- \)\{0,1\}\*\*State:\*\*\) Implementation$/\1 Progression/' \
-      -e 's/\([Aa]\)n \([Ii]mplementation records\{0,1\}\)/\1 \2/g' \
-      -e 's/\([Ii]\)mplementation \(records\{0,1\}\)/\1MPL_PROGRESSION \2/g' \
-      -e 's/iMPL_PROGRESSION/progression/g; s/IMPL_PROGRESSION/Progression/g' \
+      -e 's|progressions/|implementations/|g' \
+      -e 's/^\(- \)\{0,1\}\*\*Progression branch:\*\*/\1**Implementation branch:**/' \
+      -e 's/^\(- \)\{0,1\}\*\*Progression:\*\*/\1**Implementation:**/' \
+      -e 's/^\(\(- \)\{0,1\}\*\*State:\*\*\) Progression$/\1 Implementation/' \
+      -e 's/^# Progression — /# Implementation — /' \
+      -e '/^\(- \)\{0,1\}\*\*Tags:\*\*/s/\[progression\]/[implementation]/' \
       "$record" > "$record.tmp"
     if cmp -s "$record" "$record.tmp"; then
       rm "$record.tmp"
@@ -935,22 +932,8 @@ migrate_progressions() {
   done < "$records"
   rm -f "$records"
 
-  renamed=0
-  if [ -d "$own/logs/log" ]; then
-    for entry in "$own/logs/log"/*-is-implementation.md "$own/logs/log"/*-reaches-implementation.md "$own/logs/log"/*-takes-implementation.md; do
-      [ -f "$entry" ] || continue
-      name="${entry%-implementation.md}-progression.md"
-      if [ -e "$name" ]; then
-        echo "Both $entry and $name are present — neither is touched."
-        continue
-      fi
-      mv "$entry" "$name"
-      renamed=$((renamed + 1))
-    done
-  fi
-
-  if [ "$conformed" -gt 0 ] || [ "$renamed" -gt 0 ]; then
-    echo "Conformed $conformed record(s) and renamed $renamed log entr(ies) to say progression."
+  if [ "$conformed" -gt 0 ]; then
+    echo "Conformed $conformed record(s) to say implementation."
     echo "Commit the change."
   fi
 }
@@ -1081,7 +1064,7 @@ if [ "$migrations" = yes ]; then
   migrate_work_state
   migrate_list_completed
   migrate_record_names
-  migrate_progressions
+  migrate_implementations
   migrate_email_configuration
   migrate_datetimes
 fi

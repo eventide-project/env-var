@@ -24,7 +24,7 @@
 **Tags:** [suspended]
 ```
 
-**That is the one form every record uses.** The a-record-may-be-categorized-with-square-bracket-tags rule excludes no record and offers no second shape, so a log entry's tags sit where an item's and a progression record's do.
+**That is the one form every record uses.** The a-record-may-be-categorized-with-square-bracket-tags rule excludes no record and offers no second shape, so a log entry's tags sit where an item's and an implementation record's do.
 
 **A log entry may carry other tags beside this one.** Nothing here reserves the line, and nothing excludes any record from tagging.
 
@@ -67,7 +67,7 @@ Do not keep a copy of the removed thing. Do not tag an item's log entry this way
 **Tags:** [suspended]
 ```
 
-2. This is the one form every record uses, per the a-record-may-be-categorized-with-square-bracket-tags rule. A log entry's tags sit where an item's and a progression record's do.
+2. This is the one form every record uses, per the a-record-may-be-categorized-with-square-bracket-tags rule. A log entry's tags sit where an item's and an implementation record's do.
 3. A log entry may carry other tags beside this one.
 4. What `[suspended]` marks is fixed here.
 5. The set of suspensions is read from this tag.
@@ -124,3 +124,4 @@ Changed by Scott Bellware on Tue Oct 27 2026 at 21:42:16 PT
 Changed by Scott Bellware on Thu Nov 5 2026 at 20:41:02 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 20:47:18 PT
 Changed by Scott Bellware on Fri Nov 20 2026 at 00:22:14 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT

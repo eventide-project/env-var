@@ -4,11 +4,11 @@
 
 **As the operator stated it:** Create an "/open" command. It receives a record descriptor, and opens its file in the default application.
 
-**`/open <record>` opens the record the words name, in the default application for its kind of file**, by its full, absolute path. Open it with `open` on macOS, and `xdg-open` on Linux. Where no such command is found, say so, and print the path so the operator can open it by hand. A record is any record the agent writes under `slasher/local/`: an item, a progression record, a rule, a log entry, a journal entry, a work session record, a loop record, or a migration record.
+**`/open <record>` opens the record the words name, in the default application for its kind of file**, by its full, absolute path. Open it with `open` on macOS, and `xdg-open` on Linux. Where no such command is found, say so, and print the path so the operator can open it by hand. A record is any record the agent writes under `slasher/local/`: an item, an implementation record, a rule, a log entry, a journal entry, a work session record, a loop record, or a migration record.
 
 **The words name a record in one of four ways.**
 
-1. An ordinal from the list of records printed last in the session, or the ordinal given when the record was created: an item's row as `i3`, `3`, `#3`, or `#i3`, as in `/open i3` after `/items current`, and a progression's as `pB`, `B`, `#B`, or `#pB`, as in `/open pB` after `/features`. Any of them may be typed in either case.
+1. An ordinal from the list of records printed last in the session, or the ordinal given when the record was created: an item's row as `i3`, `3`, `#3`, or `#i3`, as in `/open i3` after `/items current`, and an implementation's as `pB`, `B`, `#B`, or `#pB`, as in `/open pB` after `/features`. Any of them may be typed in either case.
 2. A file name prefix, the record's ISO-8601-UTC date and time, as `2026-03-02T10-15-00Z`, or enough of its start to match one record.
 3. A path or a filename, as `slasher/local/items/2026-03-02T10-15-00Z-the-cart-keeps-its-contents.md`.
 4. Words from the record's title or filename, as `/open cart contents`.
@@ -71,3 +71,4 @@ Changed by Scott Bellware on Sun Nov 22 2026 at 14:14:05 PT
 Changed by Scott Bellware on Mon Nov 23 2026 at 22:58:30 PT
 Changed by Scott Bellware on Sat Nov 28 2026 at 11:30:40 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT
