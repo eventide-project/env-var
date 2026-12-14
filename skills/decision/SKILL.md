@@ -1,6 +1,6 @@
 ---
 name: decision
-description: Log the operator's decision, tagged [decision].
+description: Log the operator's decision.
 argument-hint: "[<decision>]"
 disable-model-invocation: true
 ---

@@ -6,7 +6,7 @@ LOG
   /log <message>                   Write a log entry with this message
   /log summary                     Summarize the log
 
-  /decision [<decision>]           Log a decision, tagged [decision]
+  /decision [<decision>]           Log a decision
 
   /work-session new | amend        Write or amend a work session record
 
