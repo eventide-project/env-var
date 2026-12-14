@@ -2,7 +2,7 @@
 |---|---|---|
 | `/i` | `/items current` | Lists the current items |
 | `/ps` | `/priorities` | Prints the Priorities list |
-| `/'` | `/current` | Lists the current items and progressions |
+| `/'` | `/current` | Lists the current items and implementations |
 | `/.` | `/recent` | Brief summary of recent work, and what's next |
 | `/ws` | `/work-status` | The status of the work under way, or of the record named |
 | `/cw` | `/conclude` | Concludes the work under way, or the record named, in the state selected |

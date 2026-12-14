@@ -25,7 +25,7 @@ ITEMS
                                    brainstorm that names no kind ends as one
   /item list <state>               List items in a state
                                    <state>: any item state, or "current"
-                                   (Open, Active, and Progression)
+                                   (Open, Active, and Implementation)
   /item status [<item>]            The item's state, what exists, and what
                                    is left. <item>: its row in the last
                                    list, as i6, a datetime, or words

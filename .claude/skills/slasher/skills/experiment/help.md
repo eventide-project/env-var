@@ -1,6 +1,6 @@
 EXPERIMENTS
   An experiment tests a question on its own branch or worktree, to a declared
-  end. Features and experiments are both kinds of progressions.
+  end. Features and experiments are both kinds of implementations.
 
   /experiment new                  Write an Open record. start creates
                                    its branch

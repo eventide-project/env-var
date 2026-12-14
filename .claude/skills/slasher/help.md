@@ -37,7 +37,7 @@ ITEMS
                                    brainstorm that names no kind ends as one
   /item list <state>               List items in a state
                                    <state>: any item state, or "current"
-                                   (Open, Active, and Progression)
+                                   (Open, Active, and Implementation)
   /item status [<item>]            The item's state, what exists, and what
                                    is left. <item>: its row in the last
                                    list, as i6, a datetime, or words
@@ -114,7 +114,7 @@ PRIORITY
 
 FEATURES
   A feature builds something the project needs, on its own branch or worktree,
-  to a declared end. Features and experiments are both kinds of progressions.
+  to a declared end. Features and experiments are both kinds of implementations.
 
   /feature new                     Write an Open record. start creates
                                    its branch
@@ -148,7 +148,7 @@ FEATURES
 
 EXPERIMENTS
   An experiment tests a question on its own branch or worktree, to a declared
-  end. Features and experiments are both kinds of progressions.
+  end. Features and experiments are both kinds of implementations.
 
   /experiment new                  Write an Open record. start creates
                                    its branch
@@ -180,7 +180,7 @@ EXPERIMENTS
 
 CONTENT
   Content is a piece of writing, built on its own branch or worktree to a
-  declared end. It is a kind of progression, without the steps that serve
+  declared end. It is a kind of implementation, without the steps that serve
   only code.
 
   /content new                     Write an Open record. start creates
@@ -208,35 +208,32 @@ CONTENT
   is active, /content complete offers a critique, numbered suggestions, or
   a line edit before the merge.
 
-PROGRESSIONS
-  A progression is a bounded piece of work on its own branch or worktree, to a
-  declared end. These commands create one with no kind, and list the current
-  progressions of every kind: features, experiments, and those with no kind.
+IMPLEMENTATIONS
+  An implementation is a bounded piece of work on its own branch or
+  worktree, to a declared end. These commands create one with no other
+  kind, and list the current implementations of every kind: features,
+  experiments, content, and those with no other kind.
 
-  /progression new                 Write an Open record, titled
-                                   Progression — <name>. start creates
+  /implementation new              Write an Open record, titled
+                                   Implementation — <name>. start creates
                                    its branch
-  /progression new with phases     Create it, asking for its phases
-  /progression status [<progression>]
+  /implementation new with phases  Create it, asking for its phases
+  /implementation status [<implementation>]
                                    Phases, state, what exists, and
                                    what is left
-  /progression start               Open -> Active, or, where none is
+  /implementation start            Open -> Active, or, where none is
                                    Open, create one Active
-  /progression complete            -> Completed, or asks which state
+  /implementation complete         -> Completed, or asks which state
                                    where there is a forecast
-  /progression affirm, refute, inconclusive
+  /implementation affirm, refute, inconclusive
                                    -> the verdict (affirm is the
                                    operator's declaration only)
-  /progression defer, suspend, discontinue, obsolete, supersede, abandon
+  /implementation defer, suspend, discontinue, obsolete, supersede, abandon
                                    -> that state
-  /progression resume              Any state but Open or Active -> Active
-  /implementation                  An alias of /progression. A progression
-                                   it creates is titled Implementation —
-                                   <name>, on an implementation/ branch
-  /progressions [current] [<n>]    The current progressions of every kind,
-                                   or the n most recent
-  /implementations                 An alias of /progressions
-  /progression help                Print this command's help
+  /implementation resume           Any state but Open or Active -> Active
+  /implementations [current] [<n>] The current implementations of every
+                                   kind, or the n most recent
+  /implementation help             Print this command's help
 
 PHASE
   Phases split a feature or an experiment into steps, run one at a time, each on
@@ -247,7 +244,7 @@ PHASE
                                    and its goal
   /phase new <name>                Create a phase after the last
   /phase start                     Start the next phase
-  /phase complete                  -> Completed, merged into the progression
+  /phase complete                  -> Completed, merged into the implementation
   /phase affirm                    -> Affirmed (operator's declaration only)
   /phase refute                    -> Refuted (the phase's proposition is
                                    not realized)
@@ -424,7 +421,7 @@ BRAINSTORMING
                                    aspiration, goal, note, mistake,
                                    or problem
   /brainstorm into <record>        Brainstorm and add it at the end of an
-                                   existing item or progression record
+                                   existing item or implementation record
                                    <record>: its row in the last list, as
                                    i3, a datetime, or words
   /brainstorm <text>               Brainstorm the text as one point, and end
