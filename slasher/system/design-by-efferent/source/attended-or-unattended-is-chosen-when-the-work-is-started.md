@@ -299,7 +299,7 @@ Related:
 - the the-human-deliberates-the-hinges-never-the-pass-fail-bar rule — why attention is placed at the hinges
 - the the-hinge-cycle-is-actuation-observation-controls-implementation-and-naming rule — the hinges that run either way
 - the test-first-is-the-default-so-never-ask-whether-to-start-a-task-that-way rule — which forbids asking about the method's substance, where this asks about its cadence
-- foundation's a-progression-runs-on-a-branch-to-a-declared-end rule — the starts where the decision is put
+- foundation's an-implementation-runs-on-a-branch-to-a-declared-end rule — the starts where the decision is put
 
 ---
 
@@ -356,3 +356,4 @@ Changed by Scott Bellware on Fri Nov 20 2026 at 00:24:11 PT
 Changed by Scott Bellware on Sun Nov 22 2026 at 14:38:40 PT
 Changed by Scott Bellware on Wed Dec 2 2026 at 11:07:54 PT
 Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT
