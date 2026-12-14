@@ -23,7 +23,7 @@
 | `/progressions, /implementations` | Lists the current progressions of every kind. |
 | `/process` | These commands move the work under way along: take its next step, or say what was done and what's next. |
 | `/log` | The log records what was decided and when, and a work session record tells the story of a stretch of work. |
-| `/decision` | Log a decision, tagged [decision] |
+| `/decision` | Log a decision |
 | `/note` | Record a note |
 | `/notes` | List the notes |
 | `/record` | These commands print or copy the path of, print, or open the most recent principal record, open or print any record by name, and open or print the last record or text worked on. |
