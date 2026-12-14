@@ -12,7 +12,7 @@ The rules in this package govern how commits are made and worded:
 
 One rule governs how a commit is **read** rather than how it is made:
 
-- **A SHA names the work, not the commit**. When the operator names a commit by its SHA, they are asking about the substance it carries — the item, the progression, the rule, the change to the code. Not the commit message, the file list, or the log entry. Those are the answer when the question is about the commit itself, or when the commit's whole content is a git operation.
+- **A SHA names the work, not the commit**. When the operator names a commit by its SHA, they are asking about the substance it carries — the item, the implementation, the rule, the change to the code. Not the commit message, the file list, or the log entry. Those are the answer when the question is about the commit itself, or when the commit's whole content is a git operation.
 
 Two rules govern a branch operation rather than a commit:
 
@@ -55,3 +55,4 @@ Changed by Scott Bellware on Sun Aug 23 2026 at 00:15:22 PT
 Changed by Scott Bellware on Wed Oct 21 2026 at 09:37:27 PT
 Changed by Scott Bellware on Fri Nov 6 2026 at 00:54:04 PT
 Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT
+Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT
