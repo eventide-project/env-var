@@ -452,6 +452,7 @@ PUSH
                                    the current branch
   /cp                              An alias of /commit-and-push
   /push help                       Print this command's help
+  /commit help, /c help            Print this help too
 
 PROJECTS
   This command lists the Slasher projects registered on this machine. The list
