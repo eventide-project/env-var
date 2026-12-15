@@ -11,3 +11,4 @@ PUSH
                                    the current branch
   /cp                              An alias of /commit-and-push
   /push help                       Print this command's help
+  /commit help, /c help            Print this help too

@@ -189,6 +189,8 @@ Trigger: When the operator types `/commit` or `/c`
 
 **As the operator stated it:** Add a "/commit" command with "/c" alias.
 
+**As the operator later stated it:** Add a "help" subcommand to "/commit", and have it respond with the same help text as "/push" does
+
 **`/commit` commits the working tree's changes on the current branch, and pushes nothing.** `/c` is its shortcut alias, and does exactly what it does. Typing it is the operator's request for the commit. Do not ask again whether to commit. This holds on `master` too, since the operator typed the request.
 
 **The automated suite runs first.** Run it as the run-the-test-suite-after-changes-before-considering-whether-to-commit rule says. Where anything fails or is aborted, say so, and commit nothing.
@@ -203,7 +205,7 @@ Trigger: When the operator types `/commit` or `/c`
 
 **Report each commit in one line:** its short SHA and its subject, as `e3ab6817` Cart totals include the shipping charge.
 
-**`/commit` is in the PUSH command domain.** `/push help` prints its help. `/commit help` and `/c help` say that the command takes no `help`, name `/push help`, and do nothing more.
+**`/commit` is in the PUSH command domain.** `/push help` prints its help. `/commit help` and `/c help` print the same help, and do nothing more.
 
 **Why:** the operator commits work many times a day without pushing it. One command with one meaning removes the question of whether to commit, and keeps the suite run and the commit-message rules in front of the commit.
 
