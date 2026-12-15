@@ -61,10 +61,12 @@ git subtree pull --prefix slasher/system/testing https://github.com/slasher-bot/
 
 ## License
 
-Slasher is licensed under the **Eventide Common Interest License**. It is source-available and free to use. It is not open source in the strict sense, since it does not permit modification. The license text is forthcoming and will be published in `LICENSE`.
+Slasher is released under the [Eventide Common Interest License](LICENSE).
 Changed by Scott Bellware on Sat Aug 8 2026 at 14:34:57 PT
 Changed by Scott Bellware on Mon Aug 10 2026 at 18:14:48 PT
 Changed by Scott Bellware on Mon Aug 10 2026 at 22:58:52 PT
 Changed by Scott Bellware on Mon Aug 24 2026 at 12:59:35 PT
 Changed by Scott Bellware on Mon Nov 2 2026 at 20:54:25 PT
 Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT
+Changed by Scott Bellware on Tue Dec 15 2026 at 00:02:09 PT
+Changed by Scott Bellware on Tue Dec 15 2026 at 00:06:28 PT
