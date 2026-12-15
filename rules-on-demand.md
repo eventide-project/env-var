@@ -57,7 +57,7 @@ Trigger: When running or writing a Slasher slash command
 3. Where a command has more than four subcommands, the question groups them, and asks again within the group selected.
 4. An alias does exactly what the command it names does, as `/idea` does `/item idea`. Its arguments pass to that command unchanged.
 5. Each command domain, a group of root commands under one heading in the Slasher help, has one help command, which prints the domain's part of the help text. It is the domain's own root command where it has one, as `/log help`, and otherwise a command that takes only `help`, as `/process help`.
-6. Any other command in the domain takes no `help`. `/next help` says so, names `/process help`, and does nothing more.
+6. Any other command in the domain takes no `help`. `/next help` says so, names `/process help`, and does nothing more. `/commit help` and `/c help` are the exception: each prints the PUSH help, as `/push help` does.
 7. A subcommand that is not the command's own is not guessed at. The command says so, and asks which one is meant, through the selection interface. Where the command's help gives it words of its own, as `/log <message>` does, a first word that is not a subcommand starts those words. `/log The cart keeps its contents for 30 days` writes that entry, and `/log summary` still summarizes.
 8. A command's skill only reads the words typed, and hands the act to the rule that governs it. That rule says what the act is. This rule does not, and governs only how a command is typed and how its words are read.
 9. `help` is always the subcommand, never an argument. `/reserve help` does not reserve the word "help".
