@@ -164,7 +164,7 @@ git subtree pull --prefix slasher/system/foundation https://github.com/slasher-b
 
 ## License
 
-Slasher is licensed under the **Eventide Common Interest License**. It is source-available and free to use. It is not open source in the strict sense, since it does not permit modification. The license text is forthcoming and will be published in `LICENSE`.
+Slasher is released under the [Eventide Common Interest License](LICENSE).
 Changed by Scott Bellware on Sat Aug 8 2026 at 14:32:48 PT
 Changed by Scott Bellware on Sun Aug 9 2026 at 18:06:52 PT
 Changed by Scott Bellware on Mon Aug 10 2026 at 18:14:48 PT
@@ -224,3 +224,5 @@ Changed by Scott Bellware on Thu Oct 29 2026 at 11:18:21 PT
 Changed by Scott Bellware on Thu Oct 29 2026 at 11:19:08 PT
 Changed by Scott Bellware on Fri Oct 30 2026 at 13:48:50 PT
 Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT
+Changed by Scott Bellware on Tue Dec 15 2026 at 00:02:09 PT
+Changed by Scott Bellware on Tue Dec 15 2026 at 00:06:28 PT
