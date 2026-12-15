@@ -1,11 +1,43 @@
-Slasher — Copyright © 2026 Scott Bellware
-Licensed under the Eventide Common Interest License
+Eventide Common Interest License (ECIL)
 
-The text of the Eventide Common Interest License is forthcoming and will be
-published in this file. Until it appears here, the terms are not yet stated, and
-this file names the license the work is under rather than setting out what it
-permits.
+Copyright (c) 2026 Scott Bellware
 
-The Eventide Common Interest License is source-available and free to use. It is
-not open source in the strict sense, since it does not permit modification of the
-work.
+Scott Bellware, doing business as The Eventide Project ("The Eventide
+Project"), hereby grants to any person obtaining a copy of Slasher and its
+files (the "Work"), free of charge, permission to use the Work for any
+purpose, including commercial purposes; to copy the Work unchanged into their
+own repositories; to replace it with newer unchanged versions that The
+Eventide Project publishes; and to distribute unchanged copies of the Work
+under this license, subject to the following conditions:
+
+1. This license, the above copyright notice, and the attribution "Slasher — by
+   The Eventide Project" with a link to https://eventide-project.org shall be
+   kept intact and visible in all copies of the Work.
+2. The Work shall not be modified, forked, or used to make any derivative
+   work.
+3. The Work shall not be sublicensed, or distributed under any other terms.
+4. Neither the Work, nor any product or service whose main value is the Work,
+   shall be sold.
+5. The names "Slasher" and "The Eventide Project" shall not be used to name
+   any other product or to imply endorsement, and the Work shall not be
+   presented as anyone else's.
+
+Use of the Work includes its being read and acted on by an automated agent,
+such as an AI coding agent. Rules that a person keeps in separate files, and
+code or other output that a person or an automated agent produces by following
+the Work, belong to that person and are not derivatives of the Work.
+
+Contributions to the Work are accepted only under The Eventide Project's
+separate Contributor License Agreement. The Eventide Project may also offer
+the Work under other terms, including a commercial license.
+
+Any breach of these conditions ends this license, unless the breach is
+corrected within 30 days after notice from The Eventide Project.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE
+WORK.
