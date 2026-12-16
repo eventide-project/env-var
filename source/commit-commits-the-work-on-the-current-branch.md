@@ -18,7 +18,7 @@
 
 **Push nothing.** `/commit-and-push` commits and then pushes, and `/push` pushes.
 
-**Report each commit in one line:** its short SHA and its subject, as `e3ab6817` Cart totals include the shipping charge.
+**Report each commit in one line:** its short SHA, its datetime, and its subject, as `e3ab6817` Sat Nov 21 2026 at 18:01:28 PT Cart totals include the shipping charge. The a-commit-is-reported-with-its-sha-datetime-and-subject rule governs the line.
 
 **`/commit` is in the PUSH command domain.** `/push help` prints its help. `/commit help` and `/c help` print the same help, and do nothing more.
 
@@ -28,11 +28,14 @@
 
 ## History
 
+Until Wed Dec 16 2026 a commit was reported with its short SHA and its subject, and no datetime.
+
 Until Mon Dec 14 2026 `/commit help` and `/c help` said that the command takes no `help`, named `/push help`, and did nothing more.
 
 Related:
 
 - the commit-and-push-commits-the-work-then-pushes-the-current-branch rule — the same commit, followed by a push
+- the a-commit-is-reported-with-its-sha-datetime-and-subject rule — the line each commit is reported in
 - the run-the-test-suite-after-changes-before-considering-whether-to-commit rule — the suite run before the commit
 
 ---
@@ -40,3 +43,4 @@ Related:
 Authored by Scott Bellware on Thu Nov 19 2026 at 16:38:32 PT
 Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT
 Changed by Scott Bellware on Mon Dec 14 2026 at 18:02:10 PT
+Changed by Scott Bellware on Wed Dec 16 2026 at 13:48:42 PT

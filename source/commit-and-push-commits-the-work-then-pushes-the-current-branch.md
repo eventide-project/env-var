@@ -16,13 +16,17 @@
 
 **Where there is nothing to commit, push only.** Where there is nothing to push either, say so, and do nothing.
 
-**Report each act in one line:** the commit's subject, then the push, as `master` pushed to `origin`, `599bae8b..e3ab6817`.
+**Report each act in one line:** each commit as the a-commit-is-reported-with-its-sha-datetime-and-subject rule says, as `e3ab6817` Sat Nov 21 2026 at 18:01:28 PT Cart totals include the shipping charge, then the push, as `master` pushed to `origin`, `599bae8b..e3ab6817`.
 
 **`/commit-and-push` is in the PUSH command domain.** `/push help` prints its help. `/commit-and-push help` and `/cp help` say that the command takes no `help`, name `/push help`, and do nothing more.
 
 **Why:** the operator often ends a piece of work with a commit and a push, in that order. One command for both saves a step, and keeps the suite run and the commit-message rules in front of the push.
 
 **How to apply:** on `/commit-and-push` or `/cp`, run the automated suite, commit the working tree's changes, and push the current branch. Ask only about changes the session did not make.
+
+## History
+
+Until Wed Dec 16 2026 a commit was reported by its subject alone.
 
 Related:
 
@@ -35,3 +39,4 @@ Related:
 Authored by Scott Bellware on Sun Nov 15 2026 at 16:09:35 PT
 Changed by Scott Bellware on Thu Nov 19 2026 at 16:38:32 PT
 Changed by Scott Bellware on Sun Dec 13 2026 at 13:47:23 PT
+Changed by Scott Bellware on Wed Dec 16 2026 at 13:48:42 PT
