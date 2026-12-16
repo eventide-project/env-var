@@ -42,6 +42,7 @@
 | a journal entry's file name stamp, where the writer gives seconds | iso-full | local | `2026-11-21T18-01-28` |
 | a journal entry's file name stamp, where the writer gives no time | iso-date | local | `2026-11-21` |
 | a provenance footer line | date-time-text | local | `Sat Nov 21 2026 at 18:01:28 PT` |
+| a commit's report line | date-time-text | local | `Sat Nov 21 2026 at 18:01:28 PT` |
 | a Settled resolution, a confirmation, or a Compression line | iso-date | local | `2026-11-21` |
 | a History line | date | local | `Until Sat Nov 21 2026 …` |
 | a printed list of records | short-date | local | `Sat Nov 21` |
@@ -99,6 +100,7 @@
 | a journal entry's file name stamp, where the writer gives seconds | iso-full | local | `2026-11-21T18-01-28` |
 | a journal entry's file name stamp, where the writer gives no time | iso-date | local | `2026-11-21` |
 | a provenance footer line | date-time-text | local | `Sat Nov 21 2026 at 18:01:28 PT` |
+| a commit's report line | date-time-text | local | `Sat Nov 21 2026 at 18:01:28 PT` |
 | a Settled resolution, a confirmation, or a Compression line | iso-date | local | `2026-11-21` |
 | a History line | date | local | `Until Sat Nov 21 2026 …` |
 | a printed list of records | short-date | local | `Sat Nov 21` |
@@ -117,8 +119,11 @@
 
 - 2026-11-22, compressed: written with the rule; checked: 40 directives, 40 kept, 0 less precise, 0 lost
 - 2026-12-02, revised: the mapping takes an entry's done date in a list; checked: 41 directives, 40 kept, 1 less precise, 0 lost. Left less precise: the compressed text hands the a-time-value-carries-minutes-and-seconds rule only when a time carries seconds, not a time's precision in general
+- 2026-12-16, revised: a commit's report line takes date-time-text, in local time; not re-checked
 
 ## History
+
+Until Wed Dec 16 2026 the mapping named no use for a commit's report line.
 
 Until Wed Dec 2 2026 the mapping named no use for an entry's done date in a list.
 
@@ -136,3 +141,4 @@ Related:
 Authored by Scott Bellware on Sun Nov 22 2026 at 12:52:10 PT
 Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
 Changed by Scott Bellware on Wed Dec 2 2026 at 15:34:33 PT
+Changed by Scott Bellware on Wed Dec 16 2026 at 13:48:48 PT
