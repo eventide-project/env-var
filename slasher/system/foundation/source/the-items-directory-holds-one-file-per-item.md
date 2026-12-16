@@ -33,6 +33,7 @@
 - **`[brainstorm]`** — the points of a brainstorm begun with no kind, reframed, above the operator's own words. It starts Recorded and stays Recorded, as a note does. See the brainstorming rule.
 - **`[note]`** and **`[work]`** — each has a rule of its own: the notes rule, and the work-item section below.
 - **`[list]`** — entries in priority order, with a Completed section of the entries that are finished. Its rule is the a-list-is-an-item-that-holds-entries-in-priority-order rule.
+- **`[instruction]`** — instructions the operator writes for the agent, one to a paragraph, which the agent reads on command. Its rule is the an-instruction-item-holds-instructions-the-agent-reads-on-command rule.
 
 **A kind takes the states every item takes**, and starts and concludes as the table under *The states* gives. Where its own rule says otherwise, as the notes rule and the work-item section do, that rule decides.
 
@@ -75,6 +76,7 @@ Every item carries a `**State:**` line, from the moment it is written. **Each ki
 | Goal, aspiration | Recorded | Realized, only when the operator says so |
 | Work item, rework | Open | Completed |
 | List | Open | Completed, only when the operator says it is done |
+| Instruction | Open | Completed, only when the operator says it is done |
 | Correction, mistake | Open | Corrected |
 | Problem | Open | Resolved |
 | Design | Recorded | does not change state |
@@ -109,7 +111,7 @@ A kind the table does not name starts Open and concludes Realized, as an idea do
 - **Realized** — what the item describes exists. A goal or an aspiration is Realized only when the operator says so.
 - **Corrected** — what was wrong is put right. A correction and a mistake take it.
 - **Resolved** — the problem no longer stands. A problem takes it.
-- **Completed** — the work is complete. A work item and a rework item take it, and so does a list when the operator says it is done.
+- **Completed** — the work is complete. A work item and a rework item take it, and so do a list and an instruction item when the operator says it is done.
 
 **The states every item that changes state takes:**
 
@@ -187,7 +189,7 @@ Change the state line as the item reaches another word, leave the file's name as
 17. The tag set is open.
 18. An item may carry several tags.
 19. Tags are the ordinary square-bracket tags every working-state artifact takes (see the a-record-may-be-categorized-with-square-bracket-tags rule).
-20. `[note]` and `[work]` mean what their rules say: the notes rule, and the work-item section below. `[list]` holds entries in priority order, with a Completed section of the entries that are finished, under the a-list-is-an-item-that-holds-entries-in-priority-order rule.
+20. `[note]` and `[work]` mean what their rules say: the notes rule, and the work-item section below. `[list]` holds entries in priority order, with a Completed section of the entries that are finished, under the a-list-is-an-item-that-holds-entries-in-priority-order rule. `[instruction]` holds the operator's instructions, one to a paragraph, under the an-instruction-item-holds-instructions-the-agent-reads-on-command rule.
 21. Create an item as a kind by tagging it with the kind's name. A kind needs no description beyond its name. A kind this rule does not list is as good as one it does. An item created with no kind is tagged `[idea]`.
 22. `[idea]` is a thought proposed and not yet settled. An idea proposes something new. `[improvement]` is a proposed change to something that already exists, not yet settled, and concludes Realized when the change exists. `[correction]` is a proposed change that puts right something that exists and is wrong. It carries `[correction]`, `[work]`, and `[rework]` together, and concludes `Corrected` when the fix exists. An improvement changes something that is not wrong. `[rework]` is work to redo something already produced that turned out wrong, and carries `[rework]`, `[work]`, and `[correction]` together. Of the two, the first tag names which was asked for. `[design]` is settled direction, as dated Settled resolutions. `[plan]` is a sequence of work, as checkbox tasks stating behavior, with no code.
 23. `[aspiration]` is an outcome hoped for, written only where one was asked for. `[goal]` is an outcome the project means to reach, which other items serve, open until reached or given up.
@@ -204,7 +206,7 @@ Change the state line as the item reaches another word, leave the file's name as
 34. A reference in an item that time has overtaken is not a defect.
 35. Do not chase such a reference.
 36. Every item carries a `**State:**` line from the moment it is written, holding one of the words below and no other. Absence is not a state, and an item without the line is a defect.
-37. Start an idea, an improvement, a plan, a work item, a rework item, a list, a correction, a mistake, and a problem **Open**. **Open** means the work has not started, whether its thinking is settled or not. A kind not named here starts Open and concludes Realized.
+37. Start an idea, an improvement, a plan, a work item, a rework item, a list, an instruction item, a correction, a mistake, and a problem **Open**. **Open** means the work has not started, whether its thinking is settled or not. A kind not named here starts Open and concludes Realized.
 38. Make an item **Active** when its work starts. **Active** is the in-progress state.
 39. Start a goal, an aspiration, a design, a note, and a brainstorm **Recorded**. A design, a note, and a brainstorm stay Recorded. Make a goal or an aspiration Active from Recorded where the operator asks, or leave it Recorded.
 40. **Realized** — what it describes exists. An idea, an improvement, a plan, a goal, and an aspiration conclude Realized. A goal or an aspiration is Realized only when the operator says so.
@@ -219,7 +221,7 @@ Change the state line as the item reaches another word, leave the file's name as
 49. At each change of state, change the `**State:**` line. Do not rename the file.
 50. At each change of state, write the log entry.
 51. An item tagged `[work]` is a piece of work to be done.
-52. **Corrected** — what was wrong is put right. A correction and a mistake conclude Corrected. **Resolved** — the problem no longer stands. A problem concludes Resolved. **Completed** — the work is complete. A work item and a rework item conclude Completed. A list concludes Completed only when the operator says it is done.
+52. **Corrected** — what was wrong is put right. A correction and a mistake conclude Corrected. **Resolved** — the problem no longer stands. A problem concludes Resolved. **Completed** — the work is complete. A work item and a rework item conclude Completed. A list and an instruction item conclude Completed only when the operator says it is done.
 53. A work item and a rework item conclude `Completed`. Every item that changes state takes Deferred, Suspended, Discontinued, Obsolete, Superseded, and Abandoned.
 54. A work item never takes `Realized`. Where an item carries two kind tags: `[idea]` with `[design]` concludes as an idea, and a correction or a rework item concludes as its first tag says.
 55. Complete concludes an item in its kind's concluding state.
@@ -272,8 +274,11 @@ Change the state line as the item reaches another word, leave the file's name as
 - 2026-12-02, revised: the `[list]` kind; checked: 101 directives, 96 kept, 5 less precise, 0 lost, 1 repair, in the `[list]` point; re-checked: 101 directives, 97 kept, 4 less precise, 0 lost. The four left less precise were so before this revision: the brainstorm's place above the operator's words, the scope of the code-sample ban, what the progression holds, and the kinds Obsolete reaches
 - 2026-12-05, revised: a list's section of finished entries is named Completed, not Done, a swap of one term for another the engineer settled; not re-checked
 - 2026-12-14, revised: *implementation* replaces *progression*, a swap of one term for another the operator settled; not re-checked
+- 2026-12-16, revised: the `[instruction]` kind, which starts Open and concludes Completed when the operator says it is done; not re-checked
 
 ## History
+
+Until Wed Dec 16 2026 no kind of item held the operator's instructions. The instruction items work item settled the `[instruction]` kind.
 
 Until Sat Dec 5 2026 a list's section of finished entries was named Done.
 
@@ -416,3 +421,4 @@ Changed by Scott Bellware on Sun Nov 29 2026 at 10:08:08 PT
 Changed by Scott Bellware on Wed Dec 2 2026 at 15:34:33 PT
 Changed by Scott Bellware on Sat Dec 5 2026 at 09:17:54 PT
 Changed by Scott Bellware on Mon Dec 14 2026 at 12:04:12 PT
+Changed by Scott Bellware on Wed Dec 16 2026 at 13:38:20 PT

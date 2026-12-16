@@ -25,6 +25,10 @@ PROCESS
                                    The next step in the current multi-step
                                    process, or the step that has been
                                    interrupted.
+  /ready? [<record>]               Whether the item or implementation is
+                                   ready to implement, and settle what is
+                                   still open
+  /r? [<record>]                   An alias of /ready?
 
   /unattended <request>            Carry out the request on the agent's own,
                                    after a plan is proposed
