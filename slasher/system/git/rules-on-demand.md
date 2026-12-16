@@ -1,3 +1,20 @@
+# A commit is reported with its SHA, datetime, and subject
+
+Source: system/git/source/a-commit-is-reported-with-its-sha-datetime-and-subject.md
+
+Trigger: When creating a commit
+
+1. After each commit the agent creates, report it in one line: the short SHA in backticks, the commit's datetime in date-time-text, local, with the zone, and the subject, the message's first line.
+
+```
+`e3ab6817` Sat Nov 21 2026 at 18:01:28 PT Cart totals include the shipping charge
+```
+
+2. This holds for every commit the agent creates: by `/commit`, by `/commit-and-push`, on the operator's selection, under unattended work, or recording a merge.
+3. Where one act makes several commits, report each, one line to a commit, oldest first.
+4. Read the line from git, never from memory: `` git log -1 --format='`%h` %cd %s' --date=format-local:'%a %b %-d %Y at %H:%M:%S' ``, with the local zone's abbreviation after the time.
+5. A fast-forward merge creates no commit and takes no line. Report it as the branch it moved to, as `master` fast-forwarded to `5027e80b`.
+
 # A commit message states that a task is done, never that it is marked done
 
 Source: system/git/source/a-commit-message-states-that-a-task-is-done-never-that-it-is-marked-done.md
@@ -171,7 +188,7 @@ Trigger: When the operator types `/commit-and-push` or `/cp`
 
 **Where there is nothing to commit, push only.** Where there is nothing to push either, say so, and do nothing.
 
-**Report each act in one line:** the commit's subject, then the push, as `master` pushed to `origin`, `599bae8b..e3ab6817`.
+**Report each act in one line:** each commit as the a-commit-is-reported-with-its-sha-datetime-and-subject rule says, as `e3ab6817` Sat Nov 21 2026 at 18:01:28 PT Cart totals include the shipping charge, then the push, as `master` pushed to `origin`, `599bae8b..e3ab6817`.
 
 **`/commit-and-push` is in the PUSH command domain.** `/push help` prints its help. `/commit-and-push help` and `/cp help` say that the command takes no `help`, name `/push help`, and do nothing more.
 
@@ -203,7 +220,7 @@ Trigger: When the operator types `/commit` or `/c`
 
 **Push nothing.** `/commit-and-push` commits and then pushes, and `/push` pushes.
 
-**Report each commit in one line:** its short SHA and its subject, as `e3ab6817` Cart totals include the shipping charge.
+**Report each commit in one line:** its short SHA, its datetime, and its subject, as `e3ab6817` Sat Nov 21 2026 at 18:01:28 PT Cart totals include the shipping charge. The a-commit-is-reported-with-its-sha-datetime-and-subject rule governs the line.
 
 **`/commit` is in the PUSH command domain.** `/push help` prints its help. `/commit help` and `/c help` print the same help, and do nothing more.
 
