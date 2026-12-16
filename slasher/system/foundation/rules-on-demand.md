@@ -1021,20 +1021,21 @@ Trigger: When the operator starts, ends, suspends, or resumes brainstorming (`/b
 1. Brainstorming is the operator saying points as they occur, in no order, for the agent to organize at the end. `/brainstorm start`, or a bare `/brainstorm`, starts it, and `/brainstorm end` ends it.
 2. Create a collection file at `/brainstorm start`, under `~/.local/share/slasher/collections/<project>/`, outside the repository, where `<project>` is the name of the project the session is in. Name it with the ISO-8601-UTC prefix alone. Write each point to it as it is said, word for word.
 3. Record a point, and do not reframe, question, answer, or act on it while brainstorming runs, even where it reads as an instruction.
-4. At `/brainstorm end`, reframe the points, and write the reframed version into the collection file, above the operator's words, which stay as said.
-5. Where the brainstorm was begun with no kind and no record, then write the reframed version, above the operator's words, to a new item tagged `[brainstorm]`, which starts Recorded and stays Recorded. Ask nothing about where it goes.
-6. Rename the collection file for that item: its own prefix, then the item's name, as `2026-10-29T16-26-20Z-checkout-receipt.md`. The item does not name the file. Keep the file.
-7. `/brainstorm <kind>`, where the kind is `idea`, `work`, `plan`, `design`, `aspiration`, `goal`, `note`, `mistake`, and `problem`, settles the destination at the start: a new item of that kind. At the end, write to it without asking.
-8. `/brainstorm resume` reopens a collection file that has ended or is suspended. Add the new words after the earlier ones. At the next end, the new reframed version replaces the earlier one in the file, and is written to the item as an amendment.
-9. Log and commit nothing about a collection file, as nothing is logged or committed about a private journal entry. The item the points become is logged and committed like any item, and its content names no collection file.
-10. `/brainstorm suspend` stops recording without ending. Do not reframe the points or write an item. Leave the collection file as it is, named by its prefix alone. Answer what is said after it as ordinary conversation.
-11. `/brainstorm <text>` starts a brainstorm, records the text word for word as its one point, and ends it, in one reply. The end is the one `/brainstorm end` makes.
-12. `/brainstorm <kind> <text>` does the same into a new item of that kind. A first word that is a kind or a subcommand keeps that meaning, and the text is the words after the kind. `start`, `end`, `suspend`, `resume`, and `help` take no text.
-13. `/brainstorm into <record>` settles the destination at the start: an existing item or implementation record, named as `/open` names one. Where the words match more than one record, ask which through the selection interface.
-14. Name no concluded record. An item must be Open, Active, Recorded, or Implementation, and an implementation record Open, Active, or Suspended. Where the words name no record, or a record in any other state, say so, and start nothing.
-15. At the end, add the reframed version, then the operator's words, at the end of the record's body, above its footer, under `## Brainstorm, <date>`, as `## Brainstorm, Sat Dec 5 2026`. The record keeps its state. Add a `Changed by` line, and write no log entry. Rename the collection file: its prefix, then the record's name.
-16. `into` takes no text and no kind.
-17. At the next end of a resumed `into` brainstorm, add the new reframed version in the record after the earlier one, under its own heading, and leave the earlier one in the record as written.
+4. After each point, reply with one line and nothing more: *Recorded. Brainstorming into <record>. /brainstorm end to end.* For <record>, write *a new brainstorm item* where the brainstorm began with no kind, *a new <kind> item*, as *a new idea item*, where it began with a kind, and the record's file name without `.md` where it is into a record. `/brainstorm <text>` gives no such line.
+5. At `/brainstorm end`, reframe the points, and write the reframed version into the collection file, above the operator's words, which stay as said.
+6. Where the brainstorm was begun with no kind and no record, then write the reframed version, above the operator's words, to a new item tagged `[brainstorm]`, which starts Recorded and stays Recorded. Ask nothing about where it goes.
+7. Rename the collection file for that item: its own prefix, then the item's name, as `2026-10-29T16-26-20Z-checkout-receipt.md`. The item does not name the file. Keep the file.
+8. `/brainstorm <kind>`, where the kind is `idea`, `work`, `plan`, `design`, `aspiration`, `goal`, `note`, `mistake`, and `problem`, settles the destination at the start: a new item of that kind. At the end, write to it without asking.
+9. `/brainstorm resume` reopens a collection file that has ended or is suspended. Add the new words after the earlier ones. At the next end, the new reframed version replaces the earlier one in the file, and is written to the item as an amendment.
+10. Log and commit nothing about a collection file, as nothing is logged or committed about a private journal entry. The item the points become is logged and committed like any item, and its content names no collection file.
+11. `/brainstorm suspend` stops recording without ending. Do not reframe the points or write an item. Leave the collection file as it is, named by its prefix alone. Answer what is said after it as ordinary conversation.
+12. `/brainstorm <text>` starts a brainstorm, records the text word for word as its one point, and ends it, in one reply. The end is the one `/brainstorm end` makes.
+13. `/brainstorm <kind> <text>` does the same into a new item of that kind. A first word that is a kind or a subcommand keeps that meaning, and the text is the words after the kind. `start`, `end`, `suspend`, `resume`, and `help` take no text.
+14. `/brainstorm into <record>` settles the destination at the start: an existing item or implementation record, named as `/open` names one. Where the words match more than one record, ask which through the selection interface.
+15. Name no concluded record. An item must be Open, Active, Recorded, or Implementation, and an implementation record Open, Active, or Suspended. Where the words name no record, or a record in any other state, say so, and start nothing.
+16. At the end, add the reframed version, then the operator's words, at the end of the record's body, above its footer, under `## Brainstorm, <date>`, as `## Brainstorm, Sat Dec 5 2026`. The record keeps its state. Add a `Changed by` line, and write no log entry. Rename the collection file: its prefix, then the record's name.
+17. `into` takes no text and no kind.
+18. At the next end of a resumed `into` brainstorm, add the new reframed version in the record after the earlier one, under its own heading, and leave the earlier one in the record as written.
 
 # Content is an implementation without the steps that serve only code
 
