@@ -35,6 +35,12 @@ ITEMS
   /item problem, /problem          Create an item tagged [problem]
   /item brainstorm                 Create an item tagged [brainstorm]. A
                                    brainstorm that names no kind ends as one
+  /instructions [new [<title>]]    Create an item tagged [instruction]
+  /instructions read, /ir          Read the new instructions, confirm them,
+                                   and carry them out
+  /instructions list               List every instruction item
+  /instructions open               Open the instruction item
+  /instruct                        An alias of /instructions
   /item list <state>               List items in a state
                                    <state>: any item state, or "current"
                                    (Open, Active, and Implementation)
@@ -70,6 +76,8 @@ ITEMS
   /item help                       Print this command's help
 
   /note help                       Print this command's help
+
+  /instructions help               Print this command's help
 
   A bare /idea is /idea new. A bare /note is /note new.
   A kind that is also a subcommand, such as list, is created with
@@ -285,6 +293,10 @@ PROCESS
                                    The next step in the current multi-step
                                    process, or the step that has been
                                    interrupted.
+  /ready? [<record>]               Whether the item or implementation is
+                                   ready to implement, and settle what is
+                                   still open
+  /r? [<record>]                   An alias of /ready?
 
   /unattended <request>            Carry out the request on the agent's own,
                                    after a plan is proposed
